@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <rect width="1200" height="675" fill="#111318"/>
+  <rect x="32" y="32" width="1136" height="611" rx="8" stroke="#232732" stroke-width="2"/>
+  <line x1="600" y1="32" x2="600" y2="643" stroke="#1E232E" stroke-width="2"/>
+  <circle cx="600" cy="337.5" r="96" stroke="#1E232E" stroke-width="2"/>
+  <circle cx="600" cy="337.5" r="5" fill="#D9232E"/>
+  <rect x="32" y="187.5" width="140" height="300" stroke="#1E232E" stroke-width="2"/>
+  <rect x="1028" y="187.5" width="140" height="300" stroke="#1E232E" stroke-width="2"/>
+  <path d="M600 220L656 240.5V285.5C656 318.8 632 346.5 600 356.5C568 346.5 544 318.8 544 285.5V240.5L600 220Z" fill="#171A21" stroke="#323846" stroke-width="2.5"/>
+  <path d="M572 256H616C625.6 256 632 262 632 271.5C632 281 625.6 287 616 287H588V314H572V256Z" fill="#F4F5F7"/>
+  <path d="M588 269V275H612.5C615.8 275 618 273.3 618 272C618 270.7 615.8 269 612.5 269H588Z" fill="#171A21"/>
+  <path d="M604 294H630L612 320H594L604 294Z" fill="#D9232E"/>
+  <text x="600" y="410" fill="#B2B8C4" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" letter-spacing="4" text-anchor="middle">PES UNITY ARCHIVE</text>
+</svg>

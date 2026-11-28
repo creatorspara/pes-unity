@@ -1,0 +1,566 @@
+{
+  "generatedAt": "2026-11-28T07:26:00.510Z",
+  "source": "blogger-public-feed",
+  "totalDiscoveredPosts": 61,
+  "successfullyImportedPosts": 61,
+  "uniqueCanonicalPosts": 60,
+  "failedImports": [],
+  "duplicatePosts": [
+    {
+      "duplicateSlug": "pes-2017-rt-scoreboard-uefa-champion-15",
+      "duplicatePath": "/2020/10/pes-2017-rt-scoreboard-uefa-champion_15.html",
+      "canonicalSlug": "pes-2017-rt-scoreboard-uefa-champion",
+      "canonicalPath": "/2020/10/pes-2017-rt-scoreboard-uefa-champion.html",
+      "title": "PES 2017 - RT Scoreboard UEFA Champion League 2021 by Rean Tech"
+    }
+  ],
+  "totalImageReferences": 306,
+  "uniqueExternalImages": 254,
+  "base64ImagesExtracted": 5,
+  "downloadedLocalImages": 240,
+  "missingImages": [
+    {
+      "postSlug": "out-now-new-bundesliga-stadium-pack",
+      "originalUrl": "https://scontent.fhan5-4.fna.fbcdn.net/v/t1.0-9/119168916_325548355220582_3975073674736065467_n.jpg?_nc_cat=104&_nc_sid=07e735&_nc_ohc=gYwHK6ZauwYAX_uGzcr&_nc_ht=scontent.fhan5-4.fna&oh=b2e82e87e0bc002e5092fbb1093ee008&oe=5F82D45E",
+      "statusOrError": "fetch failed"
+    },
+    {
+      "postSlug": "out-now-new-bundesliga-stadium-pack",
+      "originalUrl": "https://scontent.fhan5-6.fna.fbcdn.net/v/t1.0-9/118702269_321993338909417_6625789832413429221_n.jpg?_nc_cat=107&_nc_sid=07e735&_nc_ohc=YlksagvoVfIAX9Hkc2G&_nc_ht=scontent.fhan5-6.fna&oh=929457eb003e5baee416acf1c238f061&oe=5F821E5A",
+      "statusOrError": "HTTP 403"
+    },
+    {
+      "postSlug": "out-now-new-bundesliga-stadium-pack",
+      "originalUrl": "https://scontent.fhan5-7.fna.fbcdn.net/v/t1.0-9/118966737_325547265220691_2370907832420233582_n.jpg?_nc_cat=100&_nc_sid=07e735&_nc_ohc=hSEu5avyvM0AX-DJS4d&_nc_ht=scontent.fhan5-7.fna&oh=0fa394aed149fe62bb4db6ac2c446fae&oe=5F7FF7D2",
+      "statusOrError": "HTTP 403"
+    },
+    {
+      "postSlug": "out-now-new-bundesliga-stadium-pack",
+      "originalUrl": "https://scontent.fhan5-7.fna.fbcdn.net/v/t1.0-9/118701364_321557288953022_979106145988252961_n.jpg?_nc_cat=103&_nc_sid=07e735&_nc_ohc=sBs4hEb7VloAX-m-pWO&_nc_ht=scontent.fhan5-7.fna&oh=4b0f189ab549de76e0ea8b19134e7caa&oe=5F8223DA",
+      "statusOrError": "HTTP 403"
+    },
+    {
+      "postSlug": "out-now-new-bundesliga-stadium-pack",
+      "originalUrl": "https://scontent.fhan5-7.fna.fbcdn.net/v/t1.0-9/118932125_325542198554531_2756632438849699807_n.jpg?_nc_cat=100&_nc_sid=07e735&_nc_ohc=OUvv0_Z2kCEAX9Bw1ME&_nc_ht=scontent.fhan5-7.fna&oh=12eb4eecdcc18724f80d81c275649865&oe=5F8331E4",
+      "statusOrError": "HTTP 403"
+    },
+    {
+      "postSlug": "out-now-new-bundesliga-stadium-pack",
+      "originalUrl": "https://scontent.fhan5-7.fna.fbcdn.net/v/t1.0-9/118912825_321993408909410_6643284159497869407_n.jpg?_nc_cat=100&_nc_sid=07e735&_nc_ohc=Oww-rywSVl4AX_eW27e&_nc_ht=scontent.fhan5-7.fna&oh=62ff4e1bb08500f3dd4bac42f7a1fa66&oe=5F830D25",
+      "statusOrError": "HTTP 403"
+    },
+    {
+      "postSlug": "out-now-new-bundesliga-stadium-pack",
+      "originalUrl": "https://scontent.fhan5-2.fna.fbcdn.net/v/t1.0-9/118776247_321557402286344_8478943015196408924_n.jpg?_nc_cat=110&_nc_sid=07e735&_nc_ohc=JO4_kyxzvxwAX9H4C_c&_nc_ht=scontent.fhan5-2.fna&oh=2effea85a6baed1fb3e09d429285a4da&oe=5F828912",
+      "statusOrError": "HTTP 403"
+    },
+    {
+      "postSlug": "out-now-new-bundesliga-stadium-pack",
+      "originalUrl": "https://scontent.fhan5-6.fna.fbcdn.net/v/t1.0-9/118929126_325546018554149_3692401021764754649_n.jpg?_nc_cat=105&_nc_sid=07e735&_nc_ohc=IFunhnXKii8AX8tYiRl&_nc_ht=scontent.fhan5-6.fna&oh=5285045bc458ff7b25b942f9bd853ccb&oe=5F7FB079",
+      "statusOrError": "HTTP 403"
+    },
+    {
+      "postSlug": "out-now-new-bundesliga-stadium-pack",
+      "originalUrl": "https://scontent.fhan5-6.fna.fbcdn.net/v/t1.0-9/119163714_325545188554232_679565465525494038_n.jpg?_nc_cat=107&_nc_sid=07e735&_nc_ohc=YgvhJmx1kPUAX8LUjIQ&_nc_ht=scontent.fhan5-6.fna&oh=e10362c20a4a09dde901f9a27406fdca&oe=5F800DBD",
+      "statusOrError": "HTTP 403"
+    },
+    {
+      "postSlug": "out-now-new-bundesliga-stadium-pack",
+      "originalUrl": "https://scontent.fhan5-3.fna.fbcdn.net/v/t1.0-9/118731460_320653525710065_362851402275697553_n.jpg?_nc_cat=106&_nc_sid=07e735&_nc_ohc=Mdzbf2NAHHcAX_dwzIP&_nc_ht=scontent.fhan5-3.fna&oh=3ebc60246c5b01479255f9c05293dc71&oe=5F82D922",
+      "statusOrError": "HTTP 403"
+    },
+    {
+      "postSlug": "pes-2017-new-smokebomb-color-by-pes",
+      "originalUrl": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj-w4wQEH3mux-Hg6-IIN_5ShpME52L0vpH2ayfPCgj_srXUWMuQSD2AxpdxFEfPmdAHweB_mm2vqekrGWgQ10Ul2eTSNdoqjNmR5L3HayxfUr2x7y20ICHSV7QU_JY8QpwW5AfyKNqO5s/w625-h351/THUMBNAIL+OFFICIAL.jpg",
+      "statusOrError": "HTTP 404"
+    },
+    {
+      "postSlug": "buy-pes-2021-at-lowest-rate",
+      "originalUrl": "https://www.lifehacker.com.au/coupons/vfiles/15448/merchant_image-merchant_open_graph.png",
+      "statusOrError": "HTTP 404"
+    },
+    {
+      "postSlug": "new-club-national-logo-on-pitch",
+      "originalUrl": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg1K8p_1fJdtAWMwrnFf2enD18i8GOJnLy3Tk1-869OIfgU_JQ3oH2Y_fBIyVBQBRg9ECg02mjC1p3tnpnC5Mr14uUx-C3wvoi6eJDwJ6SRqapJA3bOIiengTrVJS9UtC_xNw_O13Qkg3c/w439-h247/119612874_426519078316125_8081268239287283535_n.png",
+      "statusOrError": "HTTP 404"
+    },
+    {
+      "postSlug": "new-club-national-logo-on-pitch",
+      "originalUrl": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj7jvZJhyphenhyphen6W6cvvDNNwTPx8YI1RTBngaAIfMIW0uCZn6DQ7nqH_jtvKIxM2E2jg1qTvGrE9O7En_mcsyeAmwV8LTQmxtKV2bC48KhhOpqei6JYB7wqAPXEV1wPt6wSFkq95LrAvcT4TnZ0/w433-h243/119643759_1061288507623981_1155547516690852077_n.png",
+      "statusOrError": "HTTP 404"
+    },
+    {
+      "postSlug": "new-club-national-logo-on-pitch",
+      "originalUrl": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj6gHjQ8k04EqB5zh9ZubelIOME8sGFHi3b0GGEiWl598JstbGR3-zOcdFFSqSGCjZiLQQHwLfJmDeKXLfyYgvwYZkeu8ADfahc2BcVuZ7pICPka4aksP3X8_zeNnWOVDSmEJQzHjXVcKE/w440-h247/119599473_3664414233583402_2344834404669055027_n.png",
+      "statusOrError": "HTTP 404"
+    },
+    {
+      "postSlug": "new-club-national-logo-on-pitch",
+      "originalUrl": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiy_kz_YdiR-kWKcSFjEDwMZDi1r1pFjPxtIH9QqCJDscIGSi_T_lzNoDh5m1PzwdU72-b6sKZk4BVf-WdRLJ-Ckx_ATG2X5sjPMcFpqAEnqybk6vo3Dlh1EPQnYeFciYodbBP2mmDNr70/w546-h307/THUMBNAIL.jpg",
+      "statusOrError": "HTTP 404"
+    },
+    {
+      "postSlug": "new-club-national-logo-on-pitch",
+      "originalUrl": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhXYU1zhK6Ey4q5ZF47V6TBN1l1gAQBqXEysvZs-efFrJVyZrM0jH8AkVFPwlCcyf0nHIyf0BksdRz4G1zuTfBQhJlPeGSXNjX51CQxjUwcJ7PZjAcIXMdd965lgqtOkZLcuR34BFalZ7c/w427-h240/119671383_2043429472457835_969417985799531218_n.png",
+      "statusOrError": "HTTP 404"
+    },
+    {
+      "postSlug": "new-club-national-logo-on-pitch",
+      "originalUrl": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi-FsOZEhCJzg5NEYQFIZcnBrkocoFCxXZFU21NEGNzTQew5mawuTnC_o1nXUZtiLMEYcs4Pbo3vbJ8FfAgASH4s0RSfnizGwzUGw2d94xIc4Wh9gKUZprZ0Ow5yZVqgSNboIWpq5Nak1o/w433-h243/119705651_357459145624856_8974420363263999105_n.png",
+      "statusOrError": "HTTP 404"
+    },
+    {
+      "postSlug": "pes-2017-f21-adboard-v2",
+      "originalUrl": "https://www.pes-patch.com/wp-content/uploads/2020/09/vlcsnap-2020-09-24-20h44m05s731-640x354.png",
+      "statusOrError": "fetch failed"
+    },
+    {
+      "postSlug": "pes-2017-f21-adboard-v2",
+      "originalUrl": "https://www.pes-patch.com/wp-content/uploads/2020/09/vlcsnap-2020-09-24-20h44m15s657-640x354.png",
+      "statusOrError": "fetch failed"
+    },
+    {
+      "postSlug": "pes-2017-f21-adboard-v2",
+      "originalUrl": "https://www.pes-patch.com/wp-content/uploads/2020/09/vlcsnap-2020-09-24-20h44m35s468-640x354.png",
+      "statusOrError": "fetch failed"
+    },
+    {
+      "postSlug": "pes-2021-legends-pack-by-abdulaziz-by",
+      "originalUrl": "https://www.pes-patch.com/wp-content/uploads/buttons/mega.png",
+      "statusOrError": "fetch failed"
+    },
+    {
+      "postSlug": "pes-2021-legends-pack-by-abdulaziz-by",
+      "originalUrl": "https://www.pes-patch.com/wp-content/uploads/2020/09/PES-2021-Legend-Packs-315x276.jpg",
+      "statusOrError": "This operation was aborted"
+    },
+    {
+      "postSlug": "pes-2017-new-tifo-by-hs",
+      "originalUrl": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjl6d8P7ryLdnrt0J0fH5-S2a6Q07EZjHywMasN6_F9raxociloL5VVcIXsR7vE5NtLwbcY9yS6IK8wd6QI-kM8tu8rc0zccEtW2pyOYRTSBZmbhap-NqDX2QNOvhUNZzsBliWHP-PHAPfJ/w640-h360/THUMBNAIL+TIFO.jpg",
+      "statusOrError": "HTTP 404"
+    },
+    {
+      "postSlug": "pes-2017-mega-stadium-server-pack",
+      "originalUrl": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg2jIY4kmWESfWn_EoF74GaeGVkDo1M9_wWDAeAA8kjnjQTIafbq_APgcU_2dE-56ul8uy93AOdX10yb1TOzZh2xpnGTYABwbTpo-l2G-7CuOdcc0m0nE2SlhLLwPYnxk1uWh_MqdzjZF_Q/s16000/THUMBNAIL+MEGA+STADIUM.jpg",
+      "statusOrError": "HTTP 404"
+    },
+    {
+      "postSlug": "gui-for-sider-v3-by-hcs-by-pes-unity",
+      "originalUrl": "https://i0.wp.com/321camtime.com/wp-content/uploads/2018/10/click-here-gif-2-2.gif?fit=300%2C300&ssl=1",
+      "statusOrError": "HTTP 400"
+    },
+    {
+      "postSlug": "manager-face-selector",
+      "originalUrl": "https://scontent.fcok4-1.fna.fbcdn.net/v/t1.0-9/133705668_512742333022248_5969972768719783574_n.jpg?_nc_cat=111&ccb=2&_nc_sid=825194&_nc_ohc=NzSWqcRK_Y8AX_4ieTe&_nc_ht=scontent.fcok4-1.fna&oh=cd7e2ea59cace3bb622cf87a832945c5&oe=600E33A5",
+      "statusOrError": "HTTP 403"
+    }
+  ],
+  "brokenOrSuspiciousLinks": [],
+  "totalPreservedDownloadLinks": 65,
+  "totalCommentsDiscovered": 15,
+  "preservedComments": 11,
+  "filteredSpamComments": 4,
+  "discoveredLabels": [
+    {
+      "label": "PES 2017",
+      "count": 11
+    },
+    {
+      "label": "Tutorial",
+      "count": 2
+    },
+    {
+      "label": "Kitpack",
+      "count": 2
+    },
+    {
+      "label": "PES 2018",
+      "count": 2
+    },
+    {
+      "label": "PES 2017 Scoreboard",
+      "count": 2
+    },
+    {
+      "label": "PES 2017 Tattoopack",
+      "count": 1
+    },
+    {
+      "label": "PES 2017 Facepack",
+      "count": 1
+    },
+    {
+      "label": "Pes 2017 Stadiums",
+      "count": 1
+    },
+    {
+      "label": "PES 2017 Menu",
+      "count": 1
+    },
+    {
+      "label": "PES 2018 Scoreboard",
+      "count": 1
+    },
+    {
+      "label": "PES 2018 Faces",
+      "count": 1
+    },
+    {
+      "label": "Pes 2020",
+      "count": 1
+    },
+    {
+      "label": "TOOLS",
+      "count": 1
+    }
+  ],
+  "normalizedCategories": [
+    {
+      "slug": "stadiums",
+      "name": "Stadiums",
+      "count": 16
+    },
+    {
+      "slug": "tools-and-sider",
+      "name": "Tools & Sider",
+      "count": 9
+    },
+    {
+      "slug": "patches-and-mod-packs",
+      "name": "Patches & Mod Packs",
+      "count": 4
+    },
+    {
+      "slug": "kits",
+      "name": "Kits",
+      "count": 6
+    },
+    {
+      "slug": "faces-and-tattoos",
+      "name": "Faces & Tattoos",
+      "count": 4
+    },
+    {
+      "slug": "scoreboards-and-menus",
+      "name": "Scoreboards & Menus",
+      "count": 7
+    },
+    {
+      "slug": "graphics-and-adboards",
+      "name": "Graphics & Adboards",
+      "count": 11
+    },
+    {
+      "slug": "tutorials",
+      "name": "Tutorials",
+      "count": 3
+    },
+    {
+      "slug": "audio-and-soundtracks",
+      "name": "Audio & Soundtracks",
+      "count": 1
+    },
+    {
+      "slug": "announcements",
+      "name": "Community & Announcements",
+      "count": 4
+    }
+  ],
+  "urlMappingsCount": 80,
+  "postsFlaggedForReview": [
+    {
+      "slug": "stadium-pack-released-added-42",
+      "title": "MV STADIUM PACK RELEASED",
+      "reasons": [
+        "Original Blogger post had an empty <title>; derived display title from body/slug"
+      ]
+    },
+    {
+      "slug": "super-fix-for-mv-stadium-pack-by-maro",
+      "title": "SUPER FIX FOR MV STADIUM PACK BY MARO ZIZO",
+      "reasons": [
+        "Uses link shortener (tii.ai) for original download URL"
+      ]
+    },
+    {
+      "slug": "pes-2017-new-mods-sider-season-20-21",
+      "title": "PES 2017 New Mods Sider Season 20-21 V2_BY.EsLaM",
+      "reasons": [
+        "Uses link shortener (pastelink.net) for original download URL"
+      ]
+    },
+    {
+      "slug": "new-upgrade-for-konami-stadium-by-pes",
+      "title": "NEW UPGRADE FOR KONAMI STADIUM BY PES UNITY",
+      "reasons": [
+        "Uses link shortener (tii.ai) for original download URL"
+      ]
+    },
+    {
+      "slug": "out-now-new-bundesliga-stadium-pack",
+      "title": "OUT NOW!! NEW BUNDESLIGA STADIUM PACK NEXT-GEN V1",
+      "reasons": [
+        "Missing external image (HTTP 403): https://scontent.fhan5-7.fna.fbcdn.net/v/t1.0-9/118932125_325542198554531_2756632438849699807_n.jpg?_nc_cat=100&_nc_sid=07e735&_nc_ohc=OUvv0_Z2kCEAX9Bw1ME&_nc_ht=scontent.fhan5-7.fna&oh=12eb4eecdcc18724f80d81c275649865&oe=5F8331E4",
+        "Missing external image (HTTP 403): https://scontent.fhan5-7.fna.fbcdn.net/v/t1.0-9/118912825_321993408909410_6643284159497869407_n.jpg?_nc_cat=100&_nc_sid=07e735&_nc_ohc=Oww-rywSVl4AX_eW27e&_nc_ht=scontent.fhan5-7.fna&oh=62ff4e1bb08500f3dd4bac42f7a1fa66&oe=5F830D25",
+        "Missing external image (HTTP 403): https://scontent.fhan5-6.fna.fbcdn.net/v/t1.0-9/118702269_321993338909417_6625789832413429221_n.jpg?_nc_cat=107&_nc_sid=07e735&_nc_ohc=YlksagvoVfIAX9Hkc2G&_nc_ht=scontent.fhan5-6.fna&oh=929457eb003e5baee416acf1c238f061&oe=5F821E5A",
+        "Missing external image (HTTP 403): https://scontent.fhan5-2.fna.fbcdn.net/v/t1.0-9/118776247_321557402286344_8478943015196408924_n.jpg?_nc_cat=110&_nc_sid=07e735&_nc_ohc=JO4_kyxzvxwAX9H4C_c&_nc_ht=scontent.fhan5-2.fna&oh=2effea85a6baed1fb3e09d429285a4da&oe=5F828912",
+        "Missing external image (HTTP 403): https://scontent.fhan5-7.fna.fbcdn.net/v/t1.0-9/118701364_321557288953022_979106145988252961_n.jpg?_nc_cat=103&_nc_sid=07e735&_nc_ohc=sBs4hEb7VloAX-m-pWO&_nc_ht=scontent.fhan5-7.fna&oh=4b0f189ab549de76e0ea8b19134e7caa&oe=5F8223DA",
+        "Missing external image (fetch failed): https://scontent.fhan5-4.fna.fbcdn.net/v/t1.0-9/119168916_325548355220582_3975073674736065467_n.jpg?_nc_cat=104&_nc_sid=07e735&_nc_ohc=gYwHK6ZauwYAX_uGzcr&_nc_ht=scontent.fhan5-4.fna&oh=b2e82e87e0bc002e5092fbb1093ee008&oe=5F82D45E",
+        "Missing external image (HTTP 403): https://scontent.fhan5-7.fna.fbcdn.net/v/t1.0-9/118966737_325547265220691_2370907832420233582_n.jpg?_nc_cat=100&_nc_sid=07e735&_nc_ohc=hSEu5avyvM0AX-DJS4d&_nc_ht=scontent.fhan5-7.fna&oh=0fa394aed149fe62bb4db6ac2c446fae&oe=5F7FF7D2",
+        "Missing external image (HTTP 403): https://scontent.fhan5-6.fna.fbcdn.net/v/t1.0-9/118929126_325546018554149_3692401021764754649_n.jpg?_nc_cat=105&_nc_sid=07e735&_nc_ohc=IFunhnXKii8AX8tYiRl&_nc_ht=scontent.fhan5-6.fna&oh=5285045bc458ff7b25b942f9bd853ccb&oe=5F7FB079",
+        "Missing external image (HTTP 403): https://scontent.fhan5-6.fna.fbcdn.net/v/t1.0-9/119163714_325545188554232_679565465525494038_n.jpg?_nc_cat=107&_nc_sid=07e735&_nc_ohc=YgvhJmx1kPUAX8LUjIQ&_nc_ht=scontent.fhan5-6.fna&oh=e10362c20a4a09dde901f9a27406fdca&oe=5F800DBD",
+        "Missing external image (HTTP 403): https://scontent.fhan5-3.fna.fbcdn.net/v/t1.0-9/118731460_320653525710065_362851402275697553_n.jpg?_nc_cat=106&_nc_sid=07e735&_nc_ohc=Mdzbf2NAHHcAX_dwzIP&_nc_ht=scontent.fhan5-3.fna&oh=3ebc60246c5b01479255f9c05293dc71&oe=5F82D922"
+      ]
+    },
+    {
+      "slug": "teams-ball-pack-v1",
+      "title": "Teams Ball Pack V1",
+      "reasons": [
+        "Uses link shortener (gurl.pw) for original download URL"
+      ]
+    },
+    {
+      "slug": "pes-2017-new-smokebomb-color-by-pes",
+      "title": "NEW SMOKE BOMB BY HS",
+      "reasons": [
+        "Title contained combining Unicode diacritics (normalized for display while retaining rawTitle)",
+        "Uses link shortener (stfly.me) for original download URL",
+        "Missing external image (HTTP 404): https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj-w4wQEH3mux-Hg6-IIN_5ShpME52L0vpH2ayfPCgj_srXUWMuQSD2AxpdxFEfPmdAHweB_mm2vqekrGWgQ10Ul2eTSNdoqjNmR5L3HayxfUr2x7y20ICHSV7QU_JY8QpwW5AfyKNqO5s/w625-h351/THUMBNAIL+OFFICIAL.jpg"
+      ]
+    },
+    {
+      "slug": "exterior-view-enabler-for-pes-2017-all",
+      "title": "EXTERIOR VIEW ENABLER FOR PES 2017 ALL STADIUM PACKS",
+      "reasons": [
+        "Uses link shortener (paste.asia) for original download URL"
+      ]
+    },
+    {
+      "slug": "gfm-stadium-pack-2nd-test-log",
+      "title": "GFM STADIUM PACK 2ND TEST LOG",
+      "reasons": [
+        "Title contained combining Unicode diacritics (normalized for display while retaining rawTitle)"
+      ]
+    },
+    {
+      "slug": "buy-pes-2021-at-lowest-rate",
+      "title": "BUY PES 2021 AT LOWEST RATE",
+      "reasons": [
+        "Missing external image (HTTP 404): https://www.lifehacker.com.au/coupons/vfiles/15448/merchant_image-merchant_open_graph.png"
+      ]
+    },
+    {
+      "slug": "pes-2017-pes-20-fantasy-tunnels",
+      "title": "PES 2017 PES 21 FANTASY TUNNELS",
+      "reasons": [
+        "Uses link shortener (tii.ai) for original download URL"
+      ]
+    },
+    {
+      "slug": "new-club-national-logo-on-pitch",
+      "title": "NEW CLUB & NATIONAL LOGO ON PITCH",
+      "reasons": [
+        "Title contained combining Unicode diacritics (normalized for display while retaining rawTitle)",
+        "Missing external image (HTTP 404): https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiy_kz_YdiR-kWKcSFjEDwMZDi1r1pFjPxtIH9QqCJDscIGSi_T_lzNoDh5m1PzwdU72-b6sKZk4BVf-WdRLJ-Ckx_ATG2X5sjPMcFpqAEnqybk6vo3Dlh1EPQnYeFciYodbBP2mmDNr70/w546-h307/THUMBNAIL.jpg",
+        "Missing external image (HTTP 404): https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi-FsOZEhCJzg5NEYQFIZcnBrkocoFCxXZFU21NEGNzTQew5mawuTnC_o1nXUZtiLMEYcs4Pbo3vbJ8FfAgASH4s0RSfnizGwzUGw2d94xIc4Wh9gKUZprZ0Ow5yZVqgSNboIWpq5Nak1o/w433-h243/119705651_357459145624856_8974420363263999105_n.png",
+        "Missing external image (HTTP 404): https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhXYU1zhK6Ey4q5ZF47V6TBN1l1gAQBqXEysvZs-efFrJVyZrM0jH8AkVFPwlCcyf0nHIyf0BksdRz4G1zuTfBQhJlPeGSXNjX51CQxjUwcJ7PZjAcIXMdd965lgqtOkZLcuR34BFalZ7c/w427-h240/119671383_2043429472457835_969417985799531218_n.png",
+        "Missing external image (HTTP 404): https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj7jvZJhyphenhyphen6W6cvvDNNwTPx8YI1RTBngaAIfMIW0uCZn6DQ7nqH_jtvKIxM2E2jg1qTvGrE9O7En_mcsyeAmwV8LTQmxtKV2bC48KhhOpqei6JYB7wqAPXEV1wPt6wSFkq95LrAvcT4TnZ0/w433-h243/119643759_1061288507623981_1155547516690852077_n.png",
+        "Missing external image (HTTP 404): https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg1K8p_1fJdtAWMwrnFf2enD18i8GOJnLy3Tk1-869OIfgU_JQ3oH2Y_fBIyVBQBRg9ECg02mjC1p3tnpnC5Mr14uUx-C3wvoi6eJDwJ6SRqapJA3bOIiengTrVJS9UtC_xNw_O13Qkg3c/w439-h247/119612874_426519078316125_8081268239287283535_n.png",
+        "Missing external image (HTTP 404): https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj6gHjQ8k04EqB5zh9ZubelIOME8sGFHi3b0GGEiWl598JstbGR3-zOcdFFSqSGCjZiLQQHwLfJmDeKXLfyYgvwYZkeu8ADfahc2BcVuZ7pICPka4aksP3X8_zeNnWOVDSmEJQzHjXVcKE/w440-h247/119599473_3664414233583402_2344834404669055027_n.png"
+      ]
+    },
+    {
+      "slug": "pes-2017-f21-adboard-v2",
+      "title": "Pes 2017 F21 Adboard V2",
+      "reasons": [
+        "Title contained combining Unicode diacritics (normalized for display while retaining rawTitle)",
+        "Uses link shortener (cutt.ly) for original download URL",
+        "Missing external image (fetch failed): https://www.pes-patch.com/wp-content/uploads/2020/09/vlcsnap-2020-09-24-20h44m05s731-640x354.png",
+        "Missing external image (fetch failed): https://www.pes-patch.com/wp-content/uploads/2020/09/vlcsnap-2020-09-24-20h44m15s657-640x354.png",
+        "Missing external image (fetch failed): https://www.pes-patch.com/wp-content/uploads/2020/09/vlcsnap-2020-09-24-20h44m35s468-640x354.png"
+      ]
+    },
+    {
+      "slug": "pes-2021-legends-pack-by-abdulaziz-by",
+      "title": "PES 2021 Legends Pack by Abdulaziz",
+      "reasons": [
+        "Missing external image (This operation was aborted): https://www.pes-patch.com/wp-content/uploads/2020/09/PES-2021-Legend-Packs-315x276.jpg",
+        "Missing external image (fetch failed): https://www.pes-patch.com/wp-content/uploads/buttons/mega.png"
+      ]
+    },
+    {
+      "slug": "pes-2017-substitution-board-serie-2020",
+      "title": "PES 2017 SUBSTITUTION BOARD SERIE A 2020",
+      "reasons": [
+        "Uses link shortener (freenote.biz) for original download URL"
+      ]
+    },
+    {
+      "slug": "pes-2017-new-gate-entrance-laliga",
+      "title": "Pes 2017 New Gate Entrance Laliga Santander (With Black Lives Matter Logo)",
+      "reasons": [
+        "Title contained combining Unicode diacritics (normalized for display while retaining rawTitle)",
+        "Uses link shortener (ouo.io) for original download URL"
+      ]
+    },
+    {
+      "slug": "pes-2017-new-emirates-stadium-with",
+      "title": "PES 2017 | NEW EMIRATES STADIUM WITH EXTERIOR MOD 2020",
+      "reasons": [
+        "Title contained combining Unicode diacritics (normalized for display while retaining rawTitle)"
+      ]
+    },
+    {
+      "slug": "unity-kitpack-2021-by-pes-unity-for-pes",
+      "title": "Unity kitpack 2021 By Pes Unity For Pes 2017 590+ kits",
+      "reasons": [
+        "Uses link shortener (cutt.ly) for original download URL"
+      ]
+    },
+    {
+      "slug": "pes-2013-to-pes-2021-force-close-tool",
+      "title": "Pes 2013 To Pes 2021 Force Close tool Season 2021",
+      "reasons": [
+        "Uses link shortener (ouo.io) for original download URL"
+      ]
+    },
+    {
+      "slug": "pes-2017-rt-scoreboard-uefa-champion-15",
+      "title": "PES 2017 - RT Scoreboard UEFA Champion League 2021 by Rean Tech",
+      "reasons": [
+        "Exact duplicate of pes-2017-rt-scoreboard-uefa-champion"
+      ]
+    },
+    {
+      "slug": "pes-2017-new-tifo-by-hs",
+      "title": "PES 2017 | NEW TIFO BY HS",
+      "reasons": [
+        "Missing external image (HTTP 404): https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjl6d8P7ryLdnrt0J0fH5-S2a6Q07EZjHywMasN6_F9raxociloL5VVcIXsR7vE5NtLwbcY9yS6IK8wd6QI-kM8tu8rc0zccEtW2pyOYRTSBZmbhap-NqDX2QNOvhUNZzsBliWHP-PHAPfJ/w640-h360/THUMBNAIL+TIFO.jpg"
+      ]
+    },
+    {
+      "slug": "pes-2017-az-stadium-pack-update-season",
+      "title": "PES 2017 Az Stadium Pack Update Season 2021",
+      "reasons": [
+        "Uses link shortener (freenote.biz) for original download URL"
+      ]
+    },
+    {
+      "slug": "pes-2017-new-adboards-converted-from",
+      "title": "Pes 2017 New Animated Adboards Converted From Fifa 21",
+      "reasons": [
+        "Title contained combining Unicode diacritics (normalized for display while retaining rawTitle)"
+      ]
+    },
+    {
+      "slug": "pes-2017-mega-stadium-server-pack",
+      "title": "PES 2017 | MEGA STADIUM SERVER PACK REPACK BY HS | 65+ STADIUM | PREVIEW BY HS",
+      "reasons": [
+        "Missing external image (HTTP 404): https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg2jIY4kmWESfWn_EoF74GaeGVkDo1M9_wWDAeAA8kjnjQTIafbq_APgcU_2dE-56ul8uy93AOdX10yb1TOzZh2xpnGTYABwbTpo-l2G-7CuOdcc0m0nE2SlhLLwPYnxk1uWh_MqdzjZF_Q/s16000/THUMBNAIL+MEGA+STADIUM.jpg"
+      ]
+    },
+    {
+      "slug": "tight-kit-body-mod-by-vaish-season-2021",
+      "title": "Tight Kit Body Mod By Vaish Season 2021",
+      "reasons": [
+        "Uses link shortener (tii.ai) for original download URL"
+      ]
+    },
+    {
+      "slug": "pes-2017-game-play-selector-tool-v10",
+      "title": "Pes 2017 Game Play Selector Tool V1.0",
+      "reasons": [
+        "Uses link shortener (tii.ai) for original download URL"
+      ]
+    },
+    {
+      "slug": "gui-for-sider-v3-by-hcs-by-pes-unity",
+      "title": "GUI For Sider V3 By HCS By Pes Unity",
+      "reasons": [
+        "Uses link shortener (exe.app) for original download URL",
+        "Missing external image (HTTP 400): https://i0.wp.com/321camtime.com/wp-content/uploads/2018/10/click-here-gif-2-2.gif?fit=300%2C300&ssl=1"
+      ]
+    },
+    {
+      "slug": "manager-face-selector",
+      "title": "Manager Face Selector",
+      "reasons": [
+        "Uses link shortener (tii.ai) for original download URL",
+        "Missing external image (HTTP 403): https://scontent.fcok4-1.fna.fbcdn.net/v/t1.0-9/133705668_512742333022248_5969972768719783574_n.jpg?_nc_cat=111&ccb=2&_nc_sid=825194&_nc_ohc=NzSWqcRK_Y8AX_4ieTe&_nc_ht=scontent.fcok4-1.fna&oh=cd7e2ea59cace3bb622cf87a832945c5&oe=600E33A5"
+      ]
+    },
+    {
+      "slug": "colosal-enhancer-v1",
+      "title": "Colosal Enhancer V1",
+      "reasons": [
+        "Uses link shortener (tii.ai) for original download URL",
+        "Uses link shortener (tii.ai) for original download URL"
+      ]
+    },
+    {
+      "slug": "makidans-glossy-log-v1",
+      "title": "Makidans Glossy Logo V1",
+      "reasons": [
+        "Uses link shortener (tii.ai) for original download URL"
+      ]
+    },
+    {
+      "slug": "of-changer-v1",
+      "title": "OF CHANGER V1",
+      "reasons": [
+        "Uses link shortener (tii.ai) for original download URL"
+      ]
+    },
+    {
+      "slug": "new-premier-league-gate-like-fifa-21",
+      "title": "NEW PREMIER LEAGUE GATE LIKE FIFA 21",
+      "reasons": [
+        "Uses link shortener (tii.ai) for original download URL"
+      ]
+    },
+    {
+      "slug": "next-gen-premier-league-mod-pack-2021",
+      "title": "NEXT GEN PREMIER LEAGUE MOD PACK 2021 SPECIAL EDITION",
+      "reasons": [
+        "Uses link shortener (tii.ai) for original download URL"
+      ]
+    },
+    {
+      "slug": "face-id-changer",
+      "title": "Face Id Changer",
+      "reasons": [
+        "Uses link shortener (tii.ai) for original download URL"
+      ]
+    },
+    {
+      "slug": "efootball-pes-2022-adboard-unofficial",
+      "title": "Efootball Pes 2022 Adboard Unofficial",
+      "reasons": [
+        "Uses link shortener (tii.ai) for original download URL"
+      ]
+    },
+    {
+      "slug": "estadio-do-bonfim-portigal-by-pes-unity",
+      "title": "Estadio Do Bonfim Portigal By Pes Unity",
+      "reasons": [
+        "Uses link shortener (tii.ai) for original download URL",
+        "Uses link shortener (ouo.io) for original download URL"
+      ]
+    },
+    {
+      "slug": "xxxtentacion-sound-track-pack-for-pes",
+      "title": "XXXTENTACION SOUND TRACK PACK FOR PES 2017",
+      "reasons": [
+        "Uses link shortener (tei.ai) for original download URL"
+      ]
+    },
+    {
+      "slug": "new-tottenham-hotspur-pressroom-and",
+      "title": "NEW TOTTENHAM HOTSPUR PRESSROOM AND CHAIRS FOR PES 2017 2023",
+      "reasons": [
+        "Contains legacy Blogger-hosted video iframe (blogger.com/video.g)",
+        "Uses link shortener (clk.today) for original download URL"
+      ]
+    }
+  ]
+}

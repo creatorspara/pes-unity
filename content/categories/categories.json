@@ -1,0 +1,176 @@
+[
+  {
+    "slug": "stadiums",
+    "name": "Stadiums",
+    "kind": "normalized",
+    "description": "Custom stadium packs, stadium server repacks, exterior views, turf, pressrooms, and tunnel upgrades.",
+    "postCount": 16
+  },
+  {
+    "slug": "tools-and-sider",
+    "name": "Tools & Sider",
+    "kind": "normalized",
+    "description": "Gameplay selectors, face ID changers, option file changers, Sider GUI modules, and patch utilities.",
+    "postCount": 9
+  },
+  {
+    "slug": "patches-and-mod-packs",
+    "name": "Patches & Mod Packs",
+    "kind": "normalized",
+    "description": "All-in-one season packs, Next-Gen league mod packs, legends packs, and full sider setups.",
+    "postCount": 4
+  },
+  {
+    "slug": "kits",
+    "name": "Kits",
+    "kind": "normalized",
+    "description": "Club and national team kitpacks, tight kit body mods, fonts, and season uniform updates.",
+    "postCount": 6
+  },
+  {
+    "slug": "faces-and-tattoos",
+    "name": "Faces & Tattoos",
+    "kind": "normalized",
+    "description": "Player facepacks, manager faces, and realistic player tattoo packs converted across PES editions.",
+    "postCount": 4
+  },
+  {
+    "slug": "scoreboards-and-menus",
+    "name": "Scoreboards & Menus",
+    "kind": "normalized",
+    "description": "Broadcast scoreboards, substitution boards, graphic menus, league entrances, and gate mods.",
+    "postCount": 7
+  },
+  {
+    "slug": "graphics-and-adboards",
+    "name": "Graphics & Adboards",
+    "kind": "normalized",
+    "description": "Visual enhancers, animated adboards, glossy club logos, pitch logos, match balls, tifos, and smoke mods.",
+    "postCount": 11
+  },
+  {
+    "slug": "tutorials",
+    "name": "Tutorials",
+    "kind": "normalized",
+    "description": "Step-by-step installation guides, Sider CPK usage walkthroughs, and tifo creation tutorials.",
+    "postCount": 3
+  },
+  {
+    "slug": "audio-and-soundtracks",
+    "name": "Audio & Soundtracks",
+    "kind": "normalized",
+    "description": "Custom soundtrack packs and in-game menu audio compilations.",
+    "postCount": 1
+  },
+  {
+    "slug": "announcements",
+    "name": "Community & Announcements",
+    "kind": "normalized",
+    "description": "PES Unity platform updates, logo inaugurations, test logs, and community announcements.",
+    "postCount": 4
+  },
+  {
+    "slug": "pes-2017",
+    "name": "PES 2017",
+    "kind": "label",
+    "originalLabel": "PES 2017",
+    "description": "Original PES Unity Blogger label \"PES 2017\" archive (11 preserved posts).",
+    "postCount": 11
+  },
+  {
+    "slug": "tutorial",
+    "name": "Tutorial",
+    "kind": "label",
+    "originalLabel": "Tutorial",
+    "description": "Original PES Unity Blogger label \"Tutorial\" archive (2 preserved posts).",
+    "postCount": 2
+  },
+  {
+    "slug": "kitpack",
+    "name": "Kitpack",
+    "kind": "label",
+    "originalLabel": "Kitpack",
+    "description": "Original PES Unity Blogger label \"Kitpack\" archive (2 preserved posts).",
+    "postCount": 2
+  },
+  {
+    "slug": "pes-2018",
+    "name": "PES 2018",
+    "kind": "label",
+    "originalLabel": "PES 2018",
+    "description": "Original PES Unity Blogger label \"PES 2018\" archive (2 preserved posts).",
+    "postCount": 2
+  },
+  {
+    "slug": "pes-2017-scoreboard",
+    "name": "PES 2017 Scoreboard",
+    "kind": "label",
+    "originalLabel": "PES 2017 Scoreboard",
+    "description": "Original PES Unity Blogger label \"PES 2017 Scoreboard\" archive (2 preserved posts).",
+    "postCount": 2
+  },
+  {
+    "slug": "pes-2017-tattoopack",
+    "name": "PES 2017 Tattoopack",
+    "kind": "label",
+    "originalLabel": "PES 2017 Tattoopack",
+    "description": "Original PES Unity Blogger label \"PES 2017 Tattoopack\" archive (1 preserved posts).",
+    "postCount": 1
+  },
+  {
+    "slug": "pes-2017-facepack",
+    "name": "PES 2017 Facepack",
+    "kind": "label",
+    "originalLabel": "PES 2017 Facepack",
+    "description": "Original PES Unity Blogger label \"PES 2017 Facepack\" archive (1 preserved posts).",
+    "postCount": 1
+  },
+  {
+    "slug": "pes-2017-stadiums",
+    "name": "Pes 2017 Stadiums",
+    "kind": "label",
+    "originalLabel": "Pes 2017 Stadiums",
+    "description": "Original PES Unity Blogger label \"Pes 2017 Stadiums\" archive (1 preserved posts).",
+    "postCount": 1
+  },
+  {
+    "slug": "pes-2017-menu",
+    "name": "PES 2017 Menu",
+    "kind": "label",
+    "originalLabel": "PES 2017 Menu",
+    "description": "Original PES Unity Blogger label \"PES 2017 Menu\" archive (1 preserved posts).",
+    "postCount": 1
+  },
+  {
+    "slug": "pes-2018-scoreboard",
+    "name": "PES 2018 Scoreboard",
+    "kind": "label",
+    "originalLabel": "PES 2018 Scoreboard",
+    "description": "Original PES Unity Blogger label \"PES 2018 Scoreboard\" archive (1 preserved posts).",
+    "postCount": 1
+  },
+  {
+    "slug": "pes-2018-faces",
+    "name": "PES 2018 Faces",
+    "kind": "label",
+    "originalLabel": "PES 2018 Faces",
+    "description": "Original PES Unity Blogger label \"PES 2018 Faces\" archive (1 preserved posts).",
+    "postCount": 1
+  },
+  {
+    "slug": "pes-2020",
+    "name": "Pes 2020",
+    "kind": "label",
+    "originalLabel": "Pes 2020",
+    "description": "Original PES Unity Blogger label \"Pes 2020\" archive (1 preserved posts).",
+    "postCount": 1
+  },
+  {
+    "slug": "tools",
+    "name": "TOOLS",
+    "kind": "label",
+    "originalLabel": "TOOLS",
+    "description": "Original PES Unity Blogger label \"TOOLS\" archive (1 preserved posts).",
+    "postCount": 1
+  }
+]
