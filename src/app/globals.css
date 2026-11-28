@@ -1,0 +1,201 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #090a0c;
+  --bg-surface: #111318;
+  --bg-elevated: #171a21;
+  --bg-hover: #1f242e;
+  --text-primary: #f4f5f7;
+  --text-secondary: #b2b8c4;
+  --text-muted: #848c9c;
+  --accent-primary: #d9232e;
+  --accent-hover: #b91c26;
+  --accent-text: #f87171;
+  --border-subtle: #232732;
+  --border-strong: #323846;
+  --status-success: #22c55e;
+  --status-warning: #f59e0b;
+}
+
+@theme inline {
+  --font-display: var(--font-barlow-condensed), "Barlow Condensed", sans-serif;
+  --font-body: var(--font-barlow), "Barlow", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
+}
+
+html {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Visible WCAG AA focus states across all interactive controls */
+:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Preserved Blogger Article Prose Styling */
+.article-prose {
+  color: var(--text-secondary);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.article-prose h1,
+.article-prose h2,
+.article-prose h3,
+.article-prose h4 {
+  font-family: var(--font-display);
+  color: var(--text-primary);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  margin-top: 1.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.article-prose h2 {
+  font-size: 1.625rem;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 0.4rem;
+}
+
+.article-prose h3 {
+  font-size: 1.35rem;
+}
+
+.article-prose p {
+  margin-bottom: 1rem;
+}
+
+.article-prose b,
+.article-prose strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.article-prose a {
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 150ms ease;
+}
+
+.article-prose a:hover {
+  color: var(--text-primary);
+}
+
+.article-prose ul,
+.article-prose ol {
+  margin: 0.9rem 0 1.25rem 1.35rem;
+}
+
+.article-prose ul {
+  list-style-type: disc;
+}
+
+.article-prose ol {
+  list-style-type: decimal;
+}
+
+.article-prose li {
+  margin-bottom: 0.4rem;
+}
+
+.article-prose table {
+  width: 100%;
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 1.25rem 0;
+  font-size: 0.9375rem;
+}
+
+.article-prose th,
+.article-prose td {
+  border: 1px solid var(--border-subtle);
+  padding: 0.625rem 0.875rem;
+  text-align: left;
+}
+
+.article-prose th {
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.article-prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.25rem auto;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-elevated);
+}
+
+.article-prose [data-align="center"] {
+  text-align: center;
+}
+
+.article-prose .video-embed-wrapper {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%;
+  height: 0;
+  margin: 1.5rem 0;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background-color: #050608;
+}
+
+.article-prose .video-embed-wrapper iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.article-prose .video-fallback-note {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.article-prose .migrated-image-unavailable {
+  margin: 1rem 0;
+  padding: 0.875rem 1rem;
+  border-radius: 8px;
+  border: 1px dashed var(--border-strong);
+  background-color: var(--bg-elevated);
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  text-align: center;
+}
