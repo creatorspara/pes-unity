@@ -8,6 +8,7 @@ import { DownloadPanel } from "@/components/downloads/DownloadPanel";
 import { AdsterraBanner } from "@/components/ads/AdsterraBanner";
 import { AdsterraNative } from "@/components/ads/AdsterraNative";
 import { ResponsiveAdBanner } from "@/components/ads/ResponsiveAdBanner";
+import { SponsoredDirectLink } from "@/components/ads/SponsoredDirectLink";
 import {
   getAdjacentPosts,
   getAllPostsIncludingDuplicates,
@@ -193,6 +194,9 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
                   <span className="font-semibold text-[#31C48D]">PES Unity Safe</span>
                 </div>
               </div>
+
+              {/* Sponsored Partner Card */}
+              <SponsoredDirectLink variant="card" />
             </div>
           </aside>
         </div>

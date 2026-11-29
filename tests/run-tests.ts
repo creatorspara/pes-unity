@@ -247,6 +247,16 @@ async function runTests() {
   assert.equal(banners["320x50"].width, 320);
   assert.equal(banners["320x50"].height, 50);
 
+  // Validate Direct / Social Advertising Destination Link
+  console.log("[PES Unity Tests] Testing Direct / Social advertising link configuration...");
+  assert.equal(ADSTERRA_CONFIG.directLink.enabled, true, "Direct link must be enabled");
+  assert.equal(
+    ADSTERRA_CONFIG.directLink.url,
+    "https://araplhn.org/4/1d491c719356f757de40d7dc5e167950",
+    "Direct link URL must match exact requested advertising destination"
+  );
+  assert.ok(ADSTERRA_CONFIG.directLink.url.startsWith("https://"), "Direct link must use secure HTTPS protocol");
+
   console.log("[PES Unity Tests] ALL ASSERTIONS PASSED.");
 }
 

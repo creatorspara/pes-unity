@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BrandLogo } from "@/components/shared/BrandLogo";
+import { SponsoredDirectLink } from "@/components/ads/SponsoredDirectLink";
 import { getAllCategorySummaries } from "@/lib/content";
 
 const HIGHLIGHT_LINKS = [
@@ -127,6 +128,7 @@ export function Footer() {
             >
               Original Blogger Archive
             </a>
+            <SponsoredDirectLink variant="footer" />
           </div>
         </div>
       </div>

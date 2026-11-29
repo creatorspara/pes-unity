@@ -7,6 +7,13 @@ export interface AdsterraBannerConfig {
 
 export type AdBannerFormat = "160x300" | "468x60" | "728x90" | "320x50";
 
+export interface AdsterraDirectLinkConfig {
+  enabled: boolean;
+  url: string;
+  label: string;
+  shortLabel: string;
+}
+
 export interface AdsterraConfig {
   enabled: boolean;
   socialBar: {
@@ -22,6 +29,7 @@ export interface AdsterraConfig {
     containerId: string;
     scriptUrl: string;
   };
+  directLink: AdsterraDirectLinkConfig;
   banners: Record<AdBannerFormat, AdsterraBannerConfig>;
 }
 
@@ -46,6 +54,14 @@ export const ADSTERRA_CONFIG: AdsterraConfig = {
     enabled: true,
     containerId: "container-23c3a4cc568a89d1846694c61794e1a9",
     scriptUrl: "https://bauval.org/21/23c3a4cc568a89d1846694c61794e1a9",
+  },
+
+  // D. Direct Advertising / Social Link — ENABLED as a clickable destination
+  directLink: {
+    enabled: true,
+    url: "https://araplhn.org/4/1d491c719356f757de40d7dc5e167950",
+    label: "Explore Gaming Deals & Partner Offers",
+    shortLabel: "Sponsored Partner",
   },
 
   // Standard Display Iframe Banners

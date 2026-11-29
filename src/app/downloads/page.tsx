@@ -4,6 +4,7 @@ import Link from "next/link";
 import { DownloadsFilterClient } from "@/components/downloads/DownloadsFilterClient";
 import { AdsterraNative } from "@/components/ads/AdsterraNative";
 import { ResponsiveAdBanner } from "@/components/ads/ResponsiveAdBanner";
+import { SponsoredDirectLink } from "@/components/ads/SponsoredDirectLink";
 import { getDownloadPosts } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -50,6 +51,7 @@ export default function DownloadsPage() {
         </div>
         <ResponsiveAdBanner desktopFormat="728x90" mobileFormat="320x50" className="mb-4" />
         <AdsterraNative />
+        <SponsoredDirectLink variant="banner" className="mt-4" />
       </section>
 
       {downloadPosts.length > 0 ? (
