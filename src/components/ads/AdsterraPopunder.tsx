@@ -1,34 +1,33 @@
 "use client";
 
-import { useEffect } from "react";
+import Script from "next/script";
 import { ADSTERRA_CONFIG } from "@/config/ads";
 
-const SCRIPT_ID = "adsterra-popunder";
-
 /**
- * Adsterra Popunder Script
- * DISABLED BY DEFAULT as required by configuration.
- * Will only load when ADSTERRA_CONFIG.popunder.enabled === true.
+ * Adsterra Popunder Ad Script
+ * Integration: JavaScript SYNC / afterInteractive (Next.js lifecycle)
+ *
+ * Exact Script:
+ * <script data-cfasync="false" src="https://abscloud.org/1/5eaf6cc88d27e2bdca76a02f9c173e9d"></script>
+ *
+ * Lifecycle & Safeguards:
+ * - Uses Next.js Script manager with unique ID "adsterra-popunder"
+ * - Injected once per page/document lifecycle
+ * - Deduplicated across React re-renders and client route transitions
+ * - Passes data-cfasync="false"
+ * - Does not intercept downloads or create custom forced redirects
  */
 export function AdsterraPopunder() {
-  useEffect(() => {
-    // Explicit guard: Popunder is strictly disabled by default
-    if (!ADSTERRA_CONFIG.enabled || !ADSTERRA_CONFIG.popunder.enabled) {
-      return;
-    }
+  if (!ADSTERRA_CONFIG.enabled || !ADSTERRA_CONFIG.popunder.enabled) {
+    return null;
+  }
 
-    if (document.getElementById(SCRIPT_ID)) {
-      return;
-    }
-
-    const script = document.createElement("script");
-    script.id = SCRIPT_ID;
-    script.src = ADSTERRA_CONFIG.popunder.scriptUrl;
-    script.setAttribute("data-cfasync", "false");
-    script.async = true;
-
-    document.body.appendChild(script);
-  }, []);
-
-  return null;
+  return (
+    <Script
+      id="adsterra-popunder"
+      src={ADSTERRA_CONFIG.popunder.scriptUrl}
+      strategy="afterInteractive"
+      data-cfasync="false"
+    />
+  );
 }

@@ -125,3 +125,6 @@ export function SponsoredDirectLink({
     </div>
   );
 }
+
+// Convenient alias matching Adsterra Smartlink naming
+export { SponsoredDirectLink as SponsoredSmartlink };

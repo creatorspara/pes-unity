@@ -8,6 +8,7 @@ import { HeroSection } from "@/components/homepage/HeroSection";
 import { SearchBar } from "@/components/search/SearchBar";
 import { AdsterraNative } from "@/components/ads/AdsterraNative";
 import { ResponsiveAdBanner } from "@/components/ads/ResponsiveAdBanner";
+import { SponsoredDirectLink } from "@/components/ads/SponsoredDirectLink";
 import {
   getAllCategorySummaries,
   getAllPosts,
@@ -203,6 +204,11 @@ export default function HomePage() {
 
         {/* Mid-Page Native Ad Banner */}
         <AdsterraNative className="my-14" />
+
+        {/* Sponsored Gaming Partner Link */}
+        <div className="mx-auto -mt-6 mb-14 max-w-4xl">
+          <SponsoredDirectLink variant="banner" />
+        </div>
 
         {/* Browse Categories */}
         {categories.length > 0 && (

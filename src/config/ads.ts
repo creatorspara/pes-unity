@@ -30,6 +30,7 @@ export interface AdsterraConfig {
     scriptUrl: string;
   };
   directLink: AdsterraDirectLinkConfig;
+  smartlink: AdsterraDirectLinkConfig;
   banners: Record<AdBannerFormat, AdsterraBannerConfig>;
 }
 
@@ -43,9 +44,9 @@ export const ADSTERRA_CONFIG: AdsterraConfig = {
     scriptUrl: "https://bauval.org/14/491807f6306dcc65df73c8e0d77e16f6",
   },
 
-  // B. Popunder — DISABLED BY DEFAULT as required. Toggle to true to enable.
+  // B. Popunder — ENABLED (Adsterra JavaScript SYNC Popunder)
   popunder: {
-    enabled: false,
+    enabled: true,
     scriptUrl: "https://abscloud.org/1/5eaf6cc88d27e2bdca76a02f9c173e9d",
   },
 
@@ -56,7 +57,15 @@ export const ADSTERRA_CONFIG: AdsterraConfig = {
     scriptUrl: "https://bauval.org/21/23c3a4cc568a89d1846694c61794e1a9",
   },
 
-  // D. Direct Advertising / Social Link — ENABLED as a clickable destination
+  // D. Adsterra Smartlink / Direct Link — ENABLED as a clickable sponsored destination
+  smartlink: {
+    enabled: true,
+    url: "https://araplhn.org/4/1d491c719356f757de40d7dc5e167950",
+    label: "Explore Gaming Deals & Partner Offers",
+    shortLabel: "Sponsored Partner",
+  },
+
+  // Direct Link alias pointing to the same Smartlink configuration
   directLink: {
     enabled: true,
     url: "https://araplhn.org/4/1d491c719356f757de40d7dc5e167950",

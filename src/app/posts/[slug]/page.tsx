@@ -154,6 +154,11 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
             {/* Mid-content banner (468x60 desktop / 320x50 mobile) */}
             <ResponsiveAdBanner desktopFormat="468x60" mobileFormat="320x50" />
 
+            {/* Mobile/Tablet Sponsored Smartlink Placement */}
+            <div className="block lg:hidden">
+              <SponsoredDirectLink variant="banner" />
+            </div>
+
             <PostContent
               title={post.title}
               cleanHtml={post.cleanHtml}
