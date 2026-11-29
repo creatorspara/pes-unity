@@ -1,5 +1,12 @@
 [
   {
+    "slug": "tools-and-sider",
+    "name": "Tools & Sider",
+    "kind": "normalized",
+    "description": "Gameplay selectors, face ID changers, option file changers, Sider GUI modules, patch utilities, and trainer software.",
+    "postCount": 1
+  },
+  {
     "slug": "announcements",
     "name": "Community & Announcements",
     "kind": "normalized",

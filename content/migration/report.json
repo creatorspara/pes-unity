@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-11-29T11:46:56+05:30",
+  "generatedAt": "2026-11-29T13:14:00+05:30",
   "source": "blogger-public-feed",
   "totalDiscoveredPosts": 0,
-  "successfullyImportedPosts": 1,
-  "uniqueCanonicalPosts": 1,
+  "successfullyImportedPosts": 2,
+  "uniqueCanonicalPosts": 2,
   "failedImports": [],
   "duplicatePosts": [],
-  "totalImageReferences": 1,
-  "uniqueExternalImages": 1,
+  "totalImageReferences": 2,
+  "uniqueExternalImages": 2,
   "base64ImagesExtracted": 0,
-  "downloadedLocalImages": 1,
+  "downloadedLocalImages": 2,
   "missingImages": [],
   "brokenOrSuspiciousLinks": [],
-  "totalPreservedDownloadLinks": 0,
+  "totalPreservedDownloadLinks": 1,
   "totalCommentsDiscovered": 0,
   "preservedComments": 0,
   "filteredSpamComments": 0,
@@ -20,15 +20,28 @@
     {
       "label": "Announcements",
       "count": 1
+    },
+    {
+      "label": "Tools",
+      "count": 1
+    },
+    {
+      "label": "SP Football Life",
+      "count": 1
     }
   ],
   "normalizedCategories": [
+    {
+      "slug": "tools-and-sider",
+      "name": "Tools & Sider",
+      "count": 1
+    },
     {
       "slug": "announcements",
       "name": "Community & Announcements",
       "count": 1
     }
   ],
-  "urlMappingsCount": 5,
+  "urlMappingsCount": 6,
   "postsFlaggedForReview": []
 }

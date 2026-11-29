@@ -21,11 +21,11 @@ async function runTests() {
   console.log("[PES Unity Tests] Starting content, media, and routing assertions...");
 
   const postsDir = path.join(process.cwd(), "content", "posts");
-  const postFiles = fs.existsSync(postsDir) ? fs.readdirSync(postsDir) : [];
+  const postFiles = fs.existsSync(postsDir) ? fs.readdirSync(postsDir).sort() : [];
   assert.deepEqual(
     postFiles,
-    ["pes-unity-is-back.json"],
-    `Expected only pes-unity-is-back.json in content/posts, found: ${postFiles.join(", ")}`
+    ["pes-unity-is-back.json", "sp-football-life-2027-trainer-v1.json"],
+    `Expected pes-unity-is-back.json and sp-football-life-2027-trainer-v1.json in content/posts, found: ${postFiles.join(", ")}`
   );
 
   const legacyMigratedImagesDir = path.join(process.cwd(), "public", "images", "migrated");
@@ -37,8 +37,26 @@ async function runTests() {
 
   const allIncludingDups = getAllPostsIncludingDuplicates();
   const uniquePosts = getAllPosts();
-  assert.equal(allIncludingDups.length, 1, `Expected 1 post total, got ${allIncludingDups.length}`);
-  assert.equal(uniquePosts.length, 1, `Expected 1 unique post, got ${uniquePosts.length}`);
+  assert.equal(allIncludingDups.length, 2, `Expected 2 posts total, got ${allIncludingDups.length}`);
+  assert.equal(uniquePosts.length, 2, `Expected 2 unique posts, got ${uniquePosts.length}`);
+
+  // Verify the trainer post exists and has correct data
+  const trainerPost = getPostBySlug("sp-football-life-2027-trainer-v1");
+  assert.ok(trainerPost, "Expected sp-football-life-2027-trainer-v1 post to exist");
+  assert.ok(trainerPost.title.includes("Trainer"), `Unexpected trainer post title: ${trainerPost.title}`);
+  assert.equal(trainerPost.downloads.length, 1, "Expected 1 download link on trainer post");
+  assert.equal(trainerPost.downloads[0].url, "https://shrinkme.click/FL27_TRAINER1");
+  assert.equal(trainerPost.passwords.length, 1, "Expected 1 password on trainer post");
+  assert.equal(trainerPost.passwords[0], "https://shrinkme.click/FL27_TRAINER1");
+  assert.equal(trainerPost.primaryCategorySlug, "tools-and-sider");
+  assert.equal(trainerPost.gameEdition, "SP Football Life");
+  assert.ok(trainerPost.featuredImage?.status === "local" && trainerPost.featuredImage.localPath);
+  const absTrainerImg = path.join(
+    process.cwd(),
+    "public",
+    trainerPost.featuredImage.localPath.replace(/^\//, "")
+  );
+  assert.ok(fs.existsSync(absTrainerImg), `Missing trainer cover image file: ${absTrainerImg}`);
 
   const backPost = getPostBySlug("pes-unity-is-back");
   assert.ok(backPost, "Expected pes-unity-is-back post to exist");
@@ -78,28 +96,33 @@ async function runTests() {
 
   // Verify categories resolve cleanly and contain real posts
   const categories = getAllCategorySummaries();
-  assert.equal(categories.length, 1, `Expected 1 active category, got ${categories.length}`);
-  assert.equal(categories[0].slug, "announcements");
-  const resolved = getCategoryBySlug("announcements");
-  assert.ok(resolved && resolved.posts.length === 1, "Category route announcements must resolve 1 post");
+  assert.ok(categories.length >= 2, `Expected at least 2 active categories, got ${categories.length}`);
+  const catSlugs = categories.map((c) => c.slug);
+  assert.ok(catSlugs.includes("tools-and-sider"), "Expected tools-and-sider category");
+  assert.ok(catSlugs.includes("announcements"), "Expected announcements category");
+  const resolvedTools = getCategoryBySlug("tools-and-sider");
+  assert.ok(resolvedTools && resolvedTools.posts.length === 1, "Category route tools-and-sider must resolve 1 post");
+  const resolvedAnnouncements = getCategoryBySlug("announcements");
+  assert.ok(resolvedAnnouncements && resolvedAnnouncements.posts.length === 1, "Category route announcements must resolve 1 post");
 
-  // Verify downloads/tutorials/related/adjacent helpers handle 1-post catalog safely
-  assert.equal(getDownloadPosts().length, 0);
+  // Verify downloads/tutorials/related/adjacent helpers
+  assert.equal(getDownloadPosts().length, 1, "Expected 1 downloadable post (trainer)");
   assert.equal(getTutorialPosts().length, 0);
-  assert.deepEqual(getRelatedPosts(backPost, 4), []);
-  assert.deepEqual(getAdjacentPosts(backPost), { previous: null, next: null });
+  const relatedToTrainer = getRelatedPosts(trainerPost, 4);
+  assert.ok(relatedToTrainer.length <= 1);
+  assert.deepEqual(getAdjacentPosts(backPost), { previous: null, next: trainerPost });
 
   const searchIndex = getSearchablePostIndex();
-  assert.equal(searchIndex.length, 1);
-  assert.ok(searchIndex[0].searchText.includes("back"), "Search index must match 'back'");
+  assert.equal(searchIndex.length, 2, "Expected 2 entries in search index");
+  assert.ok(searchIndex.some((item) => item.searchText.includes("trainer")), "Search index must match 'trainer'");
 
   const team = getTeamMembers();
   assert.ok(team.length >= 5, "Expected PES Unity team members to remain configured");
 
   const report = getMigrationReport();
   assert.ok(
-    report && report.uniqueCanonicalPosts === 1 && report.downloadedLocalImages === 1,
-    "Expected updated platform catalog report reflecting 1 active post"
+    report && report.uniqueCanonicalPosts === 2 && report.downloadedLocalImages === 2,
+    "Expected updated platform catalog report reflecting 2 active posts"
   );
 
   // Verify Paste Store & Subdomain functionality
