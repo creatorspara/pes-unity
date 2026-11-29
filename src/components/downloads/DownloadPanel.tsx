@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertTriangle, Check, Copy, Download, ExternalLink, KeyRound, ShieldCheck } from "lucide-react";
+import { AlertTriangle, Check, Copy, Download, ExternalLink, KeyRound, ShieldCheck, Wifi } from "lucide-react";
 import { useState } from "react";
 import { DownloadButton, resolveDownloadVariant } from "@/components/downloads/DownloadButton";
 import type { MigratedDownload } from "@/types/content";
@@ -141,16 +141,29 @@ export function DownloadPanel({
       )}
 
       {hasShorteners && (
-        <div className="relative z-10 mt-4 flex items-start gap-2.5 rounded-xl border border-white/[0.08] bg-[#0B0D14]/80 p-3.5 text-xs leading-relaxed text-[#8E95B0]">
-          <AlertTriangle
-            className="mt-0.5 h-4 w-4 shrink-0 text-[#F59E0B]"
-            aria-hidden="true"
-          />
-          <p>
-            Buttons above preserve the exact original URLs published by PES Unity (including
-            legacy shorteners and mirror pages where used). Always scan downloaded archives before
-            installing.
-          </p>
+        <div className="relative z-10 mt-4 space-y-2.5">
+          <div className="flex items-start gap-2.5 rounded-xl border border-white/[0.08] bg-[#0B0D14]/80 p-3.5 text-xs leading-relaxed text-[#8E95B0]">
+            <AlertTriangle
+              className="mt-0.5 h-4 w-4 shrink-0 text-[#F59E0B]"
+              aria-hidden="true"
+            />
+            <p>
+              Buttons above preserve the exact original URLs published by PES Unity (including
+              legacy shorteners and mirror pages where used). Always scan downloaded archives before
+              installing.
+            </p>
+          </div>
+          <div className="flex items-start gap-2.5 rounded-xl border border-[#7957FF]/25 bg-[#1B2030]/80 p-3.5 text-xs leading-relaxed text-[#8E95B0]">
+            <Wifi
+              className="mt-0.5 h-4 w-4 shrink-0 text-[#A78BFA]"
+              aria-hidden="true"
+            />
+            <p>
+              <span className="font-semibold text-[#F8FAFC]">Link not opening?</span>{" "}
+              Try using a <span className="font-semibold text-[#A78BFA]">VPN</span> — the download
+              page may be restricted in your region.
+            </p>
+          </div>
         </div>
       )}
     </section>
