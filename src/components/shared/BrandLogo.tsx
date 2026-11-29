@@ -1,50 +1,53 @@
 import Link from "next/link";
 
 interface BrandLogoProps {
-  compact?: boolean;
+  showBadge?: boolean;
 }
 
-export function BrandLogo({ compact = false }: BrandLogoProps) {
+export function BrandLogo({ showBadge = true }: BrandLogoProps) {
   return (
     <Link
       href="/"
-      className="group inline-flex items-center gap-3 rounded-md py-1 pr-2 text-left transition-opacity hover:opacity-95"
+      className="group inline-flex items-center gap-3 rounded-xl py-1 pr-2 text-left transition-opacity hover:opacity-95"
       aria-label="PES Unity Home"
     >
       <svg
-        width="36"
-        height="36"
+        width="34"
+        height="34"
         viewBox="0 0 40 40"
         fill="none"
         aria-hidden="true"
-        className="shrink-0"
+        className="shrink-0 drop-shadow-[0_0_12px_rgba(112,71,255,0.35)]"
       >
-        <path
-          d="M20 2L35 7.5V19.5C35 28.4 28.6 35.8 20 38.5C11.4 35.8 5 28.4 5 19.5V7.5L20 2Z"
-          fill="#171A21"
-          stroke="#323846"
+        <rect
+          x="2"
+          y="2"
+          width="36"
+          height="36"
+          rx="10"
+          fill="#10101A"
+          stroke="#7047FF"
+          strokeOpacity="0.6"
           strokeWidth="1.75"
         />
         <path
-          d="M12 12H24.5C27.2 12 29 13.7 29 16.4C29 19.1 27.2 20.8 24.5 20.8H16.5V28H12V12Z"
-          fill="#F4F5F7"
+          d="M12.5 11.5H23.5C26.5 11.5 28.5 13.3 28.5 16.2C28.5 19.1 26.5 20.9 23.5 20.9H16.5V28.5H12.5V11.5Z"
+          fill="#F8FAFC"
         />
         <path
-          d="M16.5 15.6V17.4H23.5C24.4 17.4 25 16.9 25 16.5C25 16.1 24.4 15.6 23.5 15.6H16.5Z"
-          fill="#171A21"
+          d="M16.5 14.9V17.5H22.8C23.9 17.5 24.6 16.9 24.6 16.2C24.6 15.5 23.9 14.9 22.8 14.9H16.5Z"
+          fill="#10101A"
         />
-        <path
-          d="M21 22.5H28.5L23.5 29.5H18.5L21 22.5Z"
-          fill="#D9232E"
-        />
+        <path d="M21 22.5H28.5L23.5 29H18.2L21 22.5Z" fill="#7047FF" />
       </svg>
-      <div className="flex flex-col leading-none">
-        <span className="font-display text-xl font-extrabold tracking-wide text-[#F4F5F7] sm:text-2xl">
-          PES <span className="text-[#D9232E]">UNITY</span>
+
+      <div className="flex flex-wrap items-center gap-2.5">
+        <span className="font-display text-lg font-bold tracking-tight text-[#F8FAFC] sm:text-xl">
+          PES <span className="text-[#A78BFA]">UNITY</span>
         </span>
-        {!compact && (
-          <span className="mt-0.5 text-[10px] font-semibold tracking-[0.16em] text-[#848C9C] uppercase">
-            Football Mod Archive
+        {showBadge && (
+          <span className="hidden rounded-full border border-[#7047FF]/35 bg-[#7047FF]/12 px-2.5 py-0.5 text-[11px] font-medium text-[#C4B5FD] sm:inline-flex">
+            Football Gaming Community
           </span>
         )}
       </div>

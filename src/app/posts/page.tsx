@@ -16,12 +16,15 @@ export default function PostsIndexPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <header className="mb-8 border-b border-[#232732] pb-6">
-        <h1 className="font-display text-3xl font-extrabold text-[#F4F5F7] sm:text-4xl">
-          Latest Releases &amp; Complete Archive
+      <header className="mb-8 rounded-[20px] border border-white/[0.08] bg-[#10101A]/90 p-6 sm:p-8">
+        <span className="inline-block rounded-full border border-[#7047FF]/35 bg-[#7047FF]/12 px-3 py-1 text-xs font-semibold text-[#C4B5FD]">
+          Complete Mod Archive
+        </span>
+        <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl">
+          Latest Releases &amp; Archive
         </h1>
-        <p className="mt-2 max-w-2xl text-sm text-[#B2B8C4] sm:text-base">
-          Every unique post migrated from PES Unity (2020–2023), organized by game edition,
+        <p className="mt-2 max-w-2xl text-sm text-[#CBD5E1] sm:text-base">
+          Every unique release preserved from PES Unity (2020–2023), organized by game edition,
           category, and release year.
         </p>
       </header>

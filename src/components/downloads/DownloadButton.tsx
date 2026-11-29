@@ -1,0 +1,136 @@
+import { Cloud, ExternalLink, FolderDown, HardDrive, Server, Sparkles } from "lucide-react";
+import type { MigratedDownload } from "@/types/content";
+
+export type DownloadButtonVariant =
+  | "primary"
+  | "google-drive"
+  | "mediafire"
+  | "mega"
+  | "mirror";
+
+export function resolveDownloadVariant(
+  download: MigratedDownload,
+  isFirst: boolean
+): { variant: DownloadButtonVariant; displayTitle: string } {
+  const hay = `${download.provider} ${download.label} ${download.url}`.toLowerCase();
+
+  let providerLabel = "Mirror Download";
+  let variant: DownloadButtonVariant = "mirror";
+
+  if (hay.includes("google drive") || hay.includes("drive.google") || hay.includes("gdrive")) {
+    providerLabel = "Google Drive";
+    variant = "google-drive";
+  } else if (hay.includes("mediafire")) {
+    providerLabel = "MediaFire";
+    variant = "mediafire";
+  } else if (hay.includes("mega.nz") || hay.includes("mega")) {
+    providerLabel = "MEGA";
+    variant = "mega";
+  }
+
+  if (isFirst) {
+    return {
+      variant: "primary",
+      displayTitle:
+        providerLabel !== "Mirror Download"
+          ? `Primary Download (${providerLabel})`
+          : "Primary Download",
+    };
+  }
+
+  return { variant, displayTitle: providerLabel };
+}
+
+interface DownloadButtonProps {
+  download: MigratedDownload;
+  variant: DownloadButtonVariant;
+  displayTitle: string;
+}
+
+function VariantIcon({ variant }: { variant: DownloadButtonVariant }) {
+  switch (variant) {
+    case "primary":
+      return <Sparkles className="h-4 w-4 shrink-0" aria-hidden="true" />;
+    case "google-drive":
+      return <HardDrive className="h-4 w-4 shrink-0 text-[#A78BFA]" aria-hidden="true" />;
+    case "mediafire":
+      return <FolderDown className="h-4 w-4 shrink-0 text-[#A78BFA]" aria-hidden="true" />;
+    case "mega":
+      return <Cloud className="h-4 w-4 shrink-0 text-[#A78BFA]" aria-hidden="true" />;
+    default:
+      return <Server className="h-4 w-4 shrink-0 text-[#A78BFA]" aria-hidden="true" />;
+  }
+}
+
+export function DownloadButton({ download, variant, displayTitle }: DownloadButtonProps) {
+  const isPrimary = variant === "primary";
+
+  const showSubLabel =
+    download.label &&
+    download.label.toLowerCase() !== "download mirror" &&
+    download.label.toLowerCase() !== "download" &&
+    download.label.toLowerCase() !== displayTitle.toLowerCase();
+
+  return (
+    <a
+      href={download.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${displayTitle} (${download.host}) — opens external URL in new tab`}
+      className={
+        isPrimary
+          ? "group flex min-h-[56px] w-full items-center justify-between gap-3 rounded-xl bg-[#7047FF] px-5 py-3 text-white shadow-[0_0_24px_rgba(112,71,255,0.4)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#5B33E6] hover:shadow-[0_0_32px_rgba(112,71,255,0.65)]"
+          : "group flex min-h-[52px] w-full items-center justify-between gap-3 rounded-xl border border-white/[0.14] bg-[#161624]/90 px-4 py-3 text-[#F8FAFC] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#7047FF]/60 hover:bg-[#1E1E32]"
+      }
+    >
+      <div className="flex min-w-0 items-center gap-3">
+        <span
+          className={
+            isPrimary
+              ? "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/15"
+              : "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-[#10101A]"
+          }
+        >
+          <VariantIcon variant={variant} />
+        </span>
+
+        <div className="min-w-0 text-left">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="font-display text-sm font-bold tracking-tight sm:text-base">
+              {displayTitle}
+            </span>
+            <span
+              className={
+                isPrimary
+                  ? "rounded-full bg-white/15 px-2 py-0.5 font-mono text-[10px] font-medium text-white"
+                  : "rounded-full border border-white/[0.08] bg-[#10101A] px-2 py-0.5 font-mono text-[10px] text-[#8E95B0]"
+              }
+            >
+              {download.host}
+            </span>
+          </div>
+          {showSubLabel && (
+            <p
+              className={
+                isPrimary
+                  ? "mt-0.5 truncate text-xs text-white/85"
+                  : "mt-0.5 truncate text-xs text-[#8E95B0]"
+              }
+            >
+              {download.label}
+            </p>
+          )}
+        </div>
+      </div>
+
+      <ExternalLink
+        className={
+          isPrimary
+            ? "h-4 w-4 shrink-0 text-white transition-transform group-hover:translate-x-0.5"
+            : "h-4 w-4 shrink-0 text-[#8E95B0] transition-transform group-hover:translate-x-0.5 group-hover:text-[#A78BFA]"
+        }
+        aria-hidden="true"
+      />
+    </a>
+  );
+}

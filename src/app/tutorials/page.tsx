@@ -1,6 +1,6 @@
 import { BookOpen } from "lucide-react";
 import type { Metadata } from "next";
-import { PostCard } from "@/components/articles/PostCard";
+import { PostGrid } from "@/components/articles/PostGrid";
 import { getAllPosts, getTutorialPosts } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -24,44 +24,36 @@ export default function TutorialsPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <header className="mb-8 border-b border-[#232732] pb-6">
-        <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#F87171]">
-          <BookOpen className="h-4 w-4" aria-hidden="true" />
+      <header className="mb-8 rounded-[20px] border border-white/[0.08] bg-[#10101A]/90 p-6 sm:p-8">
+        <div className="inline-flex items-center gap-2 rounded-full border border-[#7047FF]/35 bg-[#7047FF]/12 px-3 py-1 text-xs font-semibold text-[#C4B5FD]">
+          <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Modding Documentation</span>
         </div>
-        <h1 className="mt-1 font-display text-3xl font-extrabold text-[#F4F5F7] sm:text-4xl">
+        <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl">
           Tutorials &amp; Installation Guides
         </h1>
-        <p className="mt-2 max-w-2xl text-sm text-[#B2B8C4] sm:text-base">
+        <p className="mt-2 max-w-2xl text-sm text-[#CBD5E1] sm:text-base">
           Video walkthroughs and step-by-step setup instructions for Sider, Stadium Server, DP
           File List generation, and tifo creation.
         </p>
       </header>
 
       <section aria-labelledby="core-tutorials-heading">
-        <h2 id="core-tutorials-heading" className="mb-5 font-display text-2xl font-bold text-[#F4F5F7]">
+        <h2 id="core-tutorials-heading" className="mb-5 font-display text-2xl font-bold text-[#F8FAFC]">
           Dedicated Tutorials ({tutorials.length})
         </h2>
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {tutorials.map((post) => (
-            <PostCard key={post.slug} post={post} />
-          ))}
-        </div>
+        <PostGrid posts={tutorials} />
       </section>
 
       {guidePosts.length > 0 && (
-        <section aria-labelledby="setup-guides-heading" className="mt-14">
-          <h2 id="setup-guides-heading" className="mb-2 font-display text-2xl font-bold text-[#F4F5F7]">
-            Releases Featuring Video Previews &amp; Install Walkthroughs
+        <section aria-labelledby="setup-guides-heading" className="mt-16">
+          <h2 id="setup-guides-heading" className="mb-2 font-display text-2xl font-bold text-[#F8FAFC]">
+            Releases Featuring Video Previews &amp; Install Guides
           </h2>
-          <p className="mb-6 text-sm text-[#B2B8C4]">
+          <p className="mb-6 text-sm text-[#8E95B0]">
             Additional PES Unity releases containing detailed setup guides or YouTube previews.
           </p>
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {guidePosts.map((post) => (
-              <PostCard key={post.slug} post={post} />
-            ))}
-          </div>
+          <PostGrid posts={guidePosts} />
         </section>
       )}
     </div>

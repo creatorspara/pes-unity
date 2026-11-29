@@ -60,6 +60,34 @@ export function getDownloadPosts(): MigratedPost[] {
   return getAllPosts().filter((p) => p.downloads.length > 0);
 }
 
+export function getFeaturedDownloadPosts(limit = 4): MigratedPost[] {
+  const downloadable = getDownloadPosts();
+  const preferredSlugs = [
+    "new-tottenham-hotspur-pressroom-and",
+    "manager-selector-v2-2022-download-now",
+    "next-gen-premier-league-mod-pack-2021",
+    "estadio-do-bonfim-portigal-by-pes-unity",
+  ];
+  const featured = preferredSlugs
+    .map((s) => downloadable.find((p) => p.slug === s))
+    .filter((p): p is MigratedPost => Boolean(p));
+
+  for (const candidate of downloadable) {
+    if (featured.length >= limit) break;
+    if (!featured.some((f) => f.slug === candidate.slug)) {
+      featured.push(candidate);
+    }
+  }
+  return featured.slice(0, limit);
+}
+
+export function getRecentlyUpdatedPosts(limit = 6): MigratedPost[] {
+  return [...getAllPosts()]
+    .filter((p) => Boolean(p.updatedAt))
+    .sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime())
+    .slice(0, limit);
+}
+
 export function getTutorialPosts(): MigratedPost[] {
   return getAllPosts().filter(
     (p) =>

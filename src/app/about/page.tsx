@@ -18,48 +18,44 @@ export default function AboutPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
-      <header className="border-b border-[#232732] pb-6">
-        <span className="inline-block rounded bg-[#D9232E] px-2.5 py-0.5 text-xs font-bold text-white uppercase">
+      <header className="rounded-[20px] border border-white/[0.08] bg-[#10101A]/90 p-6 sm:p-8">
+        <span className="inline-block rounded-full bg-[#7047FF] px-3 py-1 text-xs font-semibold text-white uppercase">
           Since 2020
         </span>
-        <h1 className="mt-3 font-display text-3xl font-extrabold text-[#F4F5F7] sm:text-4xl">
+        <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl">
           About PES Unity
         </h1>
-        <p className="mt-2 max-w-3xl text-base leading-relaxed text-[#B2B8C4]">
+        <p className="mt-3 max-w-3xl text-base leading-relaxed text-[#CBD5E1]">
           Making PES more realistic. Founded in 2020, PES Unity started as an independent football
           gaming modding collective creating stadium servers, kitpacks, gameplay tools, Sider GUIs,
-          and broadcast scoreboards—and today preserves the complete catalog on a fast, modern
-          platform.
+          and broadcast scoreboards—now rebuilt as a modern dark SaaS-grade platform preserving the
+          entire archive.
         </p>
       </header>
 
-      {/* Team Members preserved from /p/team-members.html */}
-      <section id="team" aria-labelledby="team-heading" className="mt-10">
+      <section id="team" aria-labelledby="team-heading" className="mt-12">
         <h2
           id="team-heading"
-          className="flex items-center gap-2 font-display text-2xl font-bold text-[#F4F5F7]"
+          className="flex items-center gap-2 font-display text-2xl font-bold text-[#F8FAFC]"
         >
-          <Users className="h-5 w-5 text-[#D9232E]" aria-hidden="true" />
+          <Users className="h-5 w-5 text-[#A78BFA]" aria-hidden="true" />
           <span>PES Unity Editing Team &amp; Contributors</span>
         </h2>
-        <p className="mt-1.5 text-sm text-[#B2B8C4]">
+        <p className="mt-1.5 text-sm text-[#8E95B0]">
           Creators and contributors preserved from the original PES Unity team directory.
         </p>
 
         <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
           {team.map((member) => (
-            <div
-              key={member.name}
-              className="rounded-lg border border-[#232732] bg-[#111318] p-5"
-            >
+            <div key={member.name} className="saas-card p-5">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <h3 className="font-display text-xl font-bold text-[#F4F5F7]">{member.name}</h3>
-                  <div className="mt-2 flex flex-wrap gap-1.5">
+                  <h3 className="font-display text-xl font-bold text-[#F8FAFC]">{member.name}</h3>
+                  <div className="mt-2.5 flex flex-wrap gap-1.5">
                     {member.roles.map((role) => (
                       <span
                         key={role}
-                        className="rounded border border-[#232732] bg-[#171A21] px-2 py-0.5 text-xs font-medium text-[#B2B8C4]"
+                        className="rounded-full border border-white/[0.08] bg-[#161624] px-2.5 py-0.5 text-xs font-medium text-[#CBD5E1]"
                       >
                         {role}
                       </span>
@@ -71,10 +67,10 @@ export default function AboutPage() {
                     href={member.contactUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 rounded border border-[#323846] bg-[#171A21] px-2.5 py-1 text-xs font-semibold text-[#F4F5F7] hover:border-[#D9232E]"
+                    className="inline-flex items-center gap-1 rounded-xl border border-white/[0.12] bg-[#161624] px-3 py-1.5 text-xs font-semibold text-[#F8FAFC] transition-colors hover:border-[#7047FF]"
                   >
                     <span>Profile</span>
-                    <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                    <ExternalLink className="h-3 w-3 text-[#A78BFA]" aria-hidden="true" />
                   </a>
                 )}
               </div>
@@ -83,61 +79,59 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Migration Verification Transparency */}
       {report && (
         <section
           aria-labelledby="migration-audit-heading"
-          className="mt-12 rounded-[10px] border border-[#323846] bg-[#111318] p-6"
+          className="mt-12 rounded-[20px] border border-[#7047FF]/35 bg-[#10101A]/90 p-6 sm:p-7"
         >
           <h2
             id="migration-audit-heading"
-            className="flex items-center gap-2 font-display text-2xl font-bold text-[#F4F5F7]"
+            className="flex items-center gap-2 font-display text-2xl font-bold text-[#F8FAFC]"
           >
             <FileCheck2 className="h-5 w-5 text-[#22C55E]" aria-hidden="true" />
-            <span>Blogger Migration Status</span>
+            <span>Blogger Migration Audit</span>
           </h2>
-          <p className="mt-1.5 text-sm text-[#B2B8C4]">
+          <p className="mt-1.5 text-sm text-[#CBD5E1]">
             All public entries from{" "}
             <a
               href="https://pesunity.blogspot.com/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#F87171] underline"
+              className="text-[#A78BFA] underline"
             >
               pesunity.blogspot.com
             </a>{" "}
-            were audited, preserved, and mapped with permanent redirects so legacy links resolve
-            without dead ends.
+            were audited, preserved, and mapped with permanent redirects.
           </p>
 
           <dl className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
-            <div className="rounded-lg border border-[#232732] bg-[#171A21] p-4">
-              <dt className="text-xs font-semibold text-[#848C9C]">Posts Discovered</dt>
-              <dd className="mt-1 font-display text-3xl font-extrabold text-[#F4F5F7]">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#161624] p-4">
+              <dt className="text-xs font-semibold text-[#8E95B0]">Posts Discovered</dt>
+              <dd className="mt-1 font-display text-3xl font-bold text-[#F8FAFC]">
                 {report.totalDiscoveredPosts}
               </dd>
             </div>
-            <div className="rounded-lg border border-[#232732] bg-[#171A21] p-4">
-              <dt className="text-xs font-semibold text-[#848C9C]">Imported Posts</dt>
-              <dd className="mt-1 font-display text-3xl font-extrabold text-[#22C55E]">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#161624] p-4">
+              <dt className="text-xs font-semibold text-[#8E95B0]">Imported Posts</dt>
+              <dd className="mt-1 font-display text-3xl font-bold text-[#22C55E]">
                 {report.successfullyImportedPosts}
               </dd>
             </div>
-            <div className="rounded-lg border border-[#232732] bg-[#171A21] p-4">
-              <dt className="text-xs font-semibold text-[#848C9C]">Preserved Links</dt>
-              <dd className="mt-1 font-display text-3xl font-extrabold text-[#F4F5F7]">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#161624] p-4">
+              <dt className="text-xs font-semibold text-[#8E95B0]">Preserved Links</dt>
+              <dd className="mt-1 font-display text-3xl font-bold text-[#A78BFA]">
                 {report.totalPreservedDownloadLinks}
               </dd>
             </div>
-            <div className="rounded-lg border border-[#232732] bg-[#171A21] p-4">
-              <dt className="text-xs font-semibold text-[#848C9C]">Local Optimized Media</dt>
-              <dd className="mt-1 font-display text-3xl font-extrabold text-[#F4F5F7]">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#161624] p-4">
+              <dt className="text-xs font-semibold text-[#8E95B0]">Local Optimized Media</dt>
+              <dd className="mt-1 font-display text-3xl font-bold text-[#F8FAFC]">
                 {report.downloadedLocalImages}
               </dd>
             </div>
           </dl>
 
-          <div className="mt-5 flex flex-wrap gap-3 text-xs text-[#B2B8C4]">
+          <div className="mt-5 flex flex-wrap gap-4 text-xs text-[#CBD5E1]">
             <span className="inline-flex items-center gap-1.5">
               <CheckCircle2 className="h-4 w-4 text-[#22C55E]" aria-hidden="true" />
               Original Blogger URLs redirected (308 Permanent)
@@ -152,14 +146,14 @@ export default function AboutPage() {
 
       <div className="mt-8 flex flex-wrap gap-3">
         <Link
-          href="/posts"
-          className="inline-flex min-h-[42px] items-center rounded-md bg-[#D9232E] px-5 text-sm font-semibold text-white hover:bg-[#B91C26]"
+          href="/downloads"
+          className="inline-flex min-h-[44px] items-center rounded-xl bg-[#7047FF] px-5 text-sm font-semibold text-white shadow-[0_0_20px_rgba(112,71,255,0.4)] hover:bg-[#5B33E6]"
         >
-          Browse All Releases
+          Explore All Downloads
         </Link>
         <Link
           href="/contact"
-          className="inline-flex min-h-[42px] items-center rounded-md border border-[#323846] bg-[#171A21] px-5 text-sm font-semibold text-[#F4F5F7] hover:border-[#D9232E]"
+          className="inline-flex min-h-[44px] items-center rounded-xl border border-white/[0.12] bg-[#10101A] px-5 text-sm font-semibold text-[#F8FAFC] hover:border-[#7047FF]/60"
         >
           Contact or Report Broken Links
         </Link>

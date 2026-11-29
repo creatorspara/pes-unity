@@ -1,9 +1,10 @@
 "use client";
 
-import { ExternalLink, Filter, KeyRound, Search } from "lucide-react";
+import { ArrowUpRight, ExternalLink, Filter, KeyRound, Search } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { resolveDownloadVariant } from "@/components/downloads/DownloadButton";
 import type { MigratedPost } from "@/types/content";
 
 interface DownloadsFilterClientProps {
@@ -43,12 +44,12 @@ export function DownloadsFilterClient({ posts }: DownloadsFilterClientProps) {
 
   return (
     <div>
-      <div className="rounded-[10px] border border-[#232732] bg-[#111318] p-4 sm:p-5">
+      <div className="rounded-[20px] border border-white/[0.08] bg-[#10101A]/90 p-5 sm:p-6">
         <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
           <div className="relative md:col-span-6">
             <Search
               aria-hidden="true"
-              className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#848C9C]"
+              className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#8E95B0]"
             />
             <input
               type="search"
@@ -56,7 +57,7 @@ export function DownloadsFilterClient({ posts }: DownloadsFilterClientProps) {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Filter downloads by title, MediaFire, Drive, Sider..."
-              className="h-10 w-full rounded-md border border-[#232732] bg-[#090A0C] pr-3 pl-9 text-sm text-[#F4F5F7] placeholder-[#848C9C]"
+              className="h-11 w-full rounded-xl border border-white/[0.1] bg-[#090910] pr-3 pl-10 text-sm text-[#F8FAFC] placeholder-[#8E95B0] focus:border-[#7047FF] focus:outline-none"
             />
           </div>
 
@@ -65,7 +66,7 @@ export function DownloadsFilterClient({ posts }: DownloadsFilterClientProps) {
               aria-label="Filter by game edition"
               value={edition}
               onChange={(e) => setEdition(e.target.value)}
-              className="h-10 w-full rounded-md border border-[#232732] bg-[#090A0C] px-3 text-sm text-[#F4F5F7]"
+              className="h-11 w-full rounded-xl border border-white/[0.1] bg-[#090910] px-3 text-sm text-[#F8FAFC]"
             >
               <option value="all">All Game Editions</option>
               {editions.map((ed) => (
@@ -81,7 +82,7 @@ export function DownloadsFilterClient({ posts }: DownloadsFilterClientProps) {
               aria-label="Filter by mod category"
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="h-10 w-full rounded-md border border-[#232732] bg-[#090A0C] px-3 text-sm text-[#F4F5F7]"
+              className="h-11 w-full rounded-xl border border-white/[0.1] bg-[#090910] px-3 text-sm text-[#F8FAFC]"
             >
               <option value="all">All Categories</option>
               {categories.map(([slug, name]) => (
@@ -93,9 +94,9 @@ export function DownloadsFilterClient({ posts }: DownloadsFilterClientProps) {
           </div>
         </div>
 
-        <div className="mt-3 flex items-center justify-between text-xs text-[#848C9C]">
+        <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[#8E95B0]">
           <span className="inline-flex items-center gap-1.5">
-            <Filter className="h-3.5 w-3.5 text-[#F87171]" aria-hidden="true" />
+            <Filter className="h-3.5 w-3.5 text-[#A78BFA]" aria-hidden="true" />
             Showing {filtered.length} downloadable releases with verified original URLs
           </span>
           {(search || edition !== "all" || category !== "all") && (
@@ -106,7 +107,7 @@ export function DownloadsFilterClient({ posts }: DownloadsFilterClientProps) {
                 setEdition("all");
                 setCategory("all");
               }}
-              className="cursor-pointer font-semibold text-[#F87171] hover:underline"
+              className="cursor-pointer font-semibold text-[#A78BFA] hover:underline"
             >
               Clear filters
             </button>
@@ -115,8 +116,8 @@ export function DownloadsFilterClient({ posts }: DownloadsFilterClientProps) {
       </div>
 
       {filtered.length === 0 ? (
-        <div className="mt-8 rounded-lg border border-[#232732] bg-[#111318] p-10 text-center">
-          <p className="text-base font-semibold text-[#F4F5F7]">No downloads match these filters.</p>
+        <div className="mt-8 rounded-[20px] border border-white/[0.08] bg-[#10101A] p-10 text-center">
+          <p className="text-base font-semibold text-[#F8FAFC]">No downloads match these filters.</p>
           <button
             type="button"
             onClick={() => {
@@ -124,7 +125,7 @@ export function DownloadsFilterClient({ posts }: DownloadsFilterClientProps) {
               setEdition("all");
               setCategory("all");
             }}
-            className="mt-4 cursor-pointer rounded-md bg-[#D9232E] px-4 py-2 text-sm font-semibold text-white"
+            className="mt-4 cursor-pointer rounded-xl bg-[#7047FF] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#5B33E6]"
           >
             Show All Downloads
           </button>
@@ -134,67 +135,76 @@ export function DownloadsFilterClient({ posts }: DownloadsFilterClientProps) {
           {filtered.map((post) => (
             <article
               key={post.slug}
-              className="flex flex-col gap-4 rounded-lg border border-[#232732] bg-[#111318] p-4 transition-colors hover:border-[#323846] sm:flex-row sm:items-center sm:p-5"
+              className="saas-card flex flex-col gap-5 p-4 sm:flex-row sm:items-center sm:p-5"
             >
               <Link
                 href={`/posts/${post.slug}`}
-                className="relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-md border border-[#232732] bg-[#090A0C] sm:h-28 sm:w-44"
+                className="relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-xl border border-white/[0.08] bg-[#090910] sm:h-32 sm:w-52"
               >
                 <Image
                   src={post.featuredImage?.localPath ?? "/images/fallback-pitch.svg"}
                   alt={post.title}
                   fill
-                  sizes="(max-width: 640px) 100vw, 176px"
-                  className="object-cover"
+                  sizes="(max-width: 640px) 100vw, 208px"
+                  className="object-cover transition-transform duration-300 hover:scale-105"
                 />
               </Link>
 
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2 text-xs">
-                  <span className="rounded bg-[#D9232E] px-2 py-0.5 font-bold text-white">
+                  <span className="rounded-full bg-[#7047FF] px-2.5 py-0.5 font-semibold text-white">
                     {post.gameEdition}
                   </span>
                   <Link
                     href={`/category/${post.primaryCategorySlug}`}
-                    className="font-semibold text-[#F87171] hover:underline"
+                    className="rounded-full bg-[#7047FF]/12 px-2.5 py-0.5 font-semibold text-[#C4B5FD] ring-1 ring-[#7047FF]/30 hover:bg-[#7047FF] hover:text-white"
                   >
                     {post.primaryCategory}
                   </Link>
-                  <span className="text-[#848C9C]">• {post.publishedAt.slice(0, 10)}</span>
+                  <span className="text-[#8E95B0]">{post.publishedAt.slice(0, 10)}</span>
                   {post.passwords.length > 0 && (
-                    <span className="inline-flex items-center gap-1 rounded border border-[#323846] bg-[#171A21] px-2 py-0.5 font-mono text-[11px] text-[#F59E0B]">
+                    <span className="inline-flex items-center gap-1 rounded-full border border-[#F59E0B]/30 bg-[#161624] px-2.5 py-0.5 font-mono text-[11px] text-[#F59E0B]">
                       <KeyRound className="h-3 w-3" aria-hidden="true" />
                       PW: {post.passwords[0]}
                     </span>
                   )}
                 </div>
 
-                <h2 className="mt-1.5 font-display text-xl font-bold text-[#F4F5F7]">
-                  <Link href={`/posts/${post.slug}`} className="hover:text-[#F87171]">
+                <h2 className="mt-2 font-display text-xl font-bold text-[#F8FAFC]">
+                  <Link href={`/posts/${post.slug}`} className="hover:text-[#A78BFA]">
                     {post.title}
                   </Link>
                 </h2>
 
-                <p className="mt-1 line-clamp-2 text-sm text-[#B2B8C4]">{post.excerpt}</p>
+                <p className="mt-1 line-clamp-2 text-sm text-[#8E95B0]">{post.excerpt}</p>
 
-                <div className="mt-3 flex flex-wrap items-center gap-2">
-                  {post.downloads.slice(0, 3).map((dl, idx) => (
-                    <a
-                      key={`${dl.url}-${idx}`}
-                      href={dl.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-[36px] items-center gap-1.5 rounded-md border border-[#323846] bg-[#171A21] px-3 py-1.5 text-xs font-semibold text-[#F4F5F7] transition-colors hover:border-[#D9232E] hover:bg-[#1F242E]"
-                    >
-                      <span>{dl.provider}</span>
-                      <ExternalLink className="h-3.5 w-3.5 text-[#F87171]" aria-hidden="true" />
-                    </a>
-                  ))}
+                <div className="mt-4 flex flex-wrap items-center gap-2.5">
+                  {post.downloads.slice(0, 3).map((dl, idx) => {
+                    const { variant, displayTitle } = resolveDownloadVariant(dl, idx === 0);
+                    return (
+                      <a
+                        key={`${dl.url}-${idx}`}
+                        href={dl.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={
+                          variant === "primary"
+                            ? "inline-flex min-h-[38px] items-center gap-1.5 rounded-xl bg-[#7047FF] px-3.5 py-1.5 text-xs font-semibold text-white shadow-[0_0_18px_rgba(112,71,255,0.4)] transition-colors hover:bg-[#5B33E6]"
+                            : "inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-white/[0.14] bg-[#161624] px-3.5 py-1.5 text-xs font-semibold text-[#F8FAFC] transition-colors hover:border-[#7047FF]/60 hover:bg-[#1E1E32]"
+                        }
+                      >
+                        <span>{displayTitle}</span>
+                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    );
+                  })}
+
                   <Link
                     href={`/posts/${post.slug}`}
-                    className="inline-flex min-h-[36px] items-center rounded-md px-3 py-1.5 text-xs font-semibold text-[#B2B8C4] hover:text-[#F4F5F7]"
+                    className="inline-flex min-h-[38px] items-center gap-1 rounded-xl border border-white/[0.08] px-3.5 py-1.5 text-xs font-semibold text-[#CBD5E1] transition-colors hover:border-[#7047FF]/50 hover:text-[#F8FAFC]"
                   >
-                    Install Guide &amp; Details
+                    <span>View Details</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
                 </div>
               </div>
