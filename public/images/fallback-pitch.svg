@@ -1,21 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
-  <rect width="1200" height="675" fill="#090910"/>
+  <rect width="1200" height="675" fill="#0B0D14"/>
   <defs>
-    <radialGradient id="vg" cx="50%" cy="40%" r="55%">
-      <stop offset="0%" stop-color="#7047FF" stop-opacity="0.28"/>
-      <stop offset="100%" stop-color="#090910" stop-opacity="0"/>
+    <radialGradient id="vg" cx="35%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#7957FF" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#0B0D14" stop-opacity="0"/>
     </radialGradient>
+    <radialGradient id="pg" cx="75%" cy="75%" r="55%">
+      <stop offset="0%" stop-color="#31C48D" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0B0D14" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="uBlade" x1="600" y1="220" x2="660" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A78BFA"/>
+      <stop offset="100%" stop-color="#7957FF"/>
+    </linearGradient>
   </defs>
   <rect width="1200" height="675" fill="url(#vg)"/>
-  <rect x="40" y="40" width="1120" height="595" rx="20" stroke="#7047FF" stroke-opacity="0.25" stroke-width="2"/>
+  <rect width="1200" height="675" fill="url(#pg)"/>
+  <rect x="40" y="40" width="1120" height="595" rx="20" stroke="#7957FF" stroke-opacity="0.25" stroke-width="2"/>
   <line x1="600" y1="40" x2="600" y2="635" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="2"/>
-  <circle cx="600" cy="337.5" r="96" stroke="#7047FF" stroke-opacity="0.25" stroke-width="2"/>
-  <circle cx="600" cy="337.5" r="6" fill="#7047FF"/>
-  <rect x="40" y="187.5" width="136" height="300" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="2"/>
-  <rect x="1024" y="187.5" width="136" height="300" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="2"/>
-  <rect x="546" y="232" width="108" height="108" rx="26" fill="#10101A" stroke="#7047FF" stroke-opacity="0.6" stroke-width="2.5"/>
-  <path d="M578 260H611C620 260 626 265.5 626 274C626 282.5 620 288 611 288H590V312H578V260Z" fill="#F8FAFC"/>
-  <path d="M590 270V278H608.5C611.8 278 614 276.2 614 274C614 271.8 611.8 270 608.5 270H590Z" fill="#10101A"/>
-  <path d="M603 294H627L612 314H595L603 294Z" fill="#7047FF"/>
-  <text x="600" y="390" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" letter-spacing="4" text-anchor="middle">PES UNITY</text>
+  <circle cx="600" cy="337.5" r="96" stroke="#31C48D" stroke-opacity="0.22" stroke-width="2"/>
+  <!-- PU Crest -->
+  <path d="M556 232L600 212L644 232L638 237L600 220L562 237L556 232Z" fill="url(#uBlade)"/>
+  <circle cx="600" cy="233" r="11" fill="#F8FAFC" stroke="#0B0D14" stroke-width="2"/>
+  <polygon points="600,227 605,230.8 603,236.5 597,236.5 595,230.8" fill="#0B0D14"/>
+  <path d="M557 244H594V293H580V276H573V305L596 320V335L557 309V244ZM573 257V264H582V257H573Z" fill="#F8FAFC"/>
+  <path d="M604 250H618V306L628 299V244H643V309L604 335V250Z" fill="url(#uBlade)"/>
+  <text x="600" y="388" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="800" letter-spacing="4" text-anchor="middle">PES <tspan fill="#A78BFA">UNITY</tspan></text>
+  <text x="600" y="418" fill="#31C48D" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" letter-spacing="4" text-anchor="middle">YOUR FOOTBALL. YOUR RULES.</text>
 </svg>

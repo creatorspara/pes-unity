@@ -19,7 +19,7 @@ export function DownloadCard({ post, showUpdatedDate = false }: DownloadCardProp
     <article className="saas-card group flex h-full flex-col overflow-hidden">
       <Link
         href={`/posts/${post.slug}`}
-        className="relative aspect-[16/10] w-full overflow-hidden border-b border-white/[0.08] bg-[#090910]"
+        className="relative aspect-[16/10] w-full overflow-hidden border-b border-white/[0.08] bg-[#0B0D14]"
       >
         <Image
           src={imageSrc}
@@ -29,11 +29,11 @@ export function DownloadCard({ post, showUpdatedDate = false }: DownloadCardProp
           className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
         />
         <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
-          <span className="rounded-full border border-white/[0.15] bg-[#090910]/85 px-2.5 py-0.5 text-[11px] font-semibold text-[#F8FAFC] backdrop-blur-sm">
+          <span className="rounded-full border border-white/[0.15] bg-[#0B0D14]/85 px-2.5 py-0.5 text-[11px] font-semibold text-[#F8FAFC] backdrop-blur-sm">
             {post.gameEdition}
           </span>
           {hasVideo && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-[#7047FF]/90 px-2.5 py-0.5 text-[11px] font-semibold text-white">
+            <span className="inline-flex items-center gap-1 rounded-full bg-[#7957FF]/90 px-2.5 py-0.5 text-[11px] font-semibold text-white">
               <PlayCircle className="h-3 w-3" aria-hidden="true" />
               Video
             </span>
@@ -45,7 +45,7 @@ export function DownloadCard({ post, showUpdatedDate = false }: DownloadCardProp
         <div className="flex items-center justify-between gap-2 text-xs">
           <Link
             href={`/category/${post.primaryCategorySlug}`}
-            className="rounded-full bg-[#7047FF]/12 px-2.5 py-0.5 font-semibold text-[#C4B5FD] ring-1 ring-[#7047FF]/30 transition-colors hover:bg-[#7047FF] hover:text-white"
+            className="rounded-full bg-[#7957FF]/12 px-2.5 py-0.5 font-semibold text-[#C4B5FD] ring-1 ring-[#7957FF]/30 transition-colors hover:bg-[#7957FF] hover:text-white"
           >
             {post.primaryCategory}
           </Link>
@@ -66,7 +66,7 @@ export function DownloadCard({ post, showUpdatedDate = false }: DownloadCardProp
         <div className="mt-4 flex items-center justify-between border-t border-white/[0.08] pt-3.5 text-xs">
           {post.downloads.length > 0 ? (
             <span className="inline-flex items-center gap-1.5 font-medium text-[#CBD5E1]">
-              <Download className="h-3.5 w-3.5 text-[#7047FF]" aria-hidden="true" />
+              <Download className="h-3.5 w-3.5 text-[#7957FF]" aria-hidden="true" />
               {post.downloads.length} {post.downloads.length === 1 ? "Download" : "Mirrors"}
             </span>
           ) : (

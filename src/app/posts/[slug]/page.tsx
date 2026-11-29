@@ -119,8 +119,8 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
         <PostHeader post={post} />
 
         {post.featuredImage?.localPath && (
-          <figure className="mt-8 overflow-hidden rounded-[20px] border border-white/[0.08] bg-[#10101A]">
-            <div className="relative aspect-[16/9] w-full bg-[#090910]">
+          <figure className="mt-8 overflow-hidden rounded-[20px] border border-white/[0.08] bg-[#141824]">
+            <div className="relative aspect-[16/9] w-full bg-[#0B0D14]">
               <Image
                 src={post.featuredImage.localPath}
                 alt={post.featuredImage.alt || post.title}

@@ -39,12 +39,12 @@ export function DownloadPanel({
   return (
     <section
       aria-labelledby="download-panel-heading"
-      className="relative my-8 overflow-hidden rounded-[20px] border border-[#7047FF]/40 bg-[#10101A]/95 p-5 shadow-[0_18px_50px_-22px_rgba(112,71,255,0.45)] sm:p-7"
+      className="relative my-8 overflow-hidden rounded-[20px] border border-[#7957FF]/40 bg-[#141824]/95 p-5 shadow-[0_18px_50px_-22px_rgba(121,87,255,0.45)] sm:p-7"
     >
       {/* Soft top-right ambient violet aura */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-20 -right-20 h-56 w-56 rounded-full bg-[#7047FF]/20 blur-[70px]"
+        className="pointer-events-none absolute -top-20 -right-20 h-56 w-56 rounded-full bg-[#7957FF]/20 blur-[70px]"
       />
 
       <div className="relative z-10 flex flex-wrap items-start justify-between gap-4 border-b border-white/[0.08] pb-4">
@@ -65,7 +65,7 @@ export function DownloadPanel({
           href={originalUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 rounded-xl border border-white/[0.1] bg-[#161624] px-3.5 py-2 text-xs font-medium text-[#CBD5E1] transition-colors hover:border-[#7047FF]/50 hover:text-[#F8FAFC]"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-white/[0.1] bg-[#1B2030] px-3.5 py-2 text-xs font-medium text-[#CBD5E1] transition-colors hover:border-[#7957FF]/50 hover:text-[#F8FAFC]"
         >
           <span>Original Post</span>
           <ExternalLink className="h-3.5 w-3.5 text-[#A78BFA]" aria-hidden="true" />
@@ -75,13 +75,13 @@ export function DownloadPanel({
       {compatibility.length > 0 && (
         <div className="relative z-10 mt-4 flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#8E95B0]">
-            <ShieldCheck className="h-4 w-4 text-[#22C55E]" aria-hidden="true" />
+            <ShieldCheck className="h-4 w-4 text-[#31C48D]" aria-hidden="true" />
             Compatibility:
           </span>
           {compatibility.map((item) => (
             <span
               key={item}
-              className="rounded-lg border border-white/[0.08] bg-[#161624] px-2.5 py-1 text-xs font-medium text-[#F8FAFC]"
+              className="rounded-lg border border-white/[0.08] bg-[#1B2030] px-2.5 py-1 text-xs font-medium text-[#F8FAFC]"
             >
               {item}
             </span>
@@ -90,7 +90,7 @@ export function DownloadPanel({
       )}
 
       {passwords.length > 0 && (
-        <div className="relative z-10 mt-4 rounded-xl border border-[#F59E0B]/30 bg-[#161624]/90 p-4">
+        <div className="relative z-10 mt-4 rounded-xl border border-[#F59E0B]/30 bg-[#1B2030]/90 p-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2 text-sm font-semibold text-[#F8FAFC]">
               <KeyRound className="h-4 w-4 text-[#F59E0B]" aria-hidden="true" />
@@ -105,11 +105,11 @@ export function DownloadPanel({
                     type="button"
                     onClick={() => handleCopy(pw)}
                     aria-label={`Copy archive password ${pw}`}
-                    className="inline-flex min-h-[38px] cursor-pointer items-center gap-2 rounded-lg border border-white/[0.14] bg-[#090910] px-3 py-1.5 font-mono text-sm font-medium text-[#F8FAFC] transition-colors hover:border-[#7047FF]"
+                    className="inline-flex min-h-[38px] cursor-pointer items-center gap-2 rounded-lg border border-white/[0.14] bg-[#0B0D14] px-3 py-1.5 font-mono text-sm font-medium text-[#F8FAFC] transition-colors hover:border-[#7957FF]"
                   >
                     <span>{pw}</span>
                     {isCopied ? (
-                      <Check className="h-4 w-4 text-[#22C55E]" aria-hidden="true" />
+                      <Check className="h-4 w-4 text-[#31C48D]" aria-hidden="true" />
                     ) : (
                       <Copy className="h-4 w-4 text-[#8E95B0]" aria-hidden="true" />
                     )}
@@ -141,7 +141,7 @@ export function DownloadPanel({
       )}
 
       {hasShorteners && (
-        <div className="relative z-10 mt-4 flex items-start gap-2.5 rounded-xl border border-white/[0.08] bg-[#090910]/80 p-3.5 text-xs leading-relaxed text-[#8E95B0]">
+        <div className="relative z-10 mt-4 flex items-start gap-2.5 rounded-xl border border-white/[0.08] bg-[#0B0D14]/80 p-3.5 text-xs leading-relaxed text-[#8E95B0]">
           <AlertTriangle
             className="mt-0.5 h-4 w-4 shrink-0 text-[#F59E0B]"
             aria-hidden="true"

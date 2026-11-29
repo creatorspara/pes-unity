@@ -56,7 +56,7 @@ export function PostsArchiveClient({ posts, pageSize = 12 }: PostsArchiveClientP
 
   return (
     <div>
-      <div className="grid grid-cols-1 gap-3 rounded-[20px] border border-white/[0.08] bg-[#10101A]/90 p-5 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 rounded-[20px] border border-white/[0.08] bg-[#141824]/90 p-5 sm:grid-cols-3">
         <div>
           <label htmlFor="archive-edition" className="block text-xs font-semibold text-[#8E95B0]">
             Edition
@@ -65,7 +65,7 @@ export function PostsArchiveClient({ posts, pageSize = 12 }: PostsArchiveClientP
             id="archive-edition"
             value={edition}
             onChange={(e) => handleFilterChange(setEdition, e.target.value)}
-            className="mt-1.5 h-10 w-full rounded-xl border border-white/[0.1] bg-[#090910] px-3 text-sm text-[#F8FAFC]"
+            className="mt-1.5 h-10 w-full rounded-xl border border-white/[0.1] bg-[#0B0D14] px-3 text-sm text-[#F8FAFC]"
           >
             <option value="all">All Editions ({posts.length})</option>
             {editions.map((ed) => (
@@ -84,7 +84,7 @@ export function PostsArchiveClient({ posts, pageSize = 12 }: PostsArchiveClientP
             id="archive-category"
             value={category}
             onChange={(e) => handleFilterChange(setCategory, e.target.value)}
-            className="mt-1.5 h-10 w-full rounded-xl border border-white/[0.1] bg-[#090910] px-3 text-sm text-[#F8FAFC]"
+            className="mt-1.5 h-10 w-full rounded-xl border border-white/[0.1] bg-[#0B0D14] px-3 text-sm text-[#F8FAFC]"
           >
             <option value="all">All Categories</option>
             {categories.map(([slug, name]) => (
@@ -103,7 +103,7 @@ export function PostsArchiveClient({ posts, pageSize = 12 }: PostsArchiveClientP
             id="archive-year"
             value={year}
             onChange={(e) => handleFilterChange(setYear, e.target.value)}
-            className="mt-1.5 h-10 w-full rounded-xl border border-white/[0.1] bg-[#090910] px-3 text-sm text-[#F8FAFC]"
+            className="mt-1.5 h-10 w-full rounded-xl border border-white/[0.1] bg-[#0B0D14] px-3 text-sm text-[#F8FAFC]"
           >
             <option value="all">All Years (2020–2023)</option>
             {years.map((yr) => (
@@ -136,7 +136,7 @@ export function PostsArchiveClient({ posts, pageSize = 12 }: PostsArchiveClientP
       </div>
 
       {paginated.length === 0 ? (
-        <div className="mt-8 rounded-[20px] border border-white/[0.08] bg-[#10101A] p-10 text-center">
+        <div className="mt-8 rounded-[20px] border border-white/[0.08] bg-[#141824] p-10 text-center">
           <p className="text-base font-semibold text-[#F8FAFC]">No releases match these criteria.</p>
         </div>
       ) : (
@@ -151,7 +151,7 @@ export function PostsArchiveClient({ posts, pageSize = 12 }: PostsArchiveClientP
             type="button"
             disabled={safePage <= 1}
             onClick={() => setPage((p) => Math.max(1, p - 1))}
-            className="inline-flex min-h-[40px] cursor-pointer items-center gap-1 rounded-xl border border-white/[0.1] bg-[#10101A] px-3.5 text-sm font-semibold text-[#F8FAFC] transition-colors hover:border-[#7047FF]/60 disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex min-h-[40px] cursor-pointer items-center gap-1 rounded-xl border border-white/[0.1] bg-[#141824] px-3.5 text-sm font-semibold text-[#F8FAFC] transition-colors hover:border-[#7957FF]/60 disabled:cursor-not-allowed disabled:opacity-40"
           >
             <ChevronLeft className="h-4 w-4" aria-hidden="true" />
             <span>Previous</span>
@@ -168,8 +168,8 @@ export function PostsArchiveClient({ posts, pageSize = 12 }: PostsArchiveClientP
                 aria-current={active ? "page" : undefined}
                 className={`min-h-[40px] min-w-[40px] cursor-pointer rounded-xl border px-3 text-sm font-semibold transition-colors ${
                   active
-                    ? "border-[#7047FF] bg-[#7047FF] text-white shadow-[0_0_16px_rgba(112,71,255,0.45)]"
-                    : "border-white/[0.1] bg-[#10101A] text-[#CBD5E1] hover:border-[#7047FF]/50 hover:text-[#F8FAFC]"
+                    ? "border-[#7957FF] bg-[#7957FF] text-white shadow-[0_0_16px_rgba(121,87,255,0.45)]"
+                    : "border-white/[0.1] bg-[#141824] text-[#CBD5E1] hover:border-[#7957FF]/50 hover:text-[#F8FAFC]"
                 }`}
               >
                 {num}
@@ -181,7 +181,7 @@ export function PostsArchiveClient({ posts, pageSize = 12 }: PostsArchiveClientP
             type="button"
             disabled={safePage >= totalPages}
             onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-            className="inline-flex min-h-[40px] cursor-pointer items-center gap-1 rounded-xl border border-white/[0.1] bg-[#10101A] px-3.5 text-sm font-semibold text-[#F8FAFC] transition-colors hover:border-[#7047FF]/60 disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex min-h-[40px] cursor-pointer items-center gap-1 rounded-xl border border-white/[0.1] bg-[#141824] px-3.5 text-sm font-semibold text-[#F8FAFC] transition-colors hover:border-[#7957FF]/60 disabled:cursor-not-allowed disabled:opacity-40"
           >
             <span>Next</span>
             <ChevronRight className="h-4 w-4" aria-hidden="true" />

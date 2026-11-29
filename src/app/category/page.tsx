@@ -21,8 +21,8 @@ export default function CategoriesDirectoryPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <header className="mb-10 rounded-[20px] border border-white/[0.08] bg-[#10101A]/90 p-6 sm:p-8">
-        <span className="inline-block rounded-full border border-[#7047FF]/35 bg-[#7047FF]/12 px-3 py-1 text-xs font-semibold text-[#C4B5FD]">
+      <header className="mb-10 rounded-[20px] border border-white/[0.08] bg-[#141824]/90 p-6 sm:p-8">
+        <span className="inline-block rounded-full border border-[#7957FF]/35 bg-[#7957FF]/12 px-3 py-1 text-xs font-semibold text-[#C4B5FD]">
           Archive Taxonomy
         </span>
         <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl">
@@ -78,7 +78,7 @@ export default function CategoriesDirectoryPage() {
               <Link
                 key={lbl.slug}
                 href={`/category/${lbl.slug}`}
-                className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-white/[0.08] bg-[#10101A] px-4 py-2 text-sm font-medium text-[#F8FAFC] transition-colors hover:border-[#7047FF]/60 hover:bg-[#161624]"
+                className="inline-flex min-h-[42px] items-center gap-2 rounded-xl border border-white/[0.08] bg-[#141824] px-4 py-2 text-sm font-medium text-[#F8FAFC] transition-colors hover:border-[#7957FF]/60 hover:bg-[#1B2030]"
               >
                 <span>{lbl.name}</span>
                 <span className="font-mono text-xs text-[#A78BFA]">({lbl.postCount})</span>

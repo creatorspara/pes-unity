@@ -59,7 +59,7 @@ export default async function CategoryDetailPage({ params }: CategoryPageProps) 
       />
 
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-        <header className="mb-8 rounded-[20px] border border-white/[0.08] bg-[#10101A]/90 p-6 sm:p-8">
+        <header className="mb-8 rounded-[20px] border border-white/[0.08] bg-[#141824]/90 p-6 sm:p-8">
           <nav aria-label="Breadcrumb" className="mb-4 flex items-center gap-1.5 text-xs text-[#8E95B0]">
             <Link href="/" className="hover:text-[#F8FAFC]">
               Home
@@ -75,7 +75,7 @@ export default async function CategoryDetailPage({ params }: CategoryPageProps) 
           </nav>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="rounded-full bg-[#7047FF] px-3 py-1 text-xs font-semibold text-white uppercase">
+            <span className="rounded-full bg-[#7957FF] px-3 py-1 text-xs font-semibold text-white uppercase">
               {summary.kind === "edition"
                 ? "Game Edition"
                 : summary.kind === "label"

@@ -1,51 +1,34 @@
-# PES Unity Design System (`MASTER.md`) — Dark SaaS Violet Edition
+# PES Unity Brand Kit Implementation (`MASTER.md`)
 
-Synthesized using `ui-ux-pro-max` (`Space Grotesk` + `Inter` + `JetBrains Mono`, Dark Mode OLED + Flat SaaS patterns) aligned to the **PES Unity Complete Premium UI Redesign** visual specification.
+Implemented directly from the official **PES Unity Brand Kit** (`6b1ed66d-07db-421f-a3b5-dabc50e4e13b.png`).
 
-## 1. Visual Direction & Aesthetic
+## 1. Official Color Palette
 
-- **Aesthetic**: Modern, high-contrast dark SaaS-style football gaming platform & digital mod hub.
-- **Signature Surfaces**: Almost-black charcoal canvas (`#090910`), subtle `32px` geometric coordinate grid lines (`rgba(255, 255, 255, 0.03)`), soft ambient blurred violet gradients (`rgba(112, 71, 255, 0.16)`), elevated dark glass/card panels (`#11111C`, `#161626`), and thin hairline borders (`rgba(255, 255, 255, 0.08)`).
-- **Accent System**: Vivid Royal Violet (`#7047FF` primary CTA, `#5E36EB` hover, `#A78BFA` readable link/badge highlight on dark).
-- **Geometry**: Generous modern card & panel rounding (`12px`–`20px`: `rounded-xl`, `rounded-2xl`), clean button pills/rectangles (`10px`–`12px`), subtle hover lift (`-translate-y-0.5`), and soft violet border glow on card hover.
+| Token | Name | Hex | Role |
+|-------|------|-----|------|
+| `--bg-canvas` | Unity Black | `#0B0D14` | Primary page canvas & dark backdrop |
+| `--bg-surface` | Surface | `#141824` | Cards, panels, navbar, footer |
+| `--bg-elevated` | Surface Elevated | `#1B2030` | Nested boxes, inputs, outlined buttons |
+| `--accent-primary` | Unity Violet | `#7957FF` | Primary CTAs, `EST. 2020` pill, `DOWNLOAD FILES` primary button |
+| `--accent-text` | Lavender | `#A78BFA` | Wordmark gradient end, inline links, focus rings |
+| `--accent-green` | Pitch Green | `#31C48D` | Secondary accent, verified badges, tagline highlights (`YOUR RULES.`) |
+| `--text-primary` | Pure White | `#F8FAFC` | Primary headings, white emblem wing, contrast text |
+| `--text-secondary` | Cool Slate | `#CBD5E1` | Body prose & descriptions |
+| `--text-muted` | Muted Steel | `#8E95B0` | Metadata, timestamps, `/ LABEL` captions |
 
-## 2. Color Tokens (WCAG AA Verified)
+## 2. Typography
 
-| Token | CSS Variable | Hex / Value | Usage |
-|-------|--------------|-------------|-------|
-| Canvas | `--bg-canvas` | `#090910` | Page background with geometric grid |
-| Surface 1 | `--bg-surface` | `#10101A` | Primary cards, panels, header/footer |
-| Surface 2 | `--bg-elevated` | `#161624` | Nested boxes, inputs, outlined buttons |
-| Surface 3 | `--bg-hover` | `#1E1E32` | Interactive hover surfaces |
-| Text Primary | `--text-primary` | `#F8FAFC` | Headlines & primary UI labels (>16:1 on `#090910`) |
-| Text Secondary | `--text-secondary` | `#CBD5E1` | Body prose & descriptions (~11.5:1) |
-| Text Muted | `--text-muted` | `#8E95B0` | Metadata, dates, subtle captions (~5.8:1) |
-| Primary Violet | `--accent-primary` | `#7047FF` | Primary Download CTA, hero CTA (`#FFF` text ~5.4:1) |
-| Primary Hover | `--accent-hover` | `#5B33E6` | Primary button hover |
-| Violet Text | `--accent-text` | `#A78BFA` | Inline links, category accents (>6.4:1 on `#10101A`) |
-| Border Subtle | `--border-subtle` | `rgba(255, 255, 255, 0.08)` | Thin structural card borders |
-| Border Strong | `--border-strong` | `rgba(112, 71, 255, 0.35)` | Highlighted download panels & focus hover |
-| Success | `--status-success` | `#22C55E` | Copy confirmations & compatibility badges |
-| Warning | `--status-warning` | `#F59E0B` | Archive password & external shortener notices |
+- **Headings**: `Space Grotesk` (Bold / Italicized wordmark treatment for `PES UNITY`)
+- **Body Text**: `Inter`
+- **Labels**: `JetBrains Mono` (with `/` prefix motif for section labels, e.g., `/ FEATURED DOWNLOADS`, `/ DOWNLOAD FILES`)
 
-## 3. Typography
+## 3. Official Emblem, Wordmark & Brand Taglines
 
-- **Display (`--font-display`)**: `Space Grotesk` (500, 600, 700) — geometric SaaS authority for hero headlines, section titles, and cards.
-- **Body (`--font-body`)**: `Inter` (400, 500, 600, 700) — high-legibility editorial prose and UI controls.
-- **Mono (`--font-mono`)**: `JetBrains Mono` (400, 500) — archive passwords, filenames, paths, and tabular dates/counts.
-
-## 4. Component Architecture
-
-- `Navbar` (`src/components/layout/Navbar.tsx`)
-- `HeroSection` (`src/components/homepage/HeroSection.tsx`)
-- `SearchBar` (`src/components/search/SearchBar.tsx`)
-- `FeaturedDownload` (`src/components/downloads/FeaturedDownload.tsx`)
-- `DownloadCard` (`src/components/downloads/DownloadCard.tsx`)
-- `DownloadButton` (`src/components/downloads/DownloadButton.tsx`)
-- `DownloadPanel` (`src/components/downloads/DownloadPanel.tsx`)
-- `CategoryCard` (`src/components/categories/CategoryCard.tsx`)
-- `PostGrid` (`src/components/articles/PostGrid.tsx`)
-- `PostHeader` (`src/components/articles/PostHeader.tsx`)
-- `PostContent` (`src/components/articles/PostContent.tsx`)
-- `RelatedPosts` (`src/components/articles/RelatedPosts.tsx`)
-- `Footer` (`src/components/layout/Footer.tsx`)
+- **Emblem**: Hexagonal shield monogram combining white left `P` blade, `#7957FF -> #A78BFA` violet right `U` blade, violet chevron roof arch, and classic soccer ball at top center.
+- **Wordmark**: `PES` (`#F8FAFC`) + `UNITY` (`#7957FF -> #A78BFA` gradient)
+- **Era Badge**: `EST. 2020`
+- **Taglines**:
+  - `YOUR FOOTBALL. YOUR RULES.` (`YOUR RULES.` in Pitch Green `#31C48D`)
+  - `A PREMIER PES MODDING PLATFORM`
+  - `BUILT BY MODDERS, FOR FOOTBALL FANS.` (Pitch Green `#31C48D`)
+  - `MAKE EVERY MATCH MATTER` (Footer signature banner)

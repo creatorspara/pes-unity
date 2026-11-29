@@ -2,9 +2,21 @@ import Link from "next/link";
 
 interface BrandLogoProps {
   showBadge?: boolean;
+  badgeText?: string;
+  showTagline?: boolean;
+  monochrome?: boolean;
+  size?: "sm" | "md" | "lg";
 }
 
-export function BrandLogo({ showBadge = true }: BrandLogoProps) {
+export function BrandLogo({
+  showBadge = true,
+  badgeText = "Football Gaming Community",
+  showTagline = false,
+  monochrome = false,
+  size = "sm",
+}: BrandLogoProps) {
+  const iconSize = size === "lg" ? 48 : size === "md" ? 40 : 34;
+
   return (
     <Link
       href="/"
@@ -12,42 +24,65 @@ export function BrandLogo({ showBadge = true }: BrandLogoProps) {
       aria-label="PES Unity Home"
     >
       <svg
-        width="34"
-        height="34"
-        viewBox="0 0 40 40"
+        width={iconSize}
+        height={iconSize}
+        viewBox="0 0 128 128"
         fill="none"
         aria-hidden="true"
-        className="shrink-0 drop-shadow-[0_0_12px_rgba(112,71,255,0.35)]"
+        className="shrink-0 drop-shadow-[0_0_14px_rgba(121,87,255,0.35)]"
       >
-        <rect
-          x="2"
-          y="2"
-          width="36"
-          height="36"
-          rx="10"
-          fill="#10101A"
-          stroke="#7047FF"
-          strokeOpacity="0.6"
-          strokeWidth="1.75"
+        <defs>
+          <linearGradient id="brandUGrad" x1="64" y1="10" x2="112" y2="114" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor={monochrome ? "#CBD5E1" : "#A78BFA"} />
+            <stop offset="100%" stopColor={monochrome ? "#64748B" : "#7957FF"} />
+          </linearGradient>
+        </defs>
+        <path d="M24 27L64 8L104 27L98 32L64 16.5L30 32L24 27Z" fill="url(#brandUGrad)" />
+        <circle cx="64" cy="28" r="10.5" fill="#F8FAFC" stroke="#0B0D14" strokeWidth="2" />
+        <polygon points="64,22.5 68.5,25.8 66.8,31 61.2,31 59.5,25.8" fill="#0B0D14" />
+        <path
+          d="M64 17.8V22.5M73.5 24.5L68.5 25.8M70.5 35.5L66.8 31M57.5 35.5L61.2 31M54.5 24.5L59.5 25.8"
+          stroke="#0B0D14"
+          strokeWidth="1.6"
+          strokeLinecap="round"
         />
         <path
-          d="M12.5 11.5H23.5C26.5 11.5 28.5 13.3 28.5 16.2C28.5 19.1 26.5 20.9 23.5 20.9H16.5V28.5H12.5V11.5Z"
+          d="M25 38H59V82H46.5V67H39.5V93L61 107V120L25 97V38ZM39.5 50V56H48V50H39.5Z"
           fill="#F8FAFC"
         />
-        <path
-          d="M16.5 14.9V17.5H22.8C23.9 17.5 24.6 16.9 24.6 16.2C24.6 15.5 23.9 14.9 22.8 14.9H16.5Z"
-          fill="#10101A"
-        />
-        <path d="M21 22.5H28.5L23.5 29H18.2L21 22.5Z" fill="#7047FF" />
+        <path d="M67 43H80V94L89 88V38H103V97L67 120V43Z" fill="url(#brandUGrad)" />
       </svg>
 
-      <div className="flex flex-wrap items-center gap-2.5">
-        <span className="font-display text-lg font-bold tracking-tight text-[#F8FAFC] sm:text-xl">
-          PES <span className="text-[#A78BFA]">UNITY</span>
-        </span>
-        {showBadge && (
-          <span className="hidden rounded-full border border-[#7047FF]/35 bg-[#7047FF]/12 px-2.5 py-0.5 text-[11px] font-medium text-[#C4B5FD] sm:inline-flex">
-            Football Gaming Community
+      <div className="flex flex-col leading-none">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <span
+            className={`font-display font-bold tracking-tight italic ${
+              size === "lg" ? "text-2xl sm:text-3xl" : "text-lg sm:text-xl"
+            }`}
+          >
+            <span className="text-[#F8FAFC]">PES</span>{" "}
+            <span
+              className={
+                monochrome
+                  ? "text-[#CBD5E1]"
+                  : "bg-gradient-to-r from-[#7957FF] to-[#A78BFA] bg-clip-text text-transparent"
+              }
+            >
+              UNITY
+            </span>
+          </span>
+
+          {showBadge && (
+            <span className="hidden rounded-full border border-[#7957FF]/40 bg-[#7957FF]/15 px-2.5 py-0.5 text-[11px] font-medium text-[#C4B5FD] sm:inline-flex">
+              {badgeText}
+            </span>
+          )}
+        </div>
+
+        {showTagline && (
+          <span className="mt-1 font-mono text-[10px] font-medium tracking-[0.18em] uppercase">
+            <span className="text-[#F8FAFC]">YOUR FOOTBALL.</span>{" "}
+            <span className="text-[#31C48D]">YOUR RULES.</span>
           </span>
         )}
       </div>

@@ -18,8 +18,8 @@ export default function AboutPage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
-      <header className="rounded-[20px] border border-white/[0.08] bg-[#10101A]/90 p-6 sm:p-8">
-        <span className="inline-block rounded-full bg-[#7047FF] px-3 py-1 text-xs font-semibold text-white uppercase">
+      <header className="rounded-[20px] border border-white/[0.08] bg-[#141824]/90 p-6 sm:p-8">
+        <span className="inline-block rounded-full bg-[#7957FF] px-3 py-1 text-xs font-semibold text-white uppercase">
           Since 2020
         </span>
         <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl">
@@ -55,7 +55,7 @@ export default function AboutPage() {
                     {member.roles.map((role) => (
                       <span
                         key={role}
-                        className="rounded-full border border-white/[0.08] bg-[#161624] px-2.5 py-0.5 text-xs font-medium text-[#CBD5E1]"
+                        className="rounded-full border border-white/[0.08] bg-[#1B2030] px-2.5 py-0.5 text-xs font-medium text-[#CBD5E1]"
                       >
                         {role}
                       </span>
@@ -67,7 +67,7 @@ export default function AboutPage() {
                     href={member.contactUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 rounded-xl border border-white/[0.12] bg-[#161624] px-3 py-1.5 text-xs font-semibold text-[#F8FAFC] transition-colors hover:border-[#7047FF]"
+                    className="inline-flex items-center gap-1 rounded-xl border border-white/[0.12] bg-[#1B2030] px-3 py-1.5 text-xs font-semibold text-[#F8FAFC] transition-colors hover:border-[#7957FF]"
                   >
                     <span>Profile</span>
                     <ExternalLink className="h-3 w-3 text-[#A78BFA]" aria-hidden="true" />
@@ -82,13 +82,13 @@ export default function AboutPage() {
       {report && (
         <section
           aria-labelledby="migration-audit-heading"
-          className="mt-12 rounded-[20px] border border-[#7047FF]/35 bg-[#10101A]/90 p-6 sm:p-7"
+          className="mt-12 rounded-[20px] border border-[#7957FF]/35 bg-[#141824]/90 p-6 sm:p-7"
         >
           <h2
             id="migration-audit-heading"
             className="flex items-center gap-2 font-display text-2xl font-bold text-[#F8FAFC]"
           >
-            <FileCheck2 className="h-5 w-5 text-[#22C55E]" aria-hidden="true" />
+            <FileCheck2 className="h-5 w-5 text-[#31C48D]" aria-hidden="true" />
             <span>Blogger Migration Audit</span>
           </h2>
           <p className="mt-1.5 text-sm text-[#CBD5E1]">
@@ -105,25 +105,25 @@ export default function AboutPage() {
           </p>
 
           <dl className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
-            <div className="rounded-2xl border border-white/[0.08] bg-[#161624] p-4">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#1B2030] p-4">
               <dt className="text-xs font-semibold text-[#8E95B0]">Posts Discovered</dt>
               <dd className="mt-1 font-display text-3xl font-bold text-[#F8FAFC]">
                 {report.totalDiscoveredPosts}
               </dd>
             </div>
-            <div className="rounded-2xl border border-white/[0.08] bg-[#161624] p-4">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#1B2030] p-4">
               <dt className="text-xs font-semibold text-[#8E95B0]">Imported Posts</dt>
-              <dd className="mt-1 font-display text-3xl font-bold text-[#22C55E]">
+              <dd className="mt-1 font-display text-3xl font-bold text-[#31C48D]">
                 {report.successfullyImportedPosts}
               </dd>
             </div>
-            <div className="rounded-2xl border border-white/[0.08] bg-[#161624] p-4">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#1B2030] p-4">
               <dt className="text-xs font-semibold text-[#8E95B0]">Preserved Links</dt>
               <dd className="mt-1 font-display text-3xl font-bold text-[#A78BFA]">
                 {report.totalPreservedDownloadLinks}
               </dd>
             </div>
-            <div className="rounded-2xl border border-white/[0.08] bg-[#161624] p-4">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#1B2030] p-4">
               <dt className="text-xs font-semibold text-[#8E95B0]">Local Optimized Media</dt>
               <dd className="mt-1 font-display text-3xl font-bold text-[#F8FAFC]">
                 {report.downloadedLocalImages}
@@ -133,11 +133,11 @@ export default function AboutPage() {
 
           <div className="mt-5 flex flex-wrap gap-4 text-xs text-[#CBD5E1]">
             <span className="inline-flex items-center gap-1.5">
-              <CheckCircle2 className="h-4 w-4 text-[#22C55E]" aria-hidden="true" />
+              <CheckCircle2 className="h-4 w-4 text-[#31C48D]" aria-hidden="true" />
               Original Blogger URLs redirected (308 Permanent)
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Shield className="h-4 w-4 text-[#22C55E]" aria-hidden="true" />
+              <Shield className="h-4 w-4 text-[#31C48D]" aria-hidden="true" />
               {report.filteredSpamComments} automated spam comments excluded
             </span>
           </div>
@@ -147,13 +147,13 @@ export default function AboutPage() {
       <div className="mt-8 flex flex-wrap gap-3">
         <Link
           href="/downloads"
-          className="inline-flex min-h-[44px] items-center rounded-xl bg-[#7047FF] px-5 text-sm font-semibold text-white shadow-[0_0_20px_rgba(112,71,255,0.4)] hover:bg-[#5B33E6]"
+          className="inline-flex min-h-[44px] items-center rounded-xl bg-[#7957FF] px-5 text-sm font-semibold text-white shadow-[0_0_20px_rgba(121,87,255,0.4)] hover:bg-[#6442EB]"
         >
           Explore All Downloads
         </Link>
         <Link
           href="/contact"
-          className="inline-flex min-h-[44px] items-center rounded-xl border border-white/[0.12] bg-[#10101A] px-5 text-sm font-semibold text-[#F8FAFC] hover:border-[#7047FF]/60"
+          className="inline-flex min-h-[44px] items-center rounded-xl border border-white/[0.12] bg-[#141824] px-5 text-sm font-semibold text-[#F8FAFC] hover:border-[#7957FF]/60"
         >
           Contact or Report Broken Links
         </Link>

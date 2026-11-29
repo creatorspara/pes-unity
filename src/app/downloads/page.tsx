@@ -17,8 +17,8 @@ export default function DownloadsPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-      <header className="mb-8 rounded-[20px] border border-[#7047FF]/35 bg-[#10101A]/90 p-6 sm:p-8">
-        <div className="inline-flex items-center gap-2 rounded-full border border-[#7047FF]/35 bg-[#7047FF]/12 px-3 py-1 text-xs font-semibold text-[#C4B5FD]">
+      <header className="mb-8 rounded-[20px] border border-[#7957FF]/35 bg-[#141824]/90 p-6 sm:p-8">
+        <div className="inline-flex items-center gap-2 rounded-full border border-[#7957FF]/35 bg-[#7957FF]/12 px-3 py-1 text-xs font-semibold text-[#C4B5FD]">
           <Download className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Verified Original Mirror Index</span>
         </div>

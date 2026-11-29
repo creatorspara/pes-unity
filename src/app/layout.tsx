@@ -21,7 +21,7 @@ const inter = Inter({
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["400", "500", "600"],
   variable: "--font-jetbrains-mono",
   display: "swap",
 });
@@ -29,11 +29,11 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
-    default: "PES Unity — Football Gaming Community & Mod Platform",
+    default: "PES Unity — Your Football. Your Rules. | PES Modding Platform",
     template: "%s | PES Unity",
   },
   description:
-    "Your Football. Your Game. Your Experience. Download verified stadium packs, Sider tools, kitpacks, facepacks, scoreboards, and guides for PES 2017, PES 2018, PES 2020, PES 2021, and eFootball.",
+    "A premier PES modding platform built by modders, for football fans. Est. 2020. Download stadium packs, Sider tools, kits, faces, scoreboards, and tutorials.",
   keywords: [
     "PES Unity",
     "PES 2017 mods",
@@ -48,22 +48,19 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "PES Unity",
-    title: "PES Unity — Football Gaming Community & Mod Platform",
+    title: "PES Unity — Your Football. Your Rules.",
     description:
-      "Preserved PES 2017, PES 2018, PES 2020, PES 2021, and eFootball mods, stadium packs, tools, and tutorials.",
+      "A premier PES modding platform built by modders, for football fans. Stadium packs, Sider tools, kits, faces, scoreboards, and tutorials.",
     images: ["/images/fallback-pitch.svg"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "PES Unity — Football Gaming Community",
+    title: "PES Unity — Your Football. Your Rules.",
     description:
-      "Stadium packs, Sider tools, kits, faces, scoreboards, and football modding guides.",
+      "Stadium packs, Sider tools, kits, faces, scoreboards, and football modding guides. Est. 2020.",
   },
   alternates: {
     canonical: "/",
-  },
-  icons: {
-    icon: "/logo/pes-unity-mark.svg",
   },
 };
 
@@ -77,20 +74,24 @@ export default function RootLayout({
       lang="en"
       className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="relative min-h-screen bg-[#090910] text-[#F8FAFC] antialiased">
-        {/* Global ambient background grid + soft violet radial lighting */}
+      <body className="relative min-h-screen bg-[#0B0D14] text-[#F8FAFC] antialiased">
+        {/* Global ambient background grid + Unity Violet & Pitch Green aura */}
         <div
           aria-hidden="true"
           className="bg-grid-pattern pointer-events-none fixed inset-0 -z-20 opacity-90"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-[560px] bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(112,71,255,0.22),rgba(9,9,16,0))]"
+          className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-[560px] bg-[radial-gradient(ellipse_75%_55%_at_50%_-10%,rgba(121,87,255,0.22),rgba(11,13,20,0))]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed right-0 bottom-0 -z-10 h-[420px] w-[420px] bg-[radial-gradient(circle_at_bottom_right,rgba(49,196,141,0.09),rgba(11,13,20,0))]"
         />
 
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-xl focus:bg-[#7047FF] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-xl focus:bg-[#7957FF] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
         >
           Skip to main content
         </a>

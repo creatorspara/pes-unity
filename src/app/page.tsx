@@ -75,8 +75,9 @@ export default function HomePage() {
         <section aria-labelledby="featured-downloads-heading" className="mt-16">
           <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <div className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider text-[#A78BFA] uppercase">
-                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+              <div className="brand-kicker inline-flex items-center gap-2">
+                <span className="text-[#7957FF]">/</span>
+                <Sparkles className="h-3.5 w-3.5 text-[#A78BFA]" aria-hidden="true" />
                 <span>Highlighted Releases</span>
               </div>
               <h2
@@ -88,7 +89,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/downloads"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-white/[0.1] bg-[#10101A] px-4 py-2 text-xs font-semibold text-[#CBD5E1] transition-colors hover:border-[#7047FF]/60 hover:text-[#F8FAFC]"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-white/[0.1] bg-[#141824] px-4 py-2 text-xs font-semibold text-[#CBD5E1] transition-colors hover:border-[#7957FF]/60 hover:text-[#F8FAFC]"
             >
               <span>All {downloadPosts.length} Downloads</span>
               <ArrowRight className="h-3.5 w-3.5 text-[#A78BFA]" aria-hidden="true" />
@@ -106,8 +107,9 @@ export default function HomePage() {
         <section aria-labelledby="latest-releases-heading" className="mt-20">
           <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <div className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider text-[#A78BFA] uppercase">
-                <Download className="h-3.5 w-3.5" aria-hidden="true" />
+              <div className="brand-kicker inline-flex items-center gap-2">
+                <span className="text-[#31C48D]">/</span>
+                <Download className="h-3.5 w-3.5 text-[#31C48D]" aria-hidden="true" />
                 <span>Chronological Archive</span>
               </div>
               <h2
@@ -119,7 +121,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/posts"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-white/[0.1] bg-[#10101A] px-4 py-2 text-xs font-semibold text-[#CBD5E1] transition-colors hover:border-[#7047FF]/60 hover:text-[#F8FAFC]"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-white/[0.1] bg-[#141824] px-4 py-2 text-xs font-semibold text-[#CBD5E1] transition-colors hover:border-[#7957FF]/60 hover:text-[#F8FAFC]"
             >
               <span>View All {allPosts.length} Releases</span>
               <ArrowRight className="h-3.5 w-3.5 text-[#A78BFA]" aria-hidden="true" />
@@ -133,8 +135,9 @@ export default function HomePage() {
         <section aria-labelledby="browse-categories-heading" className="mt-20">
           <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <div className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider text-[#A78BFA] uppercase">
-                <Layers className="h-3.5 w-3.5" aria-hidden="true" />
+              <div className="brand-kicker inline-flex items-center gap-2">
+                <span className="text-[#7957FF]">/</span>
+                <Layers className="h-3.5 w-3.5 text-[#A78BFA]" aria-hidden="true" />
                 <span>Mod Taxonomy &amp; Editions</span>
               </div>
               <h2
@@ -146,7 +149,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/category"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-white/[0.1] bg-[#10101A] px-4 py-2 text-xs font-semibold text-[#CBD5E1] transition-colors hover:border-[#7047FF]/60 hover:text-[#F8FAFC]"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-white/[0.1] bg-[#141824] px-4 py-2 text-xs font-semibold text-[#CBD5E1] transition-colors hover:border-[#7957FF]/60 hover:text-[#F8FAFC]"
             >
               <span>All Categories &amp; Labels</span>
               <ArrowRight className="h-3.5 w-3.5 text-[#A78BFA]" aria-hidden="true" />
@@ -164,8 +167,9 @@ export default function HomePage() {
         <section aria-labelledby="popular-downloads-heading" className="mt-20">
           <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <div className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider text-[#A78BFA] uppercase">
-                <Flame className="h-3.5 w-3.5" aria-hidden="true" />
+              <div className="brand-kicker inline-flex items-center gap-2">
+                <span className="text-[#7957FF]">/</span>
+                <Flame className="h-3.5 w-3.5 text-[#A78BFA]" aria-hidden="true" />
                 <span>Community Favorites</span>
               </div>
               <h2
@@ -177,7 +181,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/downloads"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-white/[0.1] bg-[#10101A] px-4 py-2 text-xs font-semibold text-[#CBD5E1] transition-colors hover:border-[#7047FF]/60 hover:text-[#F8FAFC]"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-white/[0.1] bg-[#141824] px-4 py-2 text-xs font-semibold text-[#CBD5E1] transition-colors hover:border-[#7957FF]/60 hover:text-[#F8FAFC]"
             >
               <span>Explore Download Hub</span>
               <ArrowRight className="h-3.5 w-3.5 text-[#A78BFA]" aria-hidden="true" />
@@ -191,8 +195,9 @@ export default function HomePage() {
         <section aria-labelledby="recently-updated-heading" className="mt-20">
           <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <div className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider text-[#A78BFA] uppercase">
-                <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+              <div className="brand-kicker inline-flex items-center gap-2">
+                <span className="text-[#31C48D]">/</span>
+                <Clock className="h-3.5 w-3.5 text-[#31C48D]" aria-hidden="true" />
                 <span>Verified Revisions</span>
               </div>
               <h2
@@ -210,11 +215,11 @@ export default function HomePage() {
         {/* Quick Search Panel */}
         <section
           aria-labelledby="quick-search-heading"
-          className="relative mt-20 overflow-hidden rounded-[20px] border border-[#7047FF]/35 bg-[#10101A]/95 p-6 shadow-[0_18px_50px_-24px_rgba(112,71,255,0.45)] sm:p-10"
+          className="relative mt-20 overflow-hidden rounded-[20px] border border-[#7957FF]/35 bg-[#141824]/95 p-6 shadow-[0_18px_50px_-24px_rgba(121,87,255,0.45)] sm:p-10"
         >
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-[#7047FF]/25 blur-[90px]"
+            className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-[#7957FF]/25 blur-[90px]"
           />
           <div className="relative z-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
             <div className="max-w-xl">

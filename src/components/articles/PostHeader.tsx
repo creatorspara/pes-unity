@@ -15,7 +15,7 @@ export function PostHeader({ post }: PostHeaderProps) {
     post.updatedAt.slice(0, 10) !== post.publishedAt.slice(0, 10);
 
   return (
-    <header className="rounded-[20px] border border-white/[0.08] bg-[#10101A]/90 p-6 sm:p-8">
+    <header className="rounded-[20px] border border-white/[0.08] bg-[#141824]/90 p-6 sm:p-8">
       <nav
         aria-label="Breadcrumb"
         className="mb-5 flex flex-wrap items-center gap-1.5 text-xs text-[#8E95B0]"
@@ -37,7 +37,7 @@ export function PostHeader({ post }: PostHeaderProps) {
       </nav>
 
       {post.duplicateOf && (
-        <div className="mb-5 flex items-start gap-3 rounded-xl border border-[#F59E0B]/35 bg-[#161624] p-4 text-sm text-[#CBD5E1]">
+        <div className="mb-5 flex items-start gap-3 rounded-xl border border-[#F59E0B]/35 bg-[#1B2030] p-4 text-sm text-[#CBD5E1]">
           <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#F59E0B]" aria-hidden="true" />
           <p>
             This legacy Blogger URL matches an identical duplicate entry. Canonical post:{" "}
@@ -53,12 +53,12 @@ export function PostHeader({ post }: PostHeaderProps) {
       )}
 
       <div className="flex flex-wrap items-center gap-2">
-        <span className="rounded-full bg-[#7047FF] px-3 py-1 text-xs font-semibold text-white shadow-[0_0_16px_rgba(112,71,255,0.45)]">
+        <span className="rounded-full bg-[#7957FF] px-3 py-1 text-xs font-semibold text-white shadow-[0_0_16px_rgba(121,87,255,0.45)]">
           {post.gameEdition}
         </span>
         <Link
           href={`/category/${post.primaryCategorySlug}`}
-          className="rounded-full border border-[#7047FF]/35 bg-[#7047FF]/12 px-3 py-1 text-xs font-semibold text-[#C4B5FD] transition-colors hover:bg-[#7047FF] hover:text-white"
+          className="rounded-full border border-[#7957FF]/35 bg-[#7957FF]/12 px-3 py-1 text-xs font-semibold text-[#C4B5FD] transition-colors hover:bg-[#7957FF] hover:text-white"
         >
           {post.primaryCategory}
         </Link>
@@ -66,7 +66,7 @@ export function PostHeader({ post }: PostHeaderProps) {
           <Link
             key={lbl}
             href={`/category/${slugifyLabel(lbl)}`}
-            className="inline-flex items-center gap-1 rounded-full border border-white/[0.1] bg-[#161624] px-2.5 py-1 text-xs text-[#CBD5E1] transition-colors hover:border-[#7047FF]/50 hover:text-[#F8FAFC]"
+            className="inline-flex items-center gap-1 rounded-full border border-white/[0.1] bg-[#1B2030] px-2.5 py-1 text-xs text-[#CBD5E1] transition-colors hover:border-[#7957FF]/50 hover:text-[#F8FAFC]"
           >
             <Tag className="h-3 w-3 text-[#8E95B0]" aria-hidden="true" />
             <span>{lbl}</span>

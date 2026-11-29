@@ -51,7 +51,7 @@ function highlightMatch(text: string, query: string) {
   const parts = text.split(regex);
   return parts.map((part, idx) =>
     regex.test(part) ? (
-      <mark key={idx} className="rounded bg-[#7047FF]/35 px-1 text-[#F8FAFC]">
+      <mark key={idx} className="rounded bg-[#7957FF]/35 px-1 text-[#F8FAFC]">
         {part}
       </mark>
     ) : (
@@ -129,7 +129,7 @@ export function SearchClient({
 
   return (
     <div>
-      <div className="rounded-[20px] border border-white/[0.08] bg-[#10101A]/90 p-5 sm:p-7">
+      <div className="rounded-[20px] border border-white/[0.08] bg-[#141824]/90 p-5 sm:p-7">
         <label htmlFor="archive-search-input" className="block text-sm font-semibold text-[#F8FAFC]">
           Search all {items.length} preserved PES Unity releases, labels, and tutorials
         </label>
@@ -145,7 +145,7 @@ export function SearchClient({
             value={query}
             onChange={(e) => updateUrlQuery(e.target.value)}
             placeholder="Try: stadium pack, sider, scoreboard, kitpack, Rean Tech, PES 2018..."
-            className="h-12 w-full rounded-xl border border-white/[0.12] bg-[#090910] pr-11 pl-12 text-base text-[#F8FAFC] placeholder-[#8E95B0] transition-colors focus:border-[#7047FF] focus:outline-none"
+            className="h-12 w-full rounded-xl border border-white/[0.12] bg-[#0B0D14] pr-11 pl-12 text-base text-[#F8FAFC] placeholder-[#8E95B0] transition-colors focus:border-[#7957FF] focus:outline-none"
           />
           {query && (
             <button
@@ -168,8 +168,8 @@ export function SearchClient({
               onClick={() => updateUrlQuery(tag)}
               className={`cursor-pointer rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
                 query.toLowerCase() === tag.toLowerCase()
-                  ? "border-[#7047FF] bg-[#7047FF] text-white"
-                  : "border-white/[0.08] bg-[#161624] text-[#CBD5E1] hover:border-[#7047FF]/50 hover:text-[#F8FAFC]"
+                  ? "border-[#7957FF] bg-[#7957FF] text-white"
+                  : "border-white/[0.08] bg-[#1B2030] text-[#CBD5E1] hover:border-[#7957FF]/50 hover:text-[#F8FAFC]"
               }`}
             >
               {tag}
@@ -186,7 +186,7 @@ export function SearchClient({
               id="search-category"
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="mt-1.5 h-10 w-full rounded-xl border border-white/[0.1] bg-[#090910] px-3 text-sm text-[#F8FAFC]"
+              className="mt-1.5 h-10 w-full rounded-xl border border-white/[0.1] bg-[#0B0D14] px-3 text-sm text-[#F8FAFC]"
             >
               <option value="all">All Categories</option>
               {availableCategories.map(([slug, name]) => (
@@ -205,7 +205,7 @@ export function SearchClient({
               id="search-edition"
               value={edition}
               onChange={(e) => setEdition(e.target.value)}
-              className="mt-1.5 h-10 w-full rounded-xl border border-white/[0.1] bg-[#090910] px-3 text-sm text-[#F8FAFC]"
+              className="mt-1.5 h-10 w-full rounded-xl border border-white/[0.1] bg-[#0B0D14] px-3 text-sm text-[#F8FAFC]"
             >
               <option value="all">All Editions</option>
               {availableEditions.map((ed) => (
@@ -217,12 +217,12 @@ export function SearchClient({
           </div>
 
           <div className="flex items-end">
-            <label className="flex h-10 w-full cursor-pointer items-center gap-2.5 rounded-xl border border-white/[0.1] bg-[#090910] px-3 text-sm text-[#F8FAFC]">
+            <label className="flex h-10 w-full cursor-pointer items-center gap-2.5 rounded-xl border border-white/[0.1] bg-[#0B0D14] px-3 text-sm text-[#F8FAFC]">
               <input
                 type="checkbox"
                 checked={onlyDownloads}
                 onChange={(e) => setOnlyDownloads(e.target.checked)}
-                className="h-4 w-4 accent-[#7047FF]"
+                className="h-4 w-4 accent-[#7957FF]"
               />
               <span>Has Download Links Only</span>
             </label>
@@ -255,7 +255,7 @@ export function SearchClient({
       {filtered.length === 0 ? (
         <div
           role="status"
-          className="mt-8 rounded-[20px] border border-white/[0.08] bg-[#10101A] p-12 text-center"
+          className="mt-8 rounded-[20px] border border-white/[0.08] bg-[#141824] p-12 text-center"
         >
           <Search className="mx-auto h-10 w-10 text-[#A78BFA]" aria-hidden="true" />
           <h2 className="mt-3 font-display text-2xl font-bold text-[#F8FAFC]">
@@ -268,7 +268,7 @@ export function SearchClient({
           <button
             type="button"
             onClick={resetFilters}
-            className="mt-6 inline-flex min-h-[44px] cursor-pointer items-center rounded-xl bg-[#7047FF] px-5 text-sm font-semibold text-white hover:bg-[#5B33E6]"
+            className="mt-6 inline-flex min-h-[44px] cursor-pointer items-center rounded-xl bg-[#7957FF] px-5 text-sm font-semibold text-white hover:bg-[#6442EB]"
           >
             Browse All Releases
           </button>
@@ -279,7 +279,7 @@ export function SearchClient({
             <article key={item.slug} className="saas-card group flex flex-col overflow-hidden">
               <Link
                 href={`/posts/${item.slug}`}
-                className="relative aspect-[16/10] w-full overflow-hidden border-b border-white/[0.08] bg-[#090910]"
+                className="relative aspect-[16/10] w-full overflow-hidden border-b border-white/[0.08] bg-[#0B0D14]"
               >
                 <Image
                   src={item.featuredImage ?? "/images/fallback-pitch.svg"}
@@ -288,7 +288,7 @@ export function SearchClient({
                   sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                 />
-                <span className="absolute top-3 left-3 rounded-full border border-white/[0.15] bg-[#090910]/85 px-2.5 py-0.5 text-[11px] font-semibold text-[#F8FAFC] backdrop-blur-sm">
+                <span className="absolute top-3 left-3 rounded-full border border-white/[0.15] bg-[#0B0D14]/85 px-2.5 py-0.5 text-[11px] font-semibold text-[#F8FAFC] backdrop-blur-sm">
                   {item.gameEdition}
                 </span>
               </Link>
@@ -297,7 +297,7 @@ export function SearchClient({
                 <div className="flex items-center justify-between text-xs">
                   <Link
                     href={`/category/${item.primaryCategorySlug}`}
-                    className="rounded-full bg-[#7047FF]/12 px-2.5 py-0.5 font-semibold text-[#C4B5FD] ring-1 ring-[#7047FF]/30 hover:bg-[#7047FF] hover:text-white"
+                    className="rounded-full bg-[#7957FF]/12 px-2.5 py-0.5 font-semibold text-[#C4B5FD] ring-1 ring-[#7957FF]/30 hover:bg-[#7957FF] hover:text-white"
                   >
                     {item.primaryCategory}
                   </Link>
@@ -319,7 +319,7 @@ export function SearchClient({
                     {item.originalLabels.map((lbl) => (
                       <span
                         key={lbl}
-                        className="rounded-full border border-white/[0.08] bg-[#090910] px-2.5 py-0.5 text-[11px] text-[#8E95B0]"
+                        className="rounded-full border border-white/[0.08] bg-[#0B0D14] px-2.5 py-0.5 text-[11px] text-[#8E95B0]"
                       >
                         {lbl}
                       </span>
@@ -330,7 +330,7 @@ export function SearchClient({
                 <div className="mt-4 flex items-center justify-between border-t border-white/[0.08] pt-3.5 text-xs">
                   {item.downloadsCount > 0 ? (
                     <span className="inline-flex items-center gap-1.5 font-medium text-[#CBD5E1]">
-                      <Download className="h-3.5 w-3.5 text-[#7047FF]" aria-hidden="true" />
+                      <Download className="h-3.5 w-3.5 text-[#7957FF]" aria-hidden="true" />
                       {item.downloadsCount} {item.downloadsCount === 1 ? "Link" : "Links"}
                     </span>
                   ) : (

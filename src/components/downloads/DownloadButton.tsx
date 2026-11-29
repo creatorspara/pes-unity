@@ -79,8 +79,8 @@ export function DownloadButton({ download, variant, displayTitle }: DownloadButt
       aria-label={`${displayTitle} (${download.host}) — opens external URL in new tab`}
       className={
         isPrimary
-          ? "group flex min-h-[56px] w-full items-center justify-between gap-3 rounded-xl bg-[#7047FF] px-5 py-3 text-white shadow-[0_0_24px_rgba(112,71,255,0.4)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#5B33E6] hover:shadow-[0_0_32px_rgba(112,71,255,0.65)]"
-          : "group flex min-h-[52px] w-full items-center justify-between gap-3 rounded-xl border border-white/[0.14] bg-[#161624]/90 px-4 py-3 text-[#F8FAFC] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#7047FF]/60 hover:bg-[#1E1E32]"
+          ? "group flex min-h-[56px] w-full items-center justify-between gap-3 rounded-xl bg-[#7957FF] px-5 py-3 text-white shadow-[0_0_24px_rgba(121,87,255,0.4)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#6442EB] hover:shadow-[0_0_32px_rgba(121,87,255,0.65)]"
+          : "group flex min-h-[52px] w-full items-center justify-between gap-3 rounded-xl border border-white/[0.14] bg-[#1B2030]/90 px-4 py-3 text-[#F8FAFC] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#7957FF]/60 hover:bg-[#22283C]"
       }
     >
       <div className="flex min-w-0 items-center gap-3">
@@ -88,7 +88,7 @@ export function DownloadButton({ download, variant, displayTitle }: DownloadButt
           className={
             isPrimary
               ? "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/15"
-              : "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-[#10101A]"
+              : "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-[#141824]"
           }
         >
           <VariantIcon variant={variant} />
@@ -103,7 +103,7 @@ export function DownloadButton({ download, variant, displayTitle }: DownloadButt
               className={
                 isPrimary
                   ? "rounded-full bg-white/15 px-2 py-0.5 font-mono text-[10px] font-medium text-white"
-                  : "rounded-full border border-white/[0.08] bg-[#10101A] px-2 py-0.5 font-mono text-[10px] text-[#8E95B0]"
+                  : "rounded-full border border-white/[0.08] bg-[#141824] px-2 py-0.5 font-mono text-[10px] text-[#8E95B0]"
               }
             >
               {download.host}

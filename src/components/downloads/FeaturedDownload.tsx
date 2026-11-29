@@ -18,7 +18,7 @@ export function FeaturedDownload({ post, priority = false }: FeaturedDownloadPro
     <article className="saas-card group flex h-full flex-col overflow-hidden">
       <Link
         href={`/posts/${post.slug}`}
-        className="relative aspect-[16/9] w-full overflow-hidden border-b border-white/[0.08] bg-[#090910]"
+        className="relative aspect-[16/9] w-full overflow-hidden border-b border-white/[0.08] bg-[#0B0D14]"
       >
         <Image
           src={imageSrc}
@@ -30,13 +30,13 @@ export function FeaturedDownload({ post, priority = false }: FeaturedDownloadPro
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#090910]/85 via-transparent to-transparent"
+          className="absolute inset-0 bg-gradient-to-t from-[#0B0D14]/85 via-transparent to-transparent"
         />
         <div className="absolute top-3.5 left-3.5 flex flex-wrap gap-2">
-          <span className="rounded-full bg-[#7047FF] px-3 py-1 text-xs font-semibold text-white shadow-[0_0_16px_rgba(112,71,255,0.5)]">
+          <span className="rounded-full bg-[#7957FF] px-3 py-1 text-xs font-semibold text-white shadow-[0_0_16px_rgba(121,87,255,0.5)]">
             {post.primaryCategory}
           </span>
-          <span className="rounded-full border border-white/[0.15] bg-[#090910]/85 px-2.5 py-1 text-xs font-medium text-[#F8FAFC] backdrop-blur-sm">
+          <span className="rounded-full border border-white/[0.15] bg-[#0B0D14]/85 px-2.5 py-1 text-xs font-medium text-[#F8FAFC] backdrop-blur-sm">
             {post.gameEdition}
           </span>
         </div>
@@ -50,7 +50,7 @@ export function FeaturedDownload({ post, priority = false }: FeaturedDownloadPro
           </span>
           {post.downloads.length > 0 && (
             <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[#C4B5FD]">
-              <Download className="h-3.5 w-3.5 text-[#7047FF]" aria-hidden="true" />
+              <Download className="h-3.5 w-3.5 text-[#7957FF]" aria-hidden="true" />
               {post.downloads.length} {post.downloads.length === 1 ? "Link" : "Mirrors"}
             </span>
           )}
@@ -70,7 +70,7 @@ export function FeaturedDownload({ post, priority = false }: FeaturedDownloadPro
           <span className="text-xs font-medium text-[#8E95B0]">By {post.author}</span>
           <Link
             href={`/posts/${post.slug}`}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#7047FF]/15 px-3.5 py-2 text-xs font-semibold text-[#C4B5FD] ring-1 ring-[#7047FF]/40 transition-colors hover:bg-[#7047FF] hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#7957FF]/15 px-3.5 py-2 text-xs font-semibold text-[#C4B5FD] ring-1 ring-[#7957FF]/40 transition-colors hover:bg-[#7957FF] hover:text-white"
           >
             <span>View Details</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

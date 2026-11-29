@@ -54,7 +54,7 @@ export function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#090910]/85 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#0B0D14]/85 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <BrandLogo />
 
@@ -68,7 +68,7 @@ export function Navbar() {
                     href={link.href}
                     className={`rounded-xl px-3.5 py-2 text-sm font-medium transition-colors ${
                       active
-                        ? "bg-[#7047FF]/15 text-[#F8FAFC] ring-1 ring-[#7047FF]/40"
+                        ? "bg-[#7957FF]/15 text-[#F8FAFC] ring-1 ring-[#7957FF]/40"
                         : "text-[#CBD5E1] hover:bg-white/[0.05] hover:text-[#F8FAFC]"
                     }`}
                   >
@@ -85,8 +85,8 @@ export function Navbar() {
               aria-label="Toggle search bar"
               className={`inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border transition-colors ${
                 searchOpen
-                  ? "border-[#7047FF] bg-[#7047FF]/20 text-[#F8FAFC]"
-                  : "border-white/[0.08] bg-[#10101A] text-[#CBD5E1] hover:border-[#7047FF]/50 hover:text-[#F8FAFC]"
+                  ? "border-[#7957FF] bg-[#7957FF]/20 text-[#F8FAFC]"
+                  : "border-white/[0.08] bg-[#141824] text-[#CBD5E1] hover:border-[#7957FF]/50 hover:text-[#F8FAFC]"
               }`}
             >
               {searchOpen ? (
@@ -103,7 +103,7 @@ export function Navbar() {
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation-drawer"
               aria-label="Open navigation menu"
-              className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-white/[0.08] bg-[#10101A] text-[#F8FAFC] transition-colors hover:border-[#7047FF]/50 md:hidden"
+              className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-white/[0.08] bg-[#141824] text-[#F8FAFC] transition-colors hover:border-[#7957FF]/50 md:hidden"
             >
               <Menu className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -126,7 +126,7 @@ export function Navbar() {
           role="dialog"
           aria-modal="true"
           aria-label="Mobile navigation"
-          className="fixed inset-0 z-50 flex flex-col bg-[#090910]/98 p-4 backdrop-blur-xl md:hidden"
+          className="fixed inset-0 z-50 flex flex-col bg-[#0B0D14]/98 p-4 backdrop-blur-xl md:hidden"
         >
           <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
             <BrandLogo showBadge={false} />
@@ -138,7 +138,7 @@ export function Navbar() {
                 menuBtnRef.current?.focus();
               }}
               aria-label="Close navigation menu"
-              className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-white/[0.1] bg-[#10101A] text-[#F8FAFC]"
+              className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-white/[0.1] bg-[#141824] text-[#F8FAFC]"
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -157,13 +157,13 @@ export function Navbar() {
                   href={link.href}
                   className={`flex min-h-[46px] items-center justify-between rounded-xl px-4 text-base font-medium transition-colors ${
                     active
-                      ? "bg-[#7047FF]/15 text-[#F8FAFC] ring-1 ring-[#7047FF]/50"
+                      ? "bg-[#7957FF]/15 text-[#F8FAFC] ring-1 ring-[#7957FF]/50"
                       : "text-[#CBD5E1] hover:bg-white/[0.05] hover:text-[#F8FAFC]"
                   }`}
                 >
                   <span>{link.label}</span>
                   {active && (
-                    <span className="h-2 w-2 rounded-full bg-[#7047FF]" aria-hidden="true" />
+                    <span className="h-2 w-2 rounded-full bg-[#7957FF]" aria-hidden="true" />
                   )}
                 </Link>
               );

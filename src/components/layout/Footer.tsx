@@ -30,29 +30,31 @@ const PLATFORM_LINKS = [
 
 export function Footer() {
   return (
-    <footer className="mt-24 border-t border-white/[0.08] bg-[#0B0B14]/90 backdrop-blur-md">
+    <footer className="mt-24 border-t border-white/[0.08] bg-[#0D1019]/95 backdrop-blur-md">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <BrandLogo />
+            <BrandLogo showTagline size="md" />
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#CBD5E1]">
-              Making PES more realistic since 2020. PES Unity is a modern football gaming
-              community and curated mod archive preserving stadium servers, Sider tools, kits,
-              scoreboards, facepacks, and tutorials.
+              A premier PES modding platform{" "}
+              <span className="font-medium text-[#31C48D]">
+                built by modders, for football fans
+              </span>
+              . Preserving stadium servers, Sider tools, kits, scoreboards, facepacks, and
+              tutorials since 2020.
             </p>
-            <div className="mt-5 flex flex-wrap gap-2 text-xs text-[#C4B5FD]">
-              <span className="rounded-full border border-[#7047FF]/30 bg-[#7047FF]/10 px-3 py-1">
-                Est. 2020
+            <div className="mt-5 inline-flex items-center gap-3 overflow-hidden rounded-xl border border-white/[0.1] bg-[#141824] px-4 py-2">
+              <span className="h-3 w-1.5 -skew-x-12 bg-[#7957FF]" aria-hidden="true" />
+              <span className="font-mono text-[11px] font-semibold tracking-[0.2em] text-[#F8FAFC] uppercase">
+                MAKE EVERY MATCH MATTER
               </span>
-              <span className="rounded-full border border-white/[0.08] bg-[#10101A] px-3 py-1 text-[#8E95B0]">
-                Original URLs Preserved
-              </span>
+              <span className="h-3 w-1.5 -skew-x-12 bg-[#31C48D]" aria-hidden="true" />
             </div>
           </div>
 
           <div className="lg:col-span-3">
-            <h2 className="font-display text-sm font-semibold tracking-wider text-[#F8FAFC] uppercase">
-              Mod Categories
+            <h2 className="font-mono text-xs font-semibold tracking-wider text-[#F8FAFC] uppercase">
+              <span className="text-[#7957FF]">/</span> Mod Categories
             </h2>
             <ul className="mt-4 space-y-2.5 text-sm">
               {MOD_LINKS.map((link) => (
@@ -69,15 +71,15 @@ export function Footer() {
           </div>
 
           <div className="lg:col-span-2">
-            <h2 className="font-display text-sm font-semibold tracking-wider text-[#F8FAFC] uppercase">
-              Editions
+            <h2 className="font-mono text-xs font-semibold tracking-wider text-[#F8FAFC] uppercase">
+              <span className="text-[#31C48D]">/</span> Editions
             </h2>
             <ul className="mt-4 space-y-2.5 text-sm">
               {EDITION_LINKS.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-[#8E95B0] transition-colors hover:text-[#A78BFA]"
+                    className="text-[#8E95B0] transition-colors hover:text-[#31C48D]"
                   >
                     {link.label}
                   </Link>
@@ -87,8 +89,8 @@ export function Footer() {
           </div>
 
           <div className="lg:col-span-3">
-            <h2 className="font-display text-sm font-semibold tracking-wider text-[#F8FAFC] uppercase">
-              Platform
+            <h2 className="font-mono text-xs font-semibold tracking-wider text-[#F8FAFC] uppercase">
+              <span className="text-[#7957FF]">/</span> Platform
             </h2>
             <ul className="mt-4 space-y-2.5 text-sm">
               {PLATFORM_LINKS.map((link) => (
@@ -121,7 +123,7 @@ export function Footer() {
               href="https://pesunity.blogspot.com/"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-[#A78BFA]"
+              className="hover:text-[#31C48D]"
             >
               Original Blogger Archive
             </a>

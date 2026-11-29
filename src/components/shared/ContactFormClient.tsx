@@ -48,7 +48,7 @@ export function ContactFormClient({ postSlugs }: ContactFormClientProps) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-[20px] border border-white/[0.08] bg-[#10101A]/90 p-6 sm:p-7"
+      className="rounded-[20px] border border-white/[0.08] bg-[#141824]/90 p-6 sm:p-7"
       noValidate
     >
       <h2 className="font-display text-2xl font-bold text-[#F8FAFC]">
@@ -68,7 +68,7 @@ export function ContactFormClient({ postSlugs }: ContactFormClientProps) {
               id="contact-topic"
               value={topic}
               onChange={(e) => setTopic(e.target.value)}
-              className="mt-1.5 h-10 w-full rounded-xl border border-white/[0.1] bg-[#090910] px-3 text-sm text-[#F8FAFC]"
+              className="mt-1.5 h-10 w-full rounded-xl border border-white/[0.1] bg-[#0B0D14] px-3 text-sm text-[#F8FAFC]"
             >
               <option value="broken-link">Broken Download / Shortener Report</option>
               <option value="mod-submission">Submit a PES / eFootball Mod</option>
@@ -85,7 +85,7 @@ export function ContactFormClient({ postSlugs }: ContactFormClientProps) {
               id="contact-release"
               value={release}
               onChange={(e) => setRelease(e.target.value)}
-              className="mt-1.5 h-10 w-full rounded-xl border border-white/[0.1] bg-[#090910] px-3 text-sm text-[#F8FAFC]"
+              className="mt-1.5 h-10 w-full rounded-xl border border-white/[0.1] bg-[#0B0D14] px-3 text-sm text-[#F8FAFC]"
             >
               <option value="">General / Not tied to a release</option>
               {postSlugs.map((p) => (
@@ -107,7 +107,7 @@ export function ContactFormClient({ postSlugs }: ContactFormClientProps) {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="e.g., PESModder2026"
-            className="mt-1.5 h-10 w-full rounded-xl border border-white/[0.1] bg-[#090910] px-3 text-sm text-[#F8FAFC] placeholder-[#8E95B0] focus:border-[#7047FF] focus:outline-none"
+            className="mt-1.5 h-10 w-full rounded-xl border border-white/[0.1] bg-[#0B0D14] px-3 text-sm text-[#F8FAFC] placeholder-[#8E95B0] focus:border-[#7957FF] focus:outline-none"
           />
         </div>
 
@@ -121,7 +121,7 @@ export function ContactFormClient({ postSlugs }: ContactFormClientProps) {
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             placeholder="Describe which link needs updating or provide mod details, compatibility, and credits..."
-            className="mt-1.5 w-full rounded-xl border border-white/[0.1] bg-[#090910] p-3 text-sm text-[#F8FAFC] placeholder-[#8E95B0] focus:border-[#7047FF] focus:outline-none"
+            className="mt-1.5 w-full rounded-xl border border-white/[0.1] bg-[#0B0D14] p-3 text-sm text-[#F8FAFC] placeholder-[#8E95B0] focus:border-[#7957FF] focus:outline-none"
           />
           {error && (
             <p role="alert" className="mt-1.5 text-xs font-medium text-[#F87171]">
@@ -132,7 +132,7 @@ export function ContactFormClient({ postSlugs }: ContactFormClientProps) {
 
         <button
           type="submit"
-          className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl bg-[#7047FF] px-5 text-sm font-semibold text-white shadow-[0_0_20px_rgba(112,71,255,0.4)] transition-colors hover:bg-[#5B33E6]"
+          className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl bg-[#7957FF] px-5 text-sm font-semibold text-white shadow-[0_0_20px_rgba(121,87,255,0.4)] transition-colors hover:bg-[#6442EB]"
         >
           <Send className="h-4 w-4" aria-hidden="true" />
           <span>Format Report</span>
@@ -140,25 +140,25 @@ export function ContactFormClient({ postSlugs }: ContactFormClientProps) {
       </div>
 
       {prepared && (
-        <div className="mt-6 rounded-xl border border-[#7047FF]/35 bg-[#161624] p-4">
+        <div className="mt-6 rounded-xl border border-[#7957FF]/35 bg-[#1B2030] p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-xs font-semibold text-[#22C55E]">
+            <span className="text-xs font-semibold text-[#31C48D]">
               Report ready — copy and attach when contacting a PES Unity creator below
             </span>
             <button
               type="button"
               onClick={handleCopyReport}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-white/[0.12] bg-[#090910] px-3 py-1.5 text-xs font-semibold text-[#F8FAFC] hover:border-[#7047FF]"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-white/[0.12] bg-[#0B0D14] px-3 py-1.5 text-xs font-semibold text-[#F8FAFC] hover:border-[#7957FF]"
             >
               {copied ? (
-                <Check className="h-3.5 w-3.5 text-[#22C55E]" aria-hidden="true" />
+                <Check className="h-3.5 w-3.5 text-[#31C48D]" aria-hidden="true" />
               ) : (
                 <Copy className="h-3.5 w-3.5" aria-hidden="true" />
               )}
               <span>{copied ? "Copied" : "Copy Report"}</span>
             </button>
           </div>
-          <pre className="mt-3 overflow-x-auto whitespace-pre-wrap rounded-lg bg-[#090910] p-3 font-mono text-xs text-[#CBD5E1]">
+          <pre className="mt-3 overflow-x-auto whitespace-pre-wrap rounded-lg bg-[#0B0D14] p-3 font-mono text-xs text-[#CBD5E1]">
             {formattedPayload}
           </pre>
         </div>

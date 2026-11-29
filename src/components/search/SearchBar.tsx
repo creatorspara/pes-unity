@@ -45,7 +45,7 @@ export function SearchBar({
         value={value}
         onChange={(e) => setValue(e.target.value)}
         placeholder={placeholder}
-        className="h-11 w-full rounded-xl border border-white/[0.1] bg-[#10101A] pr-24 pl-10 text-sm text-[#F8FAFC] placeholder-[#8E95B0] transition-colors focus:border-[#7047FF] focus:outline-none"
+        className="h-11 w-full rounded-xl border border-white/[0.1] bg-[#141824] pr-24 pl-10 text-sm text-[#F8FAFC] placeholder-[#8E95B0] transition-colors focus:border-[#7957FF] focus:outline-none"
       />
       {value && (
         <button
@@ -59,7 +59,7 @@ export function SearchBar({
       )}
       <button
         type="submit"
-        className="absolute top-1/2 right-1.5 h-8 -translate-y-1/2 cursor-pointer rounded-lg bg-[#7047FF] px-3 text-xs font-semibold text-white transition-colors hover:bg-[#5B33E6]"
+        className="absolute top-1/2 right-1.5 h-8 -translate-y-1/2 cursor-pointer rounded-lg bg-[#7957FF] px-3 text-xs font-semibold text-white transition-colors hover:bg-[#6442EB]"
       >
         Search
       </button>

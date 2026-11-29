@@ -55,10 +55,10 @@ export function CategoryCard({ category }: CategoryCardProps) {
     >
       <div>
         <div className="flex items-center justify-between gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#7047FF]/30 bg-[#7047FF]/12 transition-colors group-hover:border-[#7047FF]/60 group-hover:bg-[#7047FF]/20">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#7957FF]/30 bg-[#7957FF]/12 transition-colors group-hover:border-[#7957FF]/60 group-hover:bg-[#7957FF]/20">
             <CategoryGlyph slug={category.slug} kind={category.kind} />
           </span>
-          <span className="rounded-full border border-white/[0.1] bg-[#090910] px-3 py-1 font-mono text-xs font-semibold text-[#C4B5FD]">
+          <span className="rounded-full border border-white/[0.1] bg-[#0B0D14] px-3 py-1 font-mono text-xs font-semibold text-[#C4B5FD]">
             {category.postCount} {category.postCount === 1 ? "post" : "posts"}
           </span>
         </div>
