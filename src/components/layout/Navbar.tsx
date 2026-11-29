@@ -10,6 +10,7 @@ import { BrandLogo } from "@/components/shared/BrandLogo";
 const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/downloads", label: "Downloads" },
+  { href: "/paste", label: "Pastes" },
   { href: "/category", label: "Categories" },
   { href: "/tutorials", label: "Tutorials" },
   { href: "/about", label: "About" },

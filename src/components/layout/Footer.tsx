@@ -10,6 +10,7 @@ const HIGHLIGHT_LINKS = [
 
 const PLATFORM_LINKS = [
   { href: "/downloads", label: "All Downloads" },
+  { href: "/paste", label: "Pastes Hub (Subdomain)" },
   { href: "/posts", label: "Latest Releases" },
   { href: "/tutorials", label: "Tutorials & Guides" },
   { href: "/search", label: "Search Platform" },

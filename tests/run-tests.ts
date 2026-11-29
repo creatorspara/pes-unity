@@ -17,7 +17,7 @@ import {
 } from "../src/lib/content";
 import type { RedirectMapping } from "../src/types/content";
 
-function runTests() {
+async function runTests() {
   console.log("[PES Unity Tests] Starting content, media, and routing assertions...");
 
   const postsDir = path.join(process.cwd(), "content", "posts");
@@ -102,7 +102,56 @@ function runTests() {
     "Expected updated platform catalog report reflecting 1 active post"
   );
 
+  // Verify Paste Store & Subdomain functionality
+  console.log("[PES Unity Tests] Testing Paste service & download parser...");
+  const { createPaste, detectDownloadLinks, getPaste, hashPassword } = await import("../src/lib/paste-store");
+
+  const links = detectDownloadLinks(
+    "Check out https://www.mediafire.com/file/mod.rar and https://mega.nz/file/adboards and https://drive.google.com/file/d/123"
+  );
+  assert.equal(links.length, 3, "Expected 3 parsed download mirrors");
+  assert.equal(links[0].provider, "MediaFire");
+  assert.equal(links[1].provider, "MEGA");
+  assert.equal(links[2].provider, "Google Drive");
+
+  // Test paste creation
+  const testPaste = await createPaste({
+    title: "Test Sider Script",
+    content: 'cpk.root = ".\\livecpk\\Test"\nhttps://mediafire.com/file/sider.rar',
+    syntax: "lua",
+    password: "pesunitysecret",
+  });
+
+  assert.ok(testPaste.id.length >= 6, "Expected valid paste ID");
+  assert.equal(testPaste.hasPassword, true);
+  assert.equal(testPaste.passwordHash, hashPassword("pesunitysecret"));
+
+  // Reading protected paste without password requires password
+  const locked = await getPaste(testPaste.id);
+  assert.equal(locked.requiresPassword, true);
+  assert.equal(locked.paste?.content, "");
+
+  // Reading with correct password returns content
+  const unlocked = await getPaste(testPaste.id, { rawPassword: "pesunitysecret" });
+  assert.equal(unlocked.requiresPassword, false);
+  assert.ok(unlocked.paste?.content.includes("cpk.root"));
+  assert.equal(unlocked.paste?.detectedLinks?.length, 1);
+
+  // Test burn-after-read paste
+  const burnPaste = await createPaste({
+    title: "One-Time Password Paste",
+    content: "SECRET_PASSWORD_123",
+    expiry: "burn",
+  });
+  const firstRead = await getPaste(burnPaste.id);
+  assert.equal(firstRead.paste?.content, "SECRET_PASSWORD_123");
+  const secondRead = await getPaste(burnPaste.id);
+  assert.equal(secondRead.paste, null, "Burn-after-read paste must be null after first read");
+
   console.log("[PES Unity Tests] ALL ASSERTIONS PASSED.");
 }
 
-runTests();
+runTests().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
