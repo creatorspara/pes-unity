@@ -153,15 +153,15 @@ export function DownloadPanel({
               installing.
             </p>
           </div>
-          <div className="flex items-start gap-2.5 rounded-xl border border-[#7957FF]/25 bg-[#1B2030]/80 p-3.5 text-xs leading-relaxed text-[#8E95B0]">
+          <div className="flex items-start gap-2.5 rounded-xl border border-[#31C48D]/25 bg-[#1B2030]/80 p-3.5 text-xs leading-relaxed text-[#8E95B0]">
             <Wifi
-              className="mt-0.5 h-4 w-4 shrink-0 text-[#A78BFA]"
+              className="mt-0.5 h-4 w-4 shrink-0 text-[#31C48D]"
               aria-hidden="true"
             />
             <p>
               <span className="font-semibold text-[#F8FAFC]">Link not opening?</span>{" "}
-              Try using a <span className="font-semibold text-[#A78BFA]">VPN</span> — the download
-              page may be restricted in your region.
+              Use the <span className="font-semibold text-[#31C48D]">No VPN Link</span> above, or connect to a{" "}
+              <span className="font-semibold text-[#A78BFA]">VPN</span> if the primary shortener is restricted by your local ISP.
             </p>
           </div>
         </div>
