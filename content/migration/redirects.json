@@ -28,11 +28,5 @@
     "destination": "/sitemap.xml",
     "permanent": false,
     "kind": "page"
-  },
-  {
-    "source": "/posts/sp-football-life-2027-trainer-v1",
-    "destination": "/posts/sp-football-life-2027-trainer-v1",
-    "permanent": false,
-    "kind": "post"
   }
 ]
