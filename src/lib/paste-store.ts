@@ -19,6 +19,17 @@ export function hashPassword(password: string): string {
   return crypto.createHash("sha256").update(password.trim()).digest("hex");
 }
 
+export function normalizePassword(password: string): string {
+  let cleaned = password.trim();
+  // Strip protocol if it looks like a URL
+  cleaned = cleaned.replace(/^https?:\/\//i, "");
+  // Strip www.
+  cleaned = cleaned.replace(/^www\./i, "");
+  // Strip trailing slashes
+  cleaned = cleaned.replace(/\/+$/, "");
+  return cleaned.trim();
+}
+
 export function detectDownloadLinks(content: string): DetectedLink[] {
   const urlRegex = /(https?:\/\/[^\s"'<>]+)/gi;
   const matches = content.match(urlRegex) || [];
@@ -88,6 +99,8 @@ export async function createPaste(payload: CreatePastePayload): Promise<PasteIte
   const detectedLinks = detectDownloadLinks(content);
   const password = payload.password?.trim();
   const passwordHash = password ? hashPassword(password) : undefined;
+  const passwordNormalizedHash = password ? hashPassword(normalizePassword(password)) : undefined;
+  const passwordHint = payload.passwordHint?.trim() || undefined;
 
   const item: PasteItem = {
     id,
@@ -95,6 +108,8 @@ export async function createPaste(payload: CreatePastePayload): Promise<PasteIte
     content,
     syntax: payload.syntax || "text",
     passwordHash,
+    passwordNormalizedHash,
+    passwordHint,
     hasPassword: Boolean(passwordHash),
     burnAfterRead,
     views: 0,
@@ -165,9 +180,21 @@ export async function getPaste(id: string, options?: { rawPassword?: string; inc
 
   // Check password protection
   if (item.hasPassword && item.passwordHash) {
-    const provided = options?.rawPassword ? hashPassword(options.rawPassword) : null;
-    if (!provided || provided !== item.passwordHash) {
-      // Return metadata without content
+    let isCorrect = false;
+    if (options?.rawPassword) {
+      const input = options.rawPassword.trim();
+      const inputHash = hashPassword(input);
+      const normalizedInputHash = hashPassword(normalizePassword(input));
+
+      if (inputHash === item.passwordHash) {
+        isCorrect = true;
+      } else if (item.passwordNormalizedHash && normalizedInputHash === item.passwordNormalizedHash) {
+        isCorrect = true;
+      }
+    }
+
+    if (!isCorrect) {
+      // Return metadata without content, keeping the password hint visible
       return {
         paste: {
           ...item,

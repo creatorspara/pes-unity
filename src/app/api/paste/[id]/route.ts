@@ -32,6 +32,7 @@ export async function GET(request: Request, { params }: RouteProps) {
           views: result.paste.views,
           expiresAt: result.paste.expiresAt,
           burnAfterRead: result.paste.burnAfterRead,
+          passwordHint: result.paste.passwordHint,
         },
       });
     }

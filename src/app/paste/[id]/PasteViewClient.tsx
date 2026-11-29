@@ -9,12 +9,14 @@ import {
   Copy,
   Download,
   Eye,
+  EyeOff,
   ExternalLink,
   Flame,
   KeyRound,
   Lock,
   Plus,
   Share2,
+  Sparkles,
   Unlock,
 } from "lucide-react";
 import Link from "next/link";
@@ -37,6 +39,7 @@ export function PasteViewClient({
   const [paste, setPaste] = useState<PasteItem | null>(initialPaste);
   const [requiresPassword, setRequiresPassword] = useState(initialRequiresPassword);
   const [passwordInput, setPasswordInput] = useState("");
+  const [showPasswordText, setShowPasswordText] = useState(false);
   const [unlockError, setUnlockError] = useState<string | null>(null);
   const [unlocking, setUnlocking] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -146,9 +149,18 @@ export function PasteViewClient({
             Password Protected Paste
           </h1>
           <p className="mt-1 text-sm text-[#CBD5E1]">
-            This paste is encrypted with a password. Enter the password below to decrypt and read the
-            content.
+            This paste is encrypted. Enter the required password or shortener link to unlock.
           </p>
+
+          {paste?.passwordHint && (
+            <div className="mt-4 rounded-xl border border-[#31C48D]/35 bg-[#31C48D]/10 p-3.5 text-xs text-[#CBD5E1]">
+              <div className="flex items-center gap-1.5 font-semibold text-[#31C48D]">
+                <Sparkles className="h-3.5 w-3.5" />
+                <span>Password Instructions / Hint:</span>
+              </div>
+              <p className="mt-1 font-mono text-sm font-medium text-[#F8FAFC]">{paste.passwordHint}</p>
+            </div>
+          )}
 
           {unlockError && (
             <div className="mt-4 rounded-xl border border-rose-500/30 bg-rose-950/20 p-3 text-xs text-rose-300">
@@ -158,19 +170,45 @@ export function PasteViewClient({
 
           <form onSubmit={handleUnlock} className="mt-5 space-y-4">
             <div>
-              <label htmlFor="unlock-password" className="block text-xs font-semibold text-[#CBD5E1]">
-                Enter Password
-              </label>
-              <input
-                id="unlock-password"
-                type="password"
-                value={passwordInput}
-                onChange={(e) => setPasswordInput(e.target.value)}
-                placeholder="Paste password"
-                autoFocus
-                required
-                className="mt-1.5 w-full rounded-xl border border-white/[0.12] bg-[#0B0D14] px-4 py-3 text-sm text-[#F8FAFC] focus:border-[#7957FF] focus:outline-none"
-              />
+              <div className="flex items-center justify-between">
+                <label htmlFor="unlock-password" className="block text-xs font-semibold text-[#CBD5E1]">
+                  Enter Password or Link
+                </label>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    try {
+                      const text = await navigator.clipboard.readText();
+                      if (text) setPasswordInput(text.trim());
+                    } catch {}
+                  }}
+                  className="inline-flex items-center gap-1 text-[11px] font-medium text-[#A78BFA] hover:text-[#F8FAFC]"
+                >
+                  <Copy className="h-3 w-3" />
+                  <span>Paste Clipboard</span>
+                </button>
+              </div>
+
+              <div className="relative mt-1.5 flex items-center">
+                <input
+                  id="unlock-password"
+                  type={showPasswordText ? "text" : "password"}
+                  value={passwordInput}
+                  onChange={(e) => setPasswordInput(e.target.value)}
+                  placeholder="Paste password or shortener link..."
+                  autoFocus
+                  required
+                  className="w-full rounded-xl border border-white/[0.12] bg-[#0B0D14] px-4 py-3 pr-10 font-mono text-sm text-[#F8FAFC] focus:border-[#7957FF] focus:outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPasswordText(!showPasswordText)}
+                  className="absolute right-3 text-[#8E95B0] hover:text-[#F8FAFC]"
+                  title={showPasswordText ? "Hide text" : "Show text"}
+                >
+                  {showPasswordText ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                </button>
+              </div>
             </div>
 
             <button
@@ -179,7 +217,7 @@ export function PasteViewClient({
               className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#7957FF] px-5 text-sm font-semibold text-white shadow-[0_0_20px_rgba(121,87,255,0.4)] transition-all hover:bg-[#6442EB] disabled:opacity-50"
             >
               <Unlock className="h-4 w-4" />
-              <span>{unlocking ? "Decrypting..." : "Unlock & View Paste"}</span>
+              <span>{unlocking ? "Verifying..." : "Unlock & View Paste"}</span>
             </button>
           </form>
         </div>

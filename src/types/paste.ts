@@ -29,6 +29,8 @@ export interface PasteItem {
   content: string;
   syntax: PasteSyntax;
   passwordHash?: string;
+  passwordNormalizedHash?: string;
+  passwordHint?: string;
   hasPassword: boolean;
   burnAfterRead: boolean;
   views: number;
@@ -43,5 +45,6 @@ export interface CreatePastePayload {
   content: string;
   syntax?: PasteSyntax;
   password?: string;
+  passwordHint?: string;
   expiry?: PasteExpiry;
 }

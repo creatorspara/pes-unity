@@ -148,6 +148,32 @@ async function runTests() {
   const secondRead = await getPaste(burnPaste.id);
   assert.equal(secondRead.paste, null, "Burn-after-read paste must be null after first read");
 
+  // Test URL-as-password monetization flow
+  console.log("[PES Unity Tests] Testing URL shortener password monetization flow...");
+  const shortenerPaste = await createPaste({
+    title: "Monetized Download - PES 2021 Ballpack",
+    content: "Download Second Shortener: https://mega.nz/file/ballpack\nPassword: UNITY",
+    password: "https://shrinkearn.com/exampleStep1",
+    passwordHint: "Enter the link from Step 1 to unlock the download file",
+  });
+
+  const lockedShortener = await getPaste(shortenerPaste.id);
+  assert.equal(lockedShortener.requiresPassword, true);
+  assert.equal(lockedShortener.paste?.passwordHint, "Enter the link from Step 1 to unlock the download file");
+
+  // Exact URL match
+  const unlockExact = await getPaste(shortenerPaste.id, { rawPassword: "https://shrinkearn.com/exampleStep1" });
+  assert.equal(unlockExact.requiresPassword, false);
+  assert.ok(unlockExact.paste?.content.includes("https://mega.nz/file/ballpack"));
+
+  // Match without protocol (e.g. user pasted shrinkearn.com/exampleStep1)
+  const unlockNoProto = await getPaste(shortenerPaste.id, { rawPassword: "shrinkearn.com/exampleStep1" });
+  assert.equal(unlockNoProto.requiresPassword, false);
+
+  // Match with trailing slash (e.g. user pasted https://shrinkearn.com/exampleStep1/)
+  const unlockTrailingSlash = await getPaste(shortenerPaste.id, { rawPassword: "https://shrinkearn.com/exampleStep1/" });
+  assert.equal(unlockTrailingSlash.requiresPassword, false);
+
   console.log("[PES Unity Tests] ALL ASSERTIONS PASSED.");
 }
 

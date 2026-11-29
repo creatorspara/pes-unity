@@ -6,6 +6,8 @@ import {
   Code2,
   Copy,
   ExternalLink,
+  Eye,
+  EyeOff,
   Flame,
   KeyRound,
   Plus,
@@ -55,7 +57,9 @@ export function PasteCreatorClient() {
   const [syntax, setSyntax] = useState<PasteSyntax>("text");
   const [expiry, setExpiry] = useState<PasteExpiry>("never");
   const [password, setPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
+  const [passwordHint, setPasswordHint] = useState("");
+  const [showPasswordInput, setShowPasswordInput] = useState(false);
+  const [revealPasswordText, setRevealPasswordText] = useState(true);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [createdPaste, setCreatedPaste] = useState<{ id: string; shortUrl: string; directUrl: string } | null>(null);
@@ -108,7 +112,8 @@ export function PasteCreatorClient() {
           content,
           syntax,
           expiry,
-          password: showPassword && password ? password : undefined,
+          password: showPasswordInput && password.trim() ? password.trim() : undefined,
+          passwordHint: showPasswordInput && passwordHint.trim() ? passwordHint.trim() : undefined,
         }),
       });
 
@@ -148,7 +153,8 @@ export function PasteCreatorClient() {
     setTitle("");
     setContent("");
     setPassword("");
-    setShowPassword(false);
+    setPasswordHint("");
+    setShowPasswordInput(false);
     setCreatedPaste(null);
     setError(null);
   };
@@ -383,33 +389,80 @@ export function PasteCreatorClient() {
               )}
             </div>
 
-            {/* Password Protection */}
+            {/* Password / Shortener URL Lock */}
             <div className="mt-5 border-t border-white/[0.08] pt-4">
               <label className="flex cursor-pointer items-center justify-between">
                 <span className="flex items-center gap-2 text-xs font-semibold text-[#CBD5E1]">
                   <KeyRound className="h-3.5 w-3.5 text-[#31C48D]" />
-                  <span>Password Protection</span>
+                  <span>Lock with Password / Link</span>
                 </span>
                 <input
                   type="checkbox"
-                  checked={showPassword}
-                  onChange={(e) => setShowPassword(e.target.checked)}
+                  checked={showPasswordInput}
+                  onChange={(e) => setShowPasswordInput(e.target.checked)}
                   className="h-4 w-4 rounded accent-[#7957FF]"
                 />
               </label>
 
-              {showPassword && (
-                <div className="mt-2.5">
-                  <input
-                    type="password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Enter unlock password"
-                    className="w-full rounded-xl border border-white/[0.1] bg-[#0B0D14] px-3.5 py-2 text-xs text-[#F8FAFC] placeholder-[#8E95B0] focus:border-[#31C48D] focus:outline-none"
-                  />
-                  <p className="mt-1 text-[11px] text-[#8E95B0]">
-                    Only visitors with this password will be able to decrypt and read the paste.
-                  </p>
+              {showPasswordInput && (
+                <div className="mt-3 space-y-3 rounded-xl border border-white/[0.08] bg-[#0B0D14] p-3.5">
+                  <div>
+                    <div className="flex items-center justify-between">
+                      <label htmlFor="paste-lock-key" className="block text-[11px] font-semibold text-[#CBD5E1]">
+                        Unlock Key (URL or Password)
+                      </label>
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          try {
+                            const text = await navigator.clipboard.readText();
+                            if (text) setPassword(text.trim());
+                          } catch {}
+                        }}
+                        className="inline-flex items-center gap-1 text-[10px] font-medium text-[#A78BFA] hover:text-[#F8FAFC]"
+                      >
+                        <Copy className="h-3 w-3" />
+                        <span>Paste Clipboard</span>
+                      </button>
+                    </div>
+
+                    <div className="relative mt-1.5 flex items-center">
+                      <input
+                        id="paste-lock-key"
+                        type={revealPasswordText ? "text" : "password"}
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        placeholder="e.g. https://short.link/xyz or PES2026"
+                        className="w-full rounded-xl border border-white/[0.1] bg-[#141824] px-3.5 py-2 pr-9 font-mono text-xs text-[#F8FAFC] placeholder-[#8E95B0] focus:border-[#31C48D] focus:outline-none"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setRevealPasswordText(!revealPasswordText)}
+                        className="absolute right-2.5 text-[#8E95B0] hover:text-[#F8FAFC]"
+                        title={revealPasswordText ? "Hide text" : "Show text"}
+                      >
+                        {revealPasswordText ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
+                      </button>
+                    </div>
+                    <p className="mt-1 text-[10px] leading-relaxed text-[#8E95B0]">
+                      Tip: Paste your <strong>1st URL shortener link</strong> here. Visitors will need to enter this link to unlock the download mirrors!
+                    </p>
+                  </div>
+
+                  <div>
+                    <label htmlFor="paste-hint" className="block text-[11px] font-semibold text-[#CBD5E1]">
+                      Instructions / Hint for Visitors (Optional)
+                    </label>
+                    <input
+                      id="paste-hint"
+                      type="text"
+                      value={passwordHint}
+                      onChange={(e) => setPasswordHint(e.target.value)}
+                      placeholder="e.g. Enter the link from Step 1 to unlock"
+                      className="mt-1.5 w-full rounded-xl border border-white/[0.1] bg-[#141824] px-3.5 py-2 text-xs text-[#F8FAFC] placeholder-[#8E95B0] focus:border-[#7957FF] focus:outline-none"
+                      maxLength={120}
+                    />
+                  </div>
                 </div>
               )}
             </div>
