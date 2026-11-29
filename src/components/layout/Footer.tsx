@@ -1,34 +1,25 @@
 import Link from "next/link";
 import { BrandLogo } from "@/components/shared/BrandLogo";
+import { getAllCategorySummaries } from "@/lib/content";
 
-const MOD_LINKS = [
-  { href: "/category/stadiums", label: "Stadiums & Pressrooms" },
-  { href: "/category/tools-and-sider", label: "Tools & Sider Utilities" },
-  { href: "/category/patches-and-mod-packs", label: "Patches & Mod Packs" },
-  { href: "/category/kits", label: "Kits & Body Mods" },
-  { href: "/category/faces-and-tattoos", label: "Faces & Tattoos" },
-  { href: "/category/scoreboards-and-menus", label: "Scoreboards & Menus" },
-  { href: "/category/graphics-and-adboards", label: "Graphics & Adboards" },
-];
-
-const EDITION_LINKS = [
-  { href: "/category/pes-2017", label: "PES 2017" },
-  { href: "/category/pes-2018", label: "PES 2018" },
-  { href: "/category/pes-2020", label: "PES 2020" },
-  { href: "/category/pes-2021", label: "PES 2021" },
-  { href: "/category/efootball", label: "eFootball / PES 2022" },
+const HIGHLIGHT_LINKS = [
+  { href: "/posts/pes-unity-is-back", label: "We Are Back — Announcement" },
+  { href: "/posts", label: "All Releases" },
+  { href: "/category", label: "Browse All Categories" },
 ];
 
 const PLATFORM_LINKS = [
   { href: "/downloads", label: "All Downloads" },
   { href: "/posts", label: "Latest Releases" },
   { href: "/tutorials", label: "Tutorials & Guides" },
-  { href: "/search", label: "Search Archive" },
+  { href: "/search", label: "Search Platform" },
   { href: "/about", label: "About & Editing Team" },
   { href: "/contact", label: "Contact & Link Reports" },
 ];
 
 export function Footer() {
+  const categories = getAllCategorySummaries();
+
   return (
     <footer className="mt-24 border-t border-white/[0.08] bg-[#0D1019]/95 backdrop-blur-md">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
@@ -40,8 +31,8 @@ export function Footer() {
               <span className="font-medium text-[#31C48D]">
                 built by modders, for football fans
               </span>
-              . Preserving stadium servers, Sider tools, kits, scoreboards, facepacks, and
-              tutorials since 2020.
+              . Community announcements, stadium servers, Sider tools, kits, and modding guides
+              since 2020.
             </p>
             <div className="mt-5 inline-flex items-center gap-3 overflow-hidden rounded-xl border border-white/[0.1] bg-[#141824] px-4 py-2">
               <span className="h-3 w-1.5 -skew-x-12 bg-[#7957FF]" aria-hidden="true" />
@@ -54,28 +45,36 @@ export function Footer() {
 
           <div className="lg:col-span-3">
             <h2 className="font-mono text-xs font-semibold tracking-wider text-[#F8FAFC] uppercase">
-              <span className="text-[#7957FF]">/</span> Mod Categories
+              <span className="text-[#7957FF]">/</span> Active Categories
             </h2>
             <ul className="mt-4 space-y-2.5 text-sm">
-              {MOD_LINKS.map((link) => (
-                <li key={link.href}>
+              {categories.map((cat) => (
+                <li key={cat.slug}>
                   <Link
-                    href={link.href}
+                    href={`/category/${cat.slug}`}
                     className="text-[#8E95B0] transition-colors hover:text-[#A78BFA]"
                   >
-                    {link.label}
+                    {cat.name} ({cat.postCount})
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  href="/category"
+                  className="text-[#8E95B0] transition-colors hover:text-[#A78BFA]"
+                >
+                  Category Directory
+                </Link>
+              </li>
             </ul>
           </div>
 
           <div className="lg:col-span-2">
             <h2 className="font-mono text-xs font-semibold tracking-wider text-[#F8FAFC] uppercase">
-              <span className="text-[#31C48D]">/</span> Editions
+              <span className="text-[#31C48D]">/</span> Featured
             </h2>
             <ul className="mt-4 space-y-2.5 text-sm">
-              {EDITION_LINKS.map((link) => (
+              {HIGHLIGHT_LINKS.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}

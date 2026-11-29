@@ -23,46 +23,49 @@ export default function CategoriesDirectoryPage() {
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <header className="mb-10 rounded-[20px] border border-white/[0.08] bg-[#141824]/90 p-6 sm:p-8">
         <span className="inline-block rounded-full border border-[#7957FF]/35 bg-[#7957FF]/12 px-3 py-1 text-xs font-semibold text-[#C4B5FD]">
-          Archive Taxonomy
+          Content Directory
         </span>
         <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-[#F8FAFC] sm:text-4xl">
-          Categories &amp; Editions
+          Categories &amp; Topics
         </h1>
         <p className="mt-2 max-w-2xl text-sm text-[#CBD5E1] sm:text-base">
-          Every category listed here maps directly to migrated PES Unity posts—covering both
-          normalized mod types and original Blogger labels.
+          Browse active PES Unity topics and mod categories as new releases roll out.
         </p>
       </header>
 
-      <section aria-labelledby="editions-heading">
-        <h2
-          id="editions-heading"
-          className="flex items-center gap-2 font-display text-2xl font-bold text-[#F8FAFC]"
-        >
-          <Gamepad2 className="h-5 w-5 text-[#A78BFA]" aria-hidden="true" />
-          <span>By Game Edition</span>
-        </h2>
-        <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {editions.map((item) => (
-            <CategoryCard key={item.slug} category={item} />
-          ))}
-        </div>
-      </section>
+      {editions.length > 0 && (
+        <section aria-labelledby="editions-heading" className="mb-16">
+          <h2
+            id="editions-heading"
+            className="flex items-center gap-2 font-display text-2xl font-bold text-[#F8FAFC]"
+          >
+            <Gamepad2 className="h-5 w-5 text-[#A78BFA]" aria-hidden="true" />
+            <span>By Game Edition</span>
+          </h2>
+          <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {editions.map((item) => (
+              <CategoryCard key={item.slug} category={item} />
+            ))}
+          </div>
+        </section>
+      )}
 
-      <section aria-labelledby="mod-types-heading" className="mt-16">
-        <h2
-          id="mod-types-heading"
-          className="flex items-center gap-2 font-display text-2xl font-bold text-[#F8FAFC]"
-        >
-          <FolderOpen className="h-5 w-5 text-[#A78BFA]" aria-hidden="true" />
-          <span>By Mod Type</span>
-        </h2>
-        <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {normalized.map((item) => (
-            <CategoryCard key={item.slug} category={item} />
-          ))}
-        </div>
-      </section>
+      {normalized.length > 0 && (
+        <section aria-labelledby="mod-types-heading">
+          <h2
+            id="mod-types-heading"
+            className="flex items-center gap-2 font-display text-2xl font-bold text-[#F8FAFC]"
+          >
+            <FolderOpen className="h-5 w-5 text-[#A78BFA]" aria-hidden="true" />
+            <span>By Mod Type</span>
+          </h2>
+          <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {normalized.map((item) => (
+              <CategoryCard key={item.slug} category={item} />
+            ))}
+          </div>
+        </section>
+      )}
 
       {labels.length > 0 && (
         <section aria-labelledby="blogger-labels-heading" className="mt-16">

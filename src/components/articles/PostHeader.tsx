@@ -94,9 +94,11 @@ export function PostHeader({ post }: PostHeaderProps) {
               <span>Updated {formatPostDate(post.updatedAt)}</span>
             </span>
           )}
-          <span className="font-mono text-xs text-[#8E95B0]">
-            Origin: {post.originalPath}
-          </span>
+          {post.originalUrl.includes("blogspot.com") && (
+            <span className="font-mono text-xs text-[#8E95B0]">
+              Origin: {post.originalPath}
+            </span>
+          )}
         </div>
 
         <ShareActions title={post.title} slug={post.slug} />

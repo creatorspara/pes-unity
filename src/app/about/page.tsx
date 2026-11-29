@@ -89,36 +89,53 @@ export default function AboutPage() {
             className="flex items-center gap-2 font-display text-2xl font-bold text-[#F8FAFC]"
           >
             <FileCheck2 className="h-5 w-5 text-[#31C48D]" aria-hidden="true" />
-            <span>Blogger Migration Audit</span>
+            <span>
+              {report.totalDiscoveredPosts > 0
+                ? "Blogger Migration Audit"
+                : "Platform Catalog Status"}
+            </span>
           </h2>
           <p className="mt-1.5 text-sm text-[#CBD5E1]">
-            All public entries from{" "}
-            <a
-              href="https://pesunity.blogspot.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[#A78BFA] underline"
-            >
-              pesunity.blogspot.com
-            </a>{" "}
-            were audited, preserved, and mapped with permanent redirects.
+            {report.totalDiscoveredPosts > 0 ? (
+              <>
+                All public entries from{" "}
+                <a
+                  href="https://pesunity.blogspot.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#A78BFA] underline"
+                >
+                  pesunity.blogspot.com
+                </a>{" "}
+                were audited, preserved, and mapped with permanent redirects.
+              </>
+            ) : (
+              <>
+                PES Unity has launched on a clean, modern Next.js platform starting with our
+                official{" "}
+                <Link href="/posts/pes-unity-is-back" className="text-[#A78BFA] underline">
+                  We Are Back
+                </Link>{" "}
+                video announcement.
+              </>
+            )}
           </p>
 
           <dl className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
             <div className="rounded-2xl border border-white/[0.08] bg-[#1B2030] p-4">
-              <dt className="text-xs font-semibold text-[#8E95B0]">Posts Discovered</dt>
+              <dt className="text-xs font-semibold text-[#8E95B0]">Active Posts</dt>
               <dd className="mt-1 font-display text-3xl font-bold text-[#F8FAFC]">
-                {report.totalDiscoveredPosts}
+                {report.uniqueCanonicalPosts}
               </dd>
             </div>
             <div className="rounded-2xl border border-white/[0.08] bg-[#1B2030] p-4">
-              <dt className="text-xs font-semibold text-[#8E95B0]">Imported Posts</dt>
+              <dt className="text-xs font-semibold text-[#8E95B0]">Active Categories</dt>
               <dd className="mt-1 font-display text-3xl font-bold text-[#31C48D]">
-                {report.successfullyImportedPosts}
+                {report.normalizedCategories.length}
               </dd>
             </div>
             <div className="rounded-2xl border border-white/[0.08] bg-[#1B2030] p-4">
-              <dt className="text-xs font-semibold text-[#8E95B0]">Preserved Links</dt>
+              <dt className="text-xs font-semibold text-[#8E95B0]">Download Links</dt>
               <dd className="mt-1 font-display text-3xl font-bold text-[#A78BFA]">
                 {report.totalPreservedDownloadLinks}
               </dd>
@@ -134,11 +151,11 @@ export default function AboutPage() {
           <div className="mt-5 flex flex-wrap gap-4 text-xs text-[#CBD5E1]">
             <span className="inline-flex items-center gap-1.5">
               <CheckCircle2 className="h-4 w-4 text-[#31C48D]" aria-hidden="true" />
-              Original Blogger URLs redirected (308 Permanent)
+              Zero broken internal links or legacy clutter
             </span>
             <span className="inline-flex items-center gap-1.5">
               <Shield className="h-4 w-4 text-[#31C48D]" aria-hidden="true" />
-              {report.filteredSpamComments} automated spam comments excluded
+              Clean Next.js App Router build on Vercel
             </span>
           </div>
         </section>

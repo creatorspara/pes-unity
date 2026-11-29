@@ -115,21 +115,38 @@ export function HeroSection({
             <span className="inline-flex items-center gap-2">
               <ShieldCheck className="h-4 w-4 text-[#31C48D]" aria-hidden="true" />
               <span>
-                <strong className="text-[#F8FAFC]">{totalReleases}</strong> Unique Releases
+                <strong className="text-[#F8FAFC]">{totalReleases}</strong>{" "}
+                {totalReleases === 1 ? "Active Post" : "Unique Releases"}
               </span>
             </span>
-            <span className="hidden text-white/20 sm:inline" aria-hidden="true">
-              •
-            </span>
-            <span>
-              <strong className="text-[#F8FAFC]">{totalDownloads}</strong> Downloadable Packs
-            </span>
-            <span className="hidden text-white/20 sm:inline" aria-hidden="true">
-              •
-            </span>
-            <span>
-              <strong className="text-[#F8FAFC]">{totalLinks}</strong> Preserved Original Links
-            </span>
+            {totalDownloads > 0 ? (
+              <>
+                <span className="hidden text-white/20 sm:inline" aria-hidden="true">
+                  •
+                </span>
+                <span>
+                  <strong className="text-[#F8FAFC]">{totalDownloads}</strong> Downloadable Packs
+                </span>
+                <span className="hidden text-white/20 sm:inline" aria-hidden="true">
+                  •
+                </span>
+                <span>
+                  <strong className="text-[#F8FAFC]">{totalLinks}</strong> Preserved Original Links
+                </span>
+              </>
+            ) : (
+              <>
+                <span className="hidden text-white/20 sm:inline" aria-hidden="true">
+                  •
+                </span>
+                <Link
+                  href="/posts/pes-unity-is-back"
+                  className="font-semibold text-[#C4B5FD] transition-colors hover:text-[#31C48D]"
+                >
+                  New Video Announcement Live Now →
+                </Link>
+              </>
+            )}
           </div>
         </div>
       </div>

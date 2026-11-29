@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import {
+  getAdjacentPosts,
   getAllCategorySummaries,
   getAllPosts,
   getAllPostsIncludingDuplicates,
@@ -17,82 +18,89 @@ import {
 import type { RedirectMapping } from "../src/types/content";
 
 function runTests() {
-  console.log("[PES Unity Tests] Starting content, migration, and routing assertions...");
+  console.log("[PES Unity Tests] Starting content, media, and routing assertions...");
+
+  const postsDir = path.join(process.cwd(), "content", "posts");
+  const postFiles = fs.existsSync(postsDir) ? fs.readdirSync(postsDir) : [];
+  assert.deepEqual(
+    postFiles,
+    ["pes-unity-is-back.json"],
+    `Expected only pes-unity-is-back.json in content/posts, found: ${postFiles.join(", ")}`
+  );
+
+  const legacyMigratedImagesDir = path.join(process.cwd(), "public", "images", "migrated");
+  assert.equal(
+    fs.existsSync(legacyMigratedImagesDir),
+    false,
+    "Legacy public/images/migrated directory must be removed"
+  );
 
   const allIncludingDups = getAllPostsIncludingDuplicates();
   const uniquePosts = getAllPosts();
-  assert.ok(allIncludingDups.length >= 61, `Expected >= 61 migrated posts, got ${allIncludingDups.length}`);
-  assert.equal(uniquePosts.length, 60, `Expected 60 unique canonical posts (1 exact duplicate), got ${uniquePosts.length}`);
+  assert.equal(allIncludingDups.length, 1, `Expected 1 post total, got ${allIncludingDups.length}`);
+  assert.equal(uniquePosts.length, 1, `Expected 1 unique post, got ${uniquePosts.length}`);
 
-  // Verify every original URL has a permanent redirect mapping
+  const backPost = getPostBySlug("pes-unity-is-back");
+  assert.ok(backPost, "Expected pes-unity-is-back post to exist");
+  assert.ok(backPost.title.includes("We Are Back"), `Unexpected post title: ${backPost.title}`);
+  assert.equal(backPost.embeds.length, 1, "Expected 1 embedded video");
+  assert.equal(backPost.embeds[0].type, "youtube");
+  assert.equal(backPost.embeds[0].videoId, "wYWSojN_53Q");
+  assert.equal(backPost.embeds[0].src, "https://www.youtube.com/embed/wYWSojN_53Q");
+  assert.ok(
+    backPost.cleanHtml.includes("https://www.youtube.com/embed/wYWSojN_53Q"),
+    "Expected cleanHtml to embed https://www.youtube.com/embed/wYWSojN_53Q"
+  );
+  assert.ok(
+    backPost.cleanHtml.includes("https://youtu.be/wYWSojN_53Q"),
+    "Expected cleanHtml to reference https://youtu.be/wYWSojN_53Q"
+  );
+  assert.ok(!/data:image\//i.test(backPost.cleanHtml), "cleanHtml must not contain base64 images");
+
+  // Ensure local featured cover image exists on disk
+  assert.ok(backPost.featuredImage?.status === "local" && backPost.featuredImage.localPath);
+  const absImg = path.join(
+    process.cwd(),
+    "public",
+    backPost.featuredImage.localPath.replace(/^\//, "")
+  );
+  assert.ok(fs.existsSync(absImg), `Missing local cover image file: ${absImg}`);
+
+  // Verify redirects.json contains only valid targets
   const redirectsPath = path.join(process.cwd(), "content", "migration", "redirects.json");
   assert.ok(fs.existsSync(redirectsPath), "redirects.json must exist");
   const redirects = JSON.parse(fs.readFileSync(redirectsPath, "utf8")) as RedirectMapping[];
-
-  const redirectSources = new Set(redirects.map((r) => r.source));
-  for (const post of allIncludingDups) {
-    assert.ok(post.id.length > 0, `Missing ID on ${post.slug}`);
-    assert.ok(post.title.length > 0, `Missing title on ${post.slug}`);
-    assert.ok(post.originalPath.startsWith("/"), `Invalid originalPath on ${post.slug}`);
-    assert.ok(
-      redirectSources.has(post.originalPath),
-      `Missing redirect mapping for original Blogger path: ${post.originalPath}`
-    );
-    assert.ok(!/data:image\//i.test(post.cleanHtml), `Base64 image left inside cleanHtml of ${post.slug}`);
-
-    // Ensure every preserved download link genuinely originated in rawHtml
-    for (const dl of post.downloads) {
-      assert.ok(dl.url.startsWith("http"), `Invalid download URL on ${post.slug}: ${dl.url}`);
-      const escapedAmp = dl.url.replace(/&/g, "&amp;");
-      assert.ok(
-        post.rawHtml.includes(dl.url) || post.rawHtml.includes(escapedAmp),
-        `Download URL ${dl.url} on ${post.slug} was not found in original Blogger HTML`
-      );
-    }
-
-    // Ensure local featured image exists on disk if marked local
-    if (post.featuredImage?.status === "local" && post.featuredImage.localPath) {
-      const absImg = path.join(process.cwd(), "public", post.featuredImage.localPath.replace(/^\//, ""));
-      assert.ok(fs.existsSync(absImg), `Missing local image file: ${absImg}`);
-    }
+  assert.ok(redirects.length > 0, "redirects.json must keep legacy utility mappings");
+  for (const r of redirects) {
+    assert.ok(r.source.startsWith("/"), `Invalid redirect source: ${r.source}`);
+    assert.ok(r.destination.startsWith("/"), `Invalid redirect destination: ${r.destination}`);
   }
-
-  // Verify duplicate detection for RT Scoreboard duplicate pair
-  const dupPost = getPostBySlug("pes-2017-rt-scoreboard-uefa-champion-15");
-  assert.ok(dupPost, "Expected duplicate post pes-2017-rt-scoreboard-uefa-champion-15 to be preserved");
-  assert.equal(dupPost.duplicateOf, "pes-2017-rt-scoreboard-uefa-champion");
 
   // Verify categories resolve cleanly and contain real posts
   const categories = getAllCategorySummaries();
-  assert.ok(categories.length >= 10, "Expected populated categories");
-  for (const cat of categories) {
-    assert.ok(cat.postCount > 0, `Category ${cat.slug} must have >= 1 post`);
-    const resolved = getCategoryBySlug(cat.slug);
-    assert.ok(resolved && resolved.posts.length > 0, `Category route ${cat.slug} must resolve`);
-  }
+  assert.equal(categories.length, 1, `Expected 1 active category, got ${categories.length}`);
+  assert.equal(categories[0].slug, "announcements");
+  const resolved = getCategoryBySlug("announcements");
+  assert.ok(resolved && resolved.posts.length === 1, "Category route announcements must resolve 1 post");
 
-  // Verify downloads, tutorials, related posts, team, search index, and migration report
-  const downloads = getDownloadPosts();
-  assert.ok(downloads.length >= 45, `Expected >= 45 downloadable releases, got ${downloads.length}`);
-
-  const tutorials = getTutorialPosts();
-  assert.ok(tutorials.length >= 2, `Expected >= 2 tutorials, got ${tutorials.length}`);
-
-  const lead = uniquePosts[0];
-  const related = getRelatedPosts(lead, 4);
-  assert.equal(related.length, 4);
-  assert.ok(!related.some((r) => r.slug === lead.slug));
+  // Verify downloads/tutorials/related/adjacent helpers handle 1-post catalog safely
+  assert.equal(getDownloadPosts().length, 0);
+  assert.equal(getTutorialPosts().length, 0);
+  assert.deepEqual(getRelatedPosts(backPost, 4), []);
+  assert.deepEqual(getAdjacentPosts(backPost), { previous: null, next: null });
 
   const searchIndex = getSearchablePostIndex();
-  assert.equal(searchIndex.length, uniquePosts.length);
-  const stadiumMatches = searchIndex.filter((item) => item.searchText.includes("stadium"));
-  assert.ok(stadiumMatches.length >= 5, "Search index must match stadium releases");
+  assert.equal(searchIndex.length, 1);
+  assert.ok(searchIndex[0].searchText.includes("back"), "Search index must match 'back'");
 
   const team = getTeamMembers();
-  assert.ok(team.length >= 5, "Expected team members extracted from /p/team-members.html");
+  assert.ok(team.length >= 5, "Expected PES Unity team members to remain configured");
 
   const report = getMigrationReport();
-  assert.ok(report && report.successfullyImportedPosts === 61, "Expected migration report with 61 imported posts");
+  assert.ok(
+    report && report.uniqueCanonicalPosts === 1 && report.downloadedLocalImages === 1,
+    "Expected updated platform catalog report reflecting 1 active post"
+  );
 
   console.log("[PES Unity Tests] ALL ASSERTIONS PASSED.");
 }

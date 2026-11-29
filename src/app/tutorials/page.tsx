@@ -1,5 +1,6 @@
-import { BookOpen } from "lucide-react";
+import { ArrowRight, BookOpen, PlayCircle } from "lucide-react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PostGrid } from "@/components/articles/PostGrid";
 import { getAllPosts, getTutorialPosts } from "@/lib/content";
 
@@ -38,20 +39,51 @@ export default function TutorialsPage() {
         </p>
       </header>
 
-      <section aria-labelledby="core-tutorials-heading">
-        <h2 id="core-tutorials-heading" className="mb-5 font-display text-2xl font-bold text-[#F8FAFC]">
-          Dedicated Tutorials ({tutorials.length})
-        </h2>
-        <PostGrid posts={tutorials} />
-      </section>
+      {tutorials.length > 0 ? (
+        <section aria-labelledby="core-tutorials-heading">
+          <h2 id="core-tutorials-heading" className="mb-5 font-display text-2xl font-bold text-[#F8FAFC]">
+            Dedicated Tutorials ({tutorials.length})
+          </h2>
+          <PostGrid posts={tutorials} />
+        </section>
+      ) : (
+        <section
+          aria-labelledby="core-tutorials-heading"
+          className="rounded-[20px] border border-white/[0.08] bg-[#141824]/90 p-7 sm:p-8"
+        >
+          <h2 id="core-tutorials-heading" className="font-display text-xl font-bold text-[#F8FAFC]">
+            Dedicated Tutorials Coming Soon
+          </h2>
+          <p className="mt-2 max-w-xl text-sm text-[#CBD5E1]">
+            Step-by-step installation walkthroughs for Sider, Stadium Server, and modding tools
+            will be published here alongside upcoming mod releases.
+          </p>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <Link
+              href="/posts/pes-unity-is-back"
+              className="inline-flex min-h-[40px] items-center gap-2 rounded-xl bg-[#7957FF] px-4 text-xs font-semibold text-white hover:bg-[#6442EB]"
+            >
+              <PlayCircle className="h-4 w-4" aria-hidden="true" />
+              <span>Watch &ldquo;We Are Back&rdquo; Video</span>
+            </Link>
+            <Link
+              href="/posts"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-white/[0.12] bg-[#1B2030] px-4 text-xs font-semibold text-[#F8FAFC] hover:border-[#7957FF]/60"
+            >
+              <span>All Releases</span>
+              <ArrowRight className="h-3.5 w-3.5 text-[#A78BFA]" aria-hidden="true" />
+            </Link>
+          </div>
+        </section>
+      )}
 
       {guidePosts.length > 0 && (
         <section aria-labelledby="setup-guides-heading" className="mt-16">
           <h2 id="setup-guides-heading" className="mb-2 font-display text-2xl font-bold text-[#F8FAFC]">
-            Releases Featuring Video Previews &amp; Install Guides
+            Featured Video Previews &amp; Guides
           </h2>
           <p className="mb-6 text-sm text-[#8E95B0]">
-            Additional PES Unity releases containing detailed setup guides or YouTube previews.
+            PES Unity releases featuring embedded YouTube previews or installation notes.
           </p>
           <PostGrid posts={guidePosts} />
         </section>
