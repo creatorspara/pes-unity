@@ -30,6 +30,28 @@ interface PasteViewClientProps {
   id: string;
 }
 
+function renderContentWithClickableLinks(text: string) {
+  const urlRegex = /(https?:\/\/[^\s"'<>]+)/g;
+  const parts = text.split(urlRegex);
+
+  return parts.map((part, index) => {
+    if (part.match(urlRegex)) {
+      return (
+        <a
+          key={index}
+          href={part}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-[#31C48D] underline underline-offset-2 hover:text-[#A78BFA] cursor-pointer"
+        >
+          {part}
+        </a>
+      );
+    }
+    return part;
+  });
+}
+
 export function PasteViewClient({
   initialPaste,
   initialRequiresPassword = false,
@@ -42,7 +64,6 @@ export function PasteViewClient({
   const [showPasswordText, setShowPasswordText] = useState(false);
   const [unlockError, setUnlockError] = useState<string | null>(null);
   const [unlocking, setUnlocking] = useState(false);
-  const [copied, setCopied] = useState(false);
   const [copiedUrl, setCopiedUrl] = useState(false);
 
   const handleUnlock = async (e: React.FormEvent) => {
@@ -73,29 +94,11 @@ export function PasteViewClient({
     }
   };
 
-  const handleCopyContent = () => {
-    if (!paste) return;
-    navigator.clipboard.writeText(paste.content);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
-
   const handleCopyShareLink = () => {
     const shareUrl = `https://paste-pesunity.vercel.app/${id}`;
     navigator.clipboard.writeText(shareUrl);
     setCopiedUrl(true);
     setTimeout(() => setCopiedUrl(false), 2000);
-  };
-
-  const handleDownloadTxt = () => {
-    if (!paste) return;
-    const blob = new Blob([paste.content], { type: "text/plain;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `${paste.title.replace(/[^a-z0-9_-]/gi, "_") || "paste"}_${id}.txt`;
-    link.click();
-    URL.revokeObjectURL(url);
   };
 
   // 1. Expired or Not Found State
@@ -283,33 +286,10 @@ export function PasteViewClient({
 
           {/* Action Buttons */}
           <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={handleCopyContent}
-              className="inline-flex min-h-[40px] items-center gap-2 rounded-xl bg-[#7957FF] px-4 text-xs font-semibold text-white shadow-[0_0_16px_rgba(121,87,255,0.4)] transition-all hover:bg-[#6442EB]"
-            >
-              {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-              <span>{copied ? "Copied Content!" : "Copy Text"}</span>
-            </button>
-
-            <a
-              href={`/api/paste/${paste.id}/raw`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-white/[0.1] bg-[#1B2030] px-3.5 text-xs font-medium text-[#CBD5E1] transition-colors hover:border-[#7957FF]/60 hover:text-[#F8FAFC]"
-            >
-              <span>Raw</span>
-              <ExternalLink className="h-3 w-3 text-[#A78BFA]" />
-            </a>
-
-            <button
-              type="button"
-              onClick={handleDownloadTxt}
-              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-white/[0.1] bg-[#1B2030] px-3.5 text-xs font-medium text-[#CBD5E1] transition-colors hover:border-[#7957FF]/60 hover:text-[#F8FAFC]"
-            >
-              <Download className="h-3.5 w-3.5" />
-              <span>.txt</span>
-            </button>
+            <span className="inline-flex items-center gap-1.5 rounded-xl border border-white/[0.08] bg-[#0B0D14] px-3 py-2 text-xs font-medium text-[#8E95B0]">
+              <Lock className="h-3.5 w-3.5 text-[#31C48D]" />
+              <span>Direct Link Opening Only</span>
+            </span>
 
             <button
               type="button"
@@ -376,10 +356,11 @@ export function PasteViewClient({
 
       {/* Paste Content Box with Line Numbers */}
       <div className="overflow-hidden rounded-[20px] border border-white/[0.1] bg-[#07080E] shadow-2xl">
-        <div className="flex items-center justify-between border-b border-white/[0.08] bg-[#11141F] px-4 py-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] bg-[#11141F] px-4 py-2.5">
           <div className="flex items-center gap-2 font-mono text-xs text-[#CBD5E1]">
             <Code2 className="h-3.5 w-3.5 text-[#A78BFA]" />
             <span>content ({paste.syntax})</span>
+            <span className="text-[11px] text-[#8E95B0]">• Text copying disabled — Click links to open</span>
           </div>
 
           <span className="font-mono text-xs text-[#8E95B0]">{lines.length} lines</span>
@@ -396,9 +377,14 @@ export function PasteViewClient({
             ))}
           </div>
 
-          {/* Code Body */}
-          <pre className="flex-1 whitespace-pre font-mono text-[#F8FAFC]">
-            <code>{paste.content}</code>
+          {/* Code Body with Copy Prevention and Clickable Links */}
+          <pre
+            className="flex-1 select-none whitespace-pre font-mono text-[#F8FAFC]"
+            onCopy={(e) => e.preventDefault()}
+            onCut={(e) => e.preventDefault()}
+            onContextMenu={(e) => e.preventDefault()}
+          >
+            <code>{renderContentWithClickableLinks(paste.content)}</code>
           </pre>
         </div>
       </div>

@@ -39,11 +39,11 @@ export function middleware(request: NextRequest) {
       return NextResponse.rewrite(url, { request: { headers: requestHeaders } });
     }
 
-    // Direct raw URL (/raw/:id) -> /api/paste/:id/raw
+    // Raw URL access (/raw/:id) redirects to the interactive view page (copying disabled)
     const rawMatch = pathname.match(/^\/raw\/([A-Za-z0-9_-]{6,16})$/);
     if (rawMatch) {
-      url.pathname = `/api/paste/${rawMatch[1]}/raw`;
-      return NextResponse.rewrite(url, { request: { headers: requestHeaders } });
+      url.pathname = `/paste/${rawMatch[1]}`;
+      return NextResponse.redirect(url);
     }
   }
 
