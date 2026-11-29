@@ -2,6 +2,8 @@ import { ArrowRight, Download, PlayCircle } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DownloadsFilterClient } from "@/components/downloads/DownloadsFilterClient";
+import { AdsterraNative } from "@/components/ads/AdsterraNative";
+import { ResponsiveAdBanner } from "@/components/ads/ResponsiveAdBanner";
 import { getDownloadPosts } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -32,6 +34,23 @@ export default function DownloadsPage() {
             : "PES Unity has just relaunched. New verified mod releases, stadium packs, kits, and Sider tools will appear here soon."}
         </p>
       </header>
+
+      {/* Dedicated Advertisement Section (Separated from mod downloads) */}
+      <section
+        aria-label="Sponsored Content"
+        className="mb-10 rounded-[20px] border border-white/[0.08] bg-[#141824]/60 p-4 sm:p-6"
+      >
+        <div className="mb-4 flex items-center justify-between border-b border-white/[0.06] pb-2">
+          <span className="text-[10px] font-mono tracking-widest text-[#8E95B0]/70 uppercase">
+            Sponsored Recommendations &amp; Community Ads
+          </span>
+          <span className="rounded bg-white/[0.04] px-1.5 py-0.5 text-[9px] font-mono text-[#8E95B0]/60 uppercase">
+            Ad
+          </span>
+        </div>
+        <ResponsiveAdBanner desktopFormat="728x90" mobileFormat="320x50" className="mb-4" />
+        <AdsterraNative />
+      </section>
 
       {downloadPosts.length > 0 ? (
         <DownloadsFilterClient posts={downloadPosts} />

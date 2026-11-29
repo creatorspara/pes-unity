@@ -5,6 +5,9 @@ import { PostContent } from "@/components/articles/PostContent";
 import { PostHeader } from "@/components/articles/PostHeader";
 import { RelatedPosts } from "@/components/articles/RelatedPosts";
 import { DownloadPanel } from "@/components/downloads/DownloadPanel";
+import { AdsterraBanner } from "@/components/ads/AdsterraBanner";
+import { AdsterraNative } from "@/components/ads/AdsterraNative";
+import { ResponsiveAdBanner } from "@/components/ads/ResponsiveAdBanner";
 import {
   getAdjacentPosts,
   getAllPostsIncludingDuplicates,
@@ -115,7 +118,7 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
-      <article className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+      <article className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
         <PostHeader post={post} />
 
         {post.featuredImage?.localPath && (
@@ -133,22 +136,70 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
           </figure>
         )}
 
-        <DownloadPanel
-          downloads={post.downloads}
-          passwords={post.passwords}
-          compatibility={post.compatibility}
-          originalUrl={post.originalUrl}
-        />
+        {/* Content Layout with Desktop Sidebar */}
+        <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
+          {/* Main Content Column */}
+          <div className="space-y-8 lg:col-span-8 xl:col-span-9">
+            {/* Native banner after the introduction */}
+            <AdsterraNative />
 
-        <PostContent
-          title={post.title}
-          cleanHtml={post.cleanHtml}
-          images={post.images}
-          credits={post.credits}
-          comments={post.comments}
-        />
+            <DownloadPanel
+              downloads={post.downloads}
+              passwords={post.passwords}
+              compatibility={post.compatibility}
+              originalUrl={post.originalUrl}
+            />
 
-        <RelatedPosts related={related} previous={previous} next={next} />
+            {/* Mid-content banner (468x60 desktop / 320x50 mobile) */}
+            <ResponsiveAdBanner desktopFormat="468x60" mobileFormat="320x50" />
+
+            <PostContent
+              title={post.title}
+              cleanHtml={post.cleanHtml}
+              images={post.images}
+              credits={post.credits}
+              comments={post.comments}
+            />
+
+            {/* Bottom content banner (728x90 desktop / 320x50 mobile) */}
+            <ResponsiveAdBanner desktopFormat="728x90" mobileFormat="320x50" className="pt-4" />
+          </div>
+
+          {/* Desktop Sidebar (160×300 Banner + Release Info) */}
+          <aside className="hidden lg:col-span-4 lg:block xl:col-span-3">
+            <div className="sticky top-24 space-y-6">
+              {/* 160×300 Desktop Sidebar Adsterra Banner */}
+              <div className="rounded-[20px] border border-white/[0.08] bg-[#141824]/90 p-4 text-center">
+                <AdsterraBanner format="160x300" showLabel={true} />
+              </div>
+
+              {/* Release Metadata Card */}
+              <div className="rounded-[20px] border border-white/[0.08] bg-[#141824]/90 p-5 text-xs text-[#CBD5E1] space-y-3">
+                <div className="font-display text-sm font-bold text-[#F8FAFC]">Release Info</div>
+                <div className="flex justify-between border-b border-white/[0.06] pb-2">
+                  <span className="text-[#8E95B0]">Platform</span>
+                  <span className="font-semibold text-[#F8FAFC]">{post.gameEdition}</span>
+                </div>
+                <div className="flex justify-between border-b border-white/[0.06] pb-2">
+                  <span className="text-[#8E95B0]">Category</span>
+                  <span className="font-semibold text-[#A78BFA]">{post.primaryCategory}</span>
+                </div>
+                <div className="flex justify-between border-b border-white/[0.06] pb-2">
+                  <span className="text-[#8E95B0]">Author</span>
+                  <span className="font-semibold text-[#F8FAFC]">{post.author}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-[#8E95B0]">Verified</span>
+                  <span className="font-semibold text-[#31C48D]">PES Unity Safe</span>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <div className="mt-12">
+          <RelatedPosts related={related} previous={previous} next={next} />
+        </div>
       </article>
     </>
   );

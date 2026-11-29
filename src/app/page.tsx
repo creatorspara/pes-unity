@@ -6,6 +6,8 @@ import { CategoryCard } from "@/components/categories/CategoryCard";
 import { FeaturedDownload } from "@/components/downloads/FeaturedDownload";
 import { HeroSection } from "@/components/homepage/HeroSection";
 import { SearchBar } from "@/components/search/SearchBar";
+import { AdsterraNative } from "@/components/ads/AdsterraNative";
+import { ResponsiveAdBanner } from "@/components/ads/ResponsiveAdBanner";
 import {
   getAllCategorySummaries,
   getAllPosts,
@@ -69,6 +71,11 @@ export default function HomePage() {
             totalDownloads={downloadPosts.length}
             totalLinks={totalPreservedLinks}
           />
+        </div>
+
+        {/* Top Responsive Ad Banner (728x90 on Desktop, 320x50 on Mobile) */}
+        <div className="my-10">
+          <ResponsiveAdBanner desktopFormat="728x90" mobileFormat="320x50" />
         </div>
 
         {/* Featured Downloads */}
@@ -193,6 +200,9 @@ export default function HomePage() {
             )}
           </section>
         )}
+
+        {/* Mid-Page Native Ad Banner */}
+        <AdsterraNative className="my-14" />
 
         {/* Browse Categories */}
         {categories.length > 0 && (

@@ -197,6 +197,56 @@ async function runTests() {
   const unlockTrailingSlash = await getPaste(shortenerPaste.id, { rawPassword: "https://shrinkearn.com/exampleStep1/" });
   assert.equal(unlockTrailingSlash.requiresPassword, false);
 
+  // Test Adsterra monetization configuration integrity
+  console.log("[PES Unity Tests] Testing Adsterra monetization configuration integrity...");
+  const { ADSTERRA_CONFIG } = await import("../src/config/ads");
+
+  assert.equal(ADSTERRA_CONFIG.enabled, true, "Adsterra master toggle must be enabled");
+  assert.equal(ADSTERRA_CONFIG.socialBar.enabled, true, "Social bar must be enabled by default");
+  assert.equal(
+    ADSTERRA_CONFIG.socialBar.scriptUrl,
+    "https://bauval.org/14/491807f6306dcc65df73c8e0d77e16f6",
+    "Social bar script URL must match exact publisher script"
+  );
+
+  // Strict check: Popunder must be DISABLED by default
+  assert.equal(ADSTERRA_CONFIG.popunder.enabled, false, "Popunder MUST be disabled by default");
+  assert.equal(
+    ADSTERRA_CONFIG.popunder.scriptUrl,
+    "https://abscloud.org/1/5eaf6cc88d27e2bdca76a02f9c173e9d",
+    "Popunder script URL must match exact publisher script"
+  );
+
+  assert.equal(ADSTERRA_CONFIG.native.enabled, true, "Native banner must be enabled");
+  assert.equal(
+    ADSTERRA_CONFIG.native.containerId,
+    "container-23c3a4cc568a89d1846694c61794e1a9",
+    "Native container ID must match exact publisher element ID"
+  );
+  assert.equal(
+    ADSTERRA_CONFIG.native.scriptUrl,
+    "https://bauval.org/21/23c3a4cc568a89d1846694c61794e1a9",
+    "Native banner script URL must match exact publisher script"
+  );
+
+  // Validate all banner dimensions and exact publisher keys
+  const { banners } = ADSTERRA_CONFIG;
+  assert.equal(banners["160x300"].key, "5f5ab79fadccbbb68043304b9792c8ea");
+  assert.equal(banners["160x300"].width, 160);
+  assert.equal(banners["160x300"].height, 300);
+
+  assert.equal(banners["468x60"].key, "4e464ab5cac3cc862cf458fe364db3cc");
+  assert.equal(banners["468x60"].width, 468);
+  assert.equal(banners["468x60"].height, 60);
+
+  assert.equal(banners["728x90"].key, "33a715d6cb592acaa90e63ea72b3ef68");
+  assert.equal(banners["728x90"].width, 728);
+  assert.equal(banners["728x90"].height, 90);
+
+  assert.equal(banners["320x50"].key, "ecbf522d39fbe1099ab0d88dae5ce865");
+  assert.equal(banners["320x50"].width, 320);
+  assert.equal(banners["320x50"].height, 50);
+
   console.log("[PES Unity Tests] ALL ASSERTIONS PASSED.");
 }
 

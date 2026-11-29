@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
+import { AdsterraManager } from "@/components/ads/AdsterraManager";
 import { getSiteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -99,6 +100,7 @@ export default function RootLayout({
         <main id="main-content" className="min-h-[65vh]">
           {children}
         </main>
+        <AdsterraManager />
         <Footer />
       </body>
     </html>
