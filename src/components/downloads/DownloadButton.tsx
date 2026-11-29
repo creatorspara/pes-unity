@@ -1,8 +1,9 @@
-import { Cloud, ExternalLink, FolderDown, HardDrive, Server, Sparkles } from "lucide-react";
+import { Cloud, Crown, ExternalLink, FolderDown, HardDrive, Server, Sparkles } from "lucide-react";
 import type { MigratedDownload } from "@/types/content";
 
 export type DownloadButtonVariant =
   | "primary"
+  | "patreon"
   | "google-drive"
   | "mediafire"
   | "mega"
@@ -13,6 +14,13 @@ export function resolveDownloadVariant(
   isFirst: boolean
 ): { variant: DownloadButtonVariant; displayTitle: string } {
   const hay = `${download.provider} ${download.label} ${download.url}`.toLowerCase();
+
+  if (hay.includes("patreon")) {
+    return {
+      variant: "patreon",
+      displayTitle: "Patreon Subscriber Direct Link",
+    };
+  }
 
   let providerLabel = "Mirror Download";
   let variant: DownloadButtonVariant = "mirror";
@@ -51,6 +59,8 @@ function VariantIcon({ variant }: { variant: DownloadButtonVariant }) {
   switch (variant) {
     case "primary":
       return <Sparkles className="h-4 w-4 shrink-0" aria-hidden="true" />;
+    case "patreon":
+      return <Crown className="h-4 w-4 shrink-0 text-[#FF5E5B]" aria-hidden="true" />;
     case "google-drive":
       return <HardDrive className="h-4 w-4 shrink-0 text-[#A78BFA]" aria-hidden="true" />;
     case "mediafire":
@@ -64,6 +74,7 @@ function VariantIcon({ variant }: { variant: DownloadButtonVariant }) {
 
 export function DownloadButton({ download, variant, displayTitle }: DownloadButtonProps) {
   const isPrimary = variant === "primary";
+  const isPatreon = variant === "patreon";
 
   const showSubLabel =
     download.label &&
@@ -78,7 +89,9 @@ export function DownloadButton({ download, variant, displayTitle }: DownloadButt
       rel="noopener noreferrer"
       aria-label={`${displayTitle} (${download.host}) — opens external URL in new tab`}
       className={
-        isPrimary
+        isPatreon
+          ? "group flex min-h-[58px] w-full items-center justify-between gap-3 rounded-xl border border-[#FF424D]/45 bg-gradient-to-r from-[#FF424D]/20 via-[#141824] to-[#7957FF]/20 px-5 py-3 text-[#F8FAFC] shadow-[0_0_28px_rgba(255,66,77,0.3)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#FF424D] hover:shadow-[0_0_36px_rgba(255,66,77,0.55)]"
+          : isPrimary
           ? "group flex min-h-[56px] w-full items-center justify-between gap-3 rounded-xl bg-[#7957FF] px-5 py-3 text-white shadow-[0_0_24px_rgba(121,87,255,0.4)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#6442EB] hover:shadow-[0_0_32px_rgba(121,87,255,0.65)]"
           : "group flex min-h-[52px] w-full items-center justify-between gap-3 rounded-xl border border-white/[0.14] bg-[#1B2030]/90 px-4 py-3 text-[#F8FAFC] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#7957FF]/60 hover:bg-[#22283C]"
       }
@@ -86,7 +99,9 @@ export function DownloadButton({ download, variant, displayTitle }: DownloadButt
       <div className="flex min-w-0 items-center gap-3">
         <span
           className={
-            isPrimary
+            isPatreon
+              ? "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#FF424D]/50 bg-[#FF424D]/20 shadow-[0_0_12px_rgba(255,66,77,0.4)]"
+              : isPrimary
               ? "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/15"
               : "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-[#141824]"
           }
@@ -96,23 +111,33 @@ export function DownloadButton({ download, variant, displayTitle }: DownloadButt
 
         <div className="min-w-0 text-left">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-display text-sm font-bold tracking-tight sm:text-base">
+            <span
+              className={
+                isPatreon
+                  ? "font-display text-sm font-bold tracking-tight text-[#FFF] sm:text-base flex items-center gap-2"
+                  : "font-display text-sm font-bold tracking-tight sm:text-base"
+              }
+            >
               {displayTitle}
             </span>
             <span
               className={
-                isPrimary
+                isPatreon
+                  ? "rounded-full border border-[#FF424D]/50 bg-[#FF424D]/25 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#FF858D] uppercase tracking-wider"
+                  : isPrimary
                   ? "rounded-full bg-white/15 px-2 py-0.5 font-mono text-[10px] font-medium text-white"
                   : "rounded-full border border-white/[0.08] bg-[#141824] px-2 py-0.5 font-mono text-[10px] text-[#8E95B0]"
               }
             >
-              {download.host}
+              {isPatreon ? "Subscribers Only" : download.host}
             </span>
           </div>
           {showSubLabel && (
             <p
               className={
-                isPrimary
+                isPatreon
+                  ? "mt-0.5 truncate text-xs text-[#CBD5E1]"
+                  : isPrimary
                   ? "mt-0.5 truncate text-xs text-white/85"
                   : "mt-0.5 truncate text-xs text-[#8E95B0]"
               }
@@ -125,7 +150,9 @@ export function DownloadButton({ download, variant, displayTitle }: DownloadButt
 
       <ExternalLink
         className={
-          isPrimary
+          isPatreon
+            ? "h-4 w-4 shrink-0 text-[#FF5E5B] transition-transform group-hover:translate-x-0.5"
+            : isPrimary
             ? "h-4 w-4 shrink-0 text-white transition-transform group-hover:translate-x-0.5"
             : "h-4 w-4 shrink-0 text-[#8E95B0] transition-transform group-hover:translate-x-0.5 group-hover:text-[#A78BFA]"
         }
