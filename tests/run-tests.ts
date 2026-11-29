@@ -44,8 +44,13 @@ async function runTests() {
   const trainerPost = getPostBySlug("sp-football-life-2027-trainer-v1");
   assert.ok(trainerPost, "Expected sp-football-life-2027-trainer-v1 post to exist");
   assert.ok(trainerPost.title.includes("Trainer"), `Unexpected trainer post title: ${trainerPost.title}`);
-  assert.equal(trainerPost.downloads.length, 1, "Expected 1 download link on trainer post");
+  assert.equal(trainerPost.downloads.length, 2, "Expected 2 download links on trainer post (Free + Ko-fi Premium)");
   assert.equal(trainerPost.downloads[0].url, "https://shrinkme.click/FL27_TRAINER1");
+  assert.equal(
+    trainerPost.downloads[1].url,
+    "https://ko-fi.com/s/1c5084e4c9",
+    "Expected Ko-fi premium subscriber download link"
+  );
   assert.equal(trainerPost.passwords.length, 1, "Expected 1 password on trainer post");
   assert.equal(trainerPost.passwords[0], "https://shrinkme.click/FL27_TRAINER1");
   assert.equal(trainerPost.primaryCategorySlug, "tools-and-sider");
